@@ -176,7 +176,7 @@ function showResult(){
  $('answer').textContent=s.word||'Слово не выбрано'
  $('earned').textContent=ok?s.winners.map((j,k)=>label(j)+' +'+(k?1:guessPoints())).concat(label(s.artist)+' +'+artPoints()).join(' · '):'В этом раунде без очков'
  $('chainline').textContent=s.winners.filter(j=>milestone(s.chains[j])).map(j=>['🔥','⚡','👑'][s.chains[j]>=10?2:s.chains[j]===5?1:0]+' '+label(j)+' · '+s.chains[j]+' подряд').join(' · ')
- $('forward').hidden=!owner||s.r+1>=s.total
+ $('forward').hidden=!owner
  $('forward').disabled=!online||active().length<2
 }
 function dismiss(){dismissed=s.t;$('reveal').hidden=true}
@@ -369,7 +369,7 @@ function next(){
  let team=active()
  if(s.fun?.fight?.kind==='duel'&&s.fun.fight.end>Date.now())return
  if(!admin()||team.length<2||!['wait','done'].includes(s.stage))return
- if(s.r<0||s.r+1>=s.total){s.r=-1;s.pts={};if(s.shop)s.coins={};s.total=team.length*3;s.artist=''}
+ if(s.r<0){s.pts={};if(s.shop)s.coins={};s.artist=''}
  const order=s.order??[id,...Object.keys(s.labels).filter(j=>j!==id)]
  s.order=[...new Set([...order,...team])].filter(j=>team.includes(j))
  const artist=s.order[(s.order.indexOf(s.artist)+1)%s.order.length]
@@ -784,9 +784,9 @@ function celebrate(){
 }
 
 function roundView(team,can){
- const a=s.artist,artist=a===id,done=s.stage==='done',pick=s.stage==='pick',sec=Math.max(0,Math.ceil((s.until-Date.now()-offset)/1000)),final=done&&s.r+1>=s.total,secret=s.word
+ const a=s.artist,artist=a===id,done=s.stage==='done',pick=s.stage==='pick',sec=Math.max(0,Math.ceil((s.until-Date.now()-offset)/1000)),secret=s.word
  $('scores').innerHTML=team.map(j=>'<span class="'+(j===a?'on':'')+'">'+avatar(j)+' '+label(j)+' · '+(s.pts[j]||0)+(s.chains?.[j]>=2?' <b class="chain">🔥 '+s.chains[j]+'</b>':'')+'</span>').join(' ')
- $('turn').textContent=(s.r+1)+'/'+s.total+' · '+(done?'Итог раунда':pick?'Выбор слова':artist?'Ты рисуешь · +'+artPoints():'Рисует '+label(a))
+ $('turn').textContent='Раунд '+(s.r+1)+' · '+(done?'Итог раунда':pick?'Выбор слова':artist?'Ты рисуешь · +'+artPoints():'Рисует '+label(a))
  $('clock').textContent=done?'✓':sec+' с'
  $('clock').style.background=sec<=10&&!done?'#ba2259':'#281d45'
  const hint=hints[s.mode]&&sec<=Math.round(hints[s.mode]*duration(s.bonus-1)/seconds[s.mode])
@@ -799,7 +799,7 @@ function roundView(team,can){
  if(pick){
  $('action').innerHTML=artist?s.choices.map((w,i)=>'<button class="choice" onclick="choose('+i+')"><span>'+w+'</span><small>'+duration(i)+' с · +'+(i+2)*multiplier()+'</small></button>').join(''):'<section><h2>✎</h2>Кто первым угадает, получит +'+guessPoints()+'. Раунд закончится сразу после верного ответа.</section>'
  }else if(done){
- $('action').innerHTML='<strong>'+(!s.winners.length?'Никто не угадал':s.winners.map((j,k)=>label(j)+' +'+(k?1:guessPoints())).concat(label(a)+' +'+artPoints()).join(' · '))+'</strong>'+(final?'<h2>🏆 '+Object.keys(s.pts).filter(j=>s.pts[j]===Math.max(...Object.values(s.pts))).map(label).join(' и ')+'</h2>':'')+'<p>'+(ink.length?'<button class="alt" onclick="replay()">▶ Повтор</button> ':'')+(admin()?'<button onclick="next()" '+(can?'':'disabled')+'>'+(final?'Ещё партию':'Дальше →')+'</button>':'Ждём Максима')+'</p>'
+ $('action').innerHTML='<strong>'+(!s.winners.length?'Никто не угадал':s.winners.map((j,k)=>label(j)+' +'+(k?1:guessPoints())).concat(label(a)+' +'+artPoints()).join(' · '))+'</strong>'+'<p>'+(ink.length?'<button class="alt" onclick="replay()">▶ Повтор</button> ':'')+(admin()?'<button onclick="next()" '+(can?'':'disabled')+'>Дальше →</button>':'Ждём Максима')+'</p>'
  }else $('action').innerHTML=artist?'<button class="alt" onclick="skip()">Пропустить слово</button>':''
  }
  $('hint').textContent=!host?'Ждём возвращения Максима':!can?'Ждём ещё одного игрока':pick?(artist?'Чем меньше времени, тем больше награда, если слово угадают. По таймеру выберем первое слово.':'Не произноси догадку вслух.'):done?'':artist?'Без букв и цифр. ◇ ластик · ↶ отмена · × очистить':'Первый верный ответ +'+guessPoints()+' · художнику +'+artPoints()
