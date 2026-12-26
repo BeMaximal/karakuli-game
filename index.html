@@ -84,7 +84,11 @@ body{overflow-x:clip}
 @keyframes tremor{0%,55%,100%{transform:none}9%{transform:translate(9px,-6px) rotate(1deg)}21%{transform:translate(-8px,5px) rotate(-1deg)}32%{transform:translate(5px,1px)}44%{transform:translate(-3px,-2px)}}
 @keyframes fracture{from{clip-path:circle(0% at 73% 37%)}to{clip-path:circle(120% at 73% 37%)}}
 
-#roomActions{display:flex;align-items:center;gap:6px}
+#mixer{background:white;border:2px solid;border-radius:14px;padding:9px;margin-bottom:8px}
+#mixer label{display:flex;align-items:center;gap:12px;font-size:14px}
+#mixer input{width:100px;accent-color:#7851da;touch-action:pan-y}
+#speaker{font-size:15px;padding:6px 8px}
+#roomActions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 #scareSwitch{padding:8px;font-size:13px;background:#fff;white-space:nowrap}
 #nightmare{position:fixed;inset:0;width:100%;height:100%;border:0;box-shadow:none;border-radius:0;padding:0;overflow:hidden;background:#000;z-index:145;touch-action:none}
 #nightmare:active{transform:none}
@@ -122,7 +126,8 @@ body{overflow-x:clip}
 <div id="celebration" aria-live="polite"></div>
 <main id="front" hidden><section><h1>Что за<br>каракули?</h1><b id="who"></b><div id="create" hidden><p><input id="title" value="У Максима" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" onchange="document.getElementById('desc').textContent=['Простые предметы. Первая буква в середине хода.','Слова посложнее. Подсказка в последней трети хода.','Понятия и фразы. На выбор 120, 90 или 60 секунд. Без подсказок.'][this.value]"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><p id="desc">Слова посложнее. Подсказка в последней трети хода.</p><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Приколы и дуэли</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share(this)">Ссылка для друзей</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
 <button id="nightmare" hidden aria-label="Закрыть скример" onclick="hideScare()"><img id="monster" src="nightmare.webp" alt="" draggable="false"></button>
-<main id="main" hidden><header>Что за каракули? <span id="net">Соединяемся…</span></header><div id="roomActions"><button id="scareSwitch" hidden onclick="toggleScares()"></button><button id="exitTop" class="exit" onclick="askExit()"></button></div>
+<main id="main" hidden><header>Что за каракули? <span id="net">Соединяемся…</span></header><div id="roomActions"><button id="speaker" aria-label="Настройки звука" aria-expanded="false">🔊</button><button id="scareSwitch" hidden onclick="toggleScares()"></button><button id="exitTop" class="exit" onclick="askExit()"></button></div>
+<div id="mixer" hidden><label>🎵 Музыка<input type="range" min="0" max="100" id="musicLevel"></label><label>👻 Рычание<input type="range" min="0" max="100" id="roarLevel"></label></div>
 <section id="lobby"><svg viewBox="0 0 190 105" fill="none" stroke="#231c37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffe26b" d="M38 42L45 6 75 26Q90 23 101 28L134 9 130 49C165 121 1 113 38 42Z"/><path d="M58 54L58 59M103 54L103 59M74 69Q82 82 87 68Q94 82 101 69M47 64L15 58M48 71L9 78M120 66L152 55M121 73L162 80"/><path stroke="#8857ed" d="M151 18Q147 3 164 5T165 27L165 32M165 41v1"/></svg><h1>Что за<br>каракули?</h1><p><b id="roomTitle"></b><br>От двух игроков · без лимита раундов<br><small>Выбирай слово и время. Рискуй ради очков!</small></p><label>Твоё имя<br><input id="nick" maxlength="15" style="width:90%" onfocus="this.select()" oninput="rename()"></label><div id="seats"></div><button class="alt" onclick="share(this)">Скопировать ссылку</button><p id="note">Откройте одну ссылку на трёх телефонах.</p></section>
 <div id="game" hidden><div id="scores"></div><header><span id="turn"></span><span id="clock"></span></header><h2 id="word"></h2>
 <div id="luck" hidden></div><div id="shopBar"><button id="shopButton" hidden onclick="toggleStore()"></button><span id="prankNote"></span></div><div id="paper"><canvas width="720" height="540" id="board"></canvas><div id="mess" aria-hidden="true"></div><div id="birds" aria-hidden="true"></div></div><div id="film"></div><nav id="pens"></nav>
@@ -717,11 +722,54 @@ function purchase(j,i,target){
  s.pranks.push({i,target,from:j,end:now+dur*1000,token:rand(),shield:i===4?0:now+1400})
  sync()
 }
+let sound,track,roar,musicGain,roarGain,growlBuffer
+const musicLevel=$('musicLevel'),roarLevel=$('roarLevel')
+musicLevel.value=localStorage.getItem('musicLevel')??(owner?32:0)
+roarLevel.value=localStorage.getItem('roarLevel')??45
+function mix(){
+ $('speaker').textContent=Number(musicLevel.value)||Number(roarLevel.value)?'🔊':'🔇'
+ if(!sound)return
+ musicGain.gain.setTargetAtTime(musicLevel.value*($('nightmare').hidden ? .008 : .002),sound.currentTime,.045)
+ roarGain.gain.setTargetAtTime(roarLevel.value*.007,sound.currentTime,.012)
+}
+function unlockSound(){
+ if(!window.AudioContext)return
+ if(!sound){
+  sound=new AudioContext()
+  musicGain=sound.createGain();roarGain=sound.createGain()
+  for(const gain of [musicGain,roarGain]){gain.gain.value=0;gain.connect(sound.destination)}
+  mix()
+  const loadClip=async path=>sound.decodeAudioData(await (await fetch(path)).arrayBuffer())
+  loadClip('growl.mp3').then(buf=>growlBuffer=buf).catch(()=>{})
+  loadClip('groove.mp3').then(buf=>{
+   track=sound.createBufferSource();track.buffer=buf;track.loop=true;track.connect(musicGain);track.start()
+  }).catch(()=>{})
+ }
+ if(sound.state!=='running')sound.resume().catch(()=>{})
+}
+function growl(){
+ if(!growlBuffer||sound.state!=='running')return
+ roar=sound.createBufferSource();roar.buffer=growlBuffer;roar.connect(roarGain);roar.start()
+ mix()
+}
+for(const slider of [musicLevel,roarLevel])slider.oninput=()=>{
+ localStorage.setItem(slider.id,slider.value);unlockSound();mix()
+}
+$('speaker').onclick=()=>{
+ $('mixer').hidden=!$('mixer').hidden
+ $('speaker').setAttribute('aria-expanded',String(!$('mixer').hidden))
+}
+for(const type of ['click','touchend','keydown'])document.addEventListener?.(type,unlockSound,true)
+document.addEventListener?.('visibilitychange',()=>{
+ if(document.hidden){hideScare();sound?.suspend().catch(()=>{})}
+ else if(sound)sound.resume().catch(()=>{})
+})
+mix()
 let scareOn=localStorage.getItem('scares')!=='off',scaredTurn='',pendingScare=0,hideTimer=0
 function hideScare(){
  clearTimeout(pendingScare);clearTimeout(hideTimer)
  pendingScare=0
- $('nightmare').hidden=true
+ $('nightmare').hidden=true;roar?.stop();roar=null;mix()
 }
 function toggleScares(){
  scareOn=!scareOn
@@ -740,7 +788,7 @@ function maybeScare(hit){
   if(current.target!==id&&!(current.target==='all'&&current.from!==id))return
   if(document.hidden||!$('store').hidden||!$('confirmExit').hidden||!$('monster').naturalWidth)return
   scaredTurn=turn
-  $('nightmare').hidden=false
+  $('nightmare').hidden=false;growl()
   hideTimer=setTimeout(hideScare,1150)
  },1650+Math.random()*1300)
 }
