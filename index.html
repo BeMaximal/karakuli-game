@@ -21,20 +21,30 @@ body:has(.veil:not([hidden])){overflow:hidden}body:has(#reveal:not([hidden])) #b
 #shopButton{padding:7px 11px;font-size:14px;background:#ffe586;white-space:nowrap}#shopBar{display:flex;align-items:center;justify-content:center;gap:10px;margin:7px auto}#prankNote{font-size:13px;font-weight:800;overflow-wrap:anywhere}
 #store{z-index:103;padding:9px}#store .panel{padding:13px 14px;max-height:94dvh;overflow:auto;background:#fffaf1}#store header{font-size:23px}#store header button{width:38px;padding:0;height:38px;margin:0}#balance{font-size:17px;border-radius:18px;background:#ffe297;padding:5px 12px}#store p{margin:10px 0 0;font-size:14px;font-weight:750}#targets{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}#targets button{width:auto;font-size:14px;margin:6px 0;background:white;padding:6px 12px;overflow-wrap:anywhere}#targets .chosen{background:#ceff64}
 #catalog{margin:8px 0 12px;display:grid;gap:7px}#catalog button{display:flex;gap:9px;align-items:center;text-align:left;padding:8px;margin:0;background:#fff;font-size:15px}#catalog button:nth-child(3n+2){background:#ede4ff}#catalog button:nth-child(3n+1){background:#ffe5ef}#catalog em{font-style:normal;font-size:26px}#catalog b{flex:1}#catalog small{display:block;font-size:12px;font-weight:500}#catalog span{white-space:nowrap}#store .panel>small{font-size:12px;display:block}
-#paper{position:relative}#mess,#birds{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:14px}#birds{position:fixed;z-index:85}#birds i{position:absolute;left:-20vw;animation:flyby 3.7s linear infinite;font-style:normal}
-.splat{position:absolute;top:50%;left:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);background:#ed382aeb;border-radius:61% 36% 53% 40%;box-shadow:-84px -60px 0 -66px #e0322c,80px 55px 0 -58px #ed423b,100px -55px 0 -63px #e0322c;display:grid;place-items:center;font-size:64px;animation:splat .32s ease-out}
-.drips{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0,#ffc234 20%,transparent 21%),linear-gradient(115deg,#a340fcdf,#ff357ecf);clip-path:polygon(0 0,100% 0,100% 81%,90% 65%,84% 94%,73% 63%,68% 79%,50% 57%,40% 92%,32% 72%,22% 91%,14% 63%,0 88%);animation:pour .5s both}
-.rumble{animation:quake .18s linear infinite}
+#paper{position:relative;isolation:isolate}
+#mess,#birds{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:15px;z-index:2}
+.splat{position:absolute;top:50%;left:50%;width:43%;aspect-ratio:1;transform:translate(-50%,-50%);background:#e92d31;border-radius:61% 36% 53% 40%;box-shadow:-84px -60px 0 -66px #e0322c,80px 55px 0 -58px #ed423b,100px -55px 0 -63px #e0322c;display:grid;place-items:center;font-size:64px;animation:splat .32s ease-out}
+.drips{position:absolute;inset:0;background:linear-gradient(115deg,#8d32f6,#fc4f99);clip-path:polygon(0 0,100% 0,100% 81%,90% 65%,84% 94%,73% 63%,68% 79%,50% 57%,40% 92%,32% 72%,22% 91%,14% 63%,0 88%);animation:pour .45s both}
+#birds:not(:empty){background:#423375;display:grid;grid-template-columns:repeat(10,10%);grid-template-rows:repeat(10,10%);border:2px solid #251843;z-index:3}
+#birds i{font-style:normal;font-size:clamp(31px,11vw,56px);display:grid;place-content:center;line-height:1;animation:flap 1.2s ease-in-out infinite alternate}
+#birds i:nth-child(even){animation-direction:alternate-reverse}
+#birds strong{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-5deg);border:3px solid #231c37;background:#e4ff63;box-shadow:4px 5px #231c37;border-radius:19px;padding:12px 18px;font-size:clamp(18px,5.4vw,26px);font-weight:950;line-height:1.1;width:max-content;max-width:93%}
+#birds small{display:block;margin-top:6px}
+#paper.rumble canvas{animation:quake .52s linear infinite;filter:blur(2px)}
+.rubble{position:absolute;inset:0;background:repeating-linear-gradient(112deg,#38274d 0 7%,transparent 7% 19%);animation:rock 1s alternate ease-in-out infinite;background-size:140% 100%}
+.tunnel{position:absolute;inset:0;background:radial-gradient(ellipse 36% 37% at center,transparent 70%,#281b40 96%);background-size:125% 125%;animation:rock 2.7s ease-in-out infinite alternate}
 @keyframes pour{from{transform:translateY(-100%)}}
 @keyframes splat{from{transform:translate(-50%,-50%) scale(.05) rotate(-80deg)}}
-@keyframes flyby{0%{transform:translate(0,5vh)}45%{transform:translate(65vw,-9vh)}100%{transform:translate(145vw,0)}}
-@keyframes quake{0%,100%{transform:translate(0)}25%{transform:translate(5px,-5px) rotate(1deg)}55%{transform:translate(-7px,4px) rotate(-1deg)}80%{transform:translate(3px,6px)}}
-@media(prefers-reduced-motion:reduce){#birds i,.splat,.drips,.rumble{animation:none}#birds i{left:45vw}.rumble{outline:4px dashed #f68}}
+@keyframes flap{from{transform:translate(-42%,-24%) rotate(-15deg)}to{transform:translate(46%,29%) rotate(17deg)}}
+@keyframes rock{from{background-position:0% 0%}to{background-position:100% 100%}}
+@keyframes quake{0%,100%{translate:0 0}20%{translate:3% -3%}40%{translate:-4% 4%}60%{translate:2% 2%}80%{translate:-2% -3%}}
+@media(prefers-reduced-motion:reduce){#birds i,.splat,.drips,#paper.rumble canvas,.rubble,.tunnel{animation:none}}
+
  .h7,.h8{background:#ffd49d;color:#702608}.mine .badge{border:1px solid currentColor}#warmFeedback{display:block;text-align:center;overflow-wrap:anywhere;margin:6px auto;padding:6px 12px;width:fit-content;border-radius:10px;font-size:14px;font-weight:750}#warmFeedback:empty{display:none}</style><div class="veil" id="store" hidden role="dialog" aria-modal="true" aria-label="Магазин приколов">
 <div class="panel"><header><b>Приколы</b><span id="balance"></span><button aria-label="Закрыть" onclick="toggleStore()">×</button></header>
 <p>Кого разыграть?</p><div id="targets"></div><div id="catalog"></div>
 <small>Один прикол за раунд. На старте 5 монет. За раунд +1, за отгадку ещё +3, художнику за угаданный рисунок ещё +2. Очки не тратятся.</small></div></div>
-<div id="birds" aria-hidden="true"></div>
+
 <div id="reveal" class="veil" hidden role="dialog" aria-modal="true" aria-labelledby="answer">
  <div class="panel">
  <span id="outcome"></span>
@@ -54,7 +64,7 @@ body:has(.veil:not([hidden])){overflow:hidden}body:has(#reveal:not([hidden])) #b
 <main id="main" hidden><header>Что за каракули? <span id="net">Соединяемся…</span></header><button id="exitTop" class="exit" onclick="askExit()"></button>
 <section id="lobby"><svg viewBox="0 0 190 105" fill="none" stroke="#231c37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffe26b" d="M38 42L45 6 75 26Q90 23 101 28L134 9 130 49C165 121 1 113 38 42Z"/><path d="M58 54L58 59M103 54L103 59M74 69Q82 82 87 68Q94 82 101 69M47 64L15 58M48 71L9 78M120 66L152 55M121 73L162 80"/><path stroke="#8857ed" d="M151 18Q147 3 164 5T165 27L165 32M165 41v1"/></svg><h1>Что за<br>каракули?</h1><p><b id="roomTitle"></b><br>От двух игроков · 3 круга<br><small>Выбирай слово и время. Рискуй ради очков!</small></p><label>Твоё имя<br><input id="nick" maxlength="15" style="width:90%" onfocus="this.select()" oninput="rename()"></label><div id="seats"></div><button class="alt" onclick="share(this)">Скопировать ссылку</button><p id="note">Откройте одну ссылку на трёх телефонах.</p></section>
 <div id="game" hidden><div id="scores"></div><header><span id="turn"></span><span id="clock"></span></header><h2 id="word"></h2>
-<div id="shopBar"><button id="shopButton" hidden onclick="toggleStore()"></button><span id="prankNote"></span></div><div id="paper"><canvas width="720" height="540" id="board"></canvas><div id="mess" aria-hidden="true"></div></div><div id="film"></div><nav id="pens"></nav>
+<div id="shopBar"><button id="shopButton" hidden onclick="toggleStore()"></button><span id="prankNote"></span></div><div id="paper"><canvas width="720" height="540" id="board"></canvas><div id="mess" aria-hidden="true"></div><div id="birds" aria-hidden="true"></div></div><div id="film"></div><nav id="pens"></nav>
 <form id="form"><input id="guess" maxlength="42" placeholder="Твоя догадка" autocomplete="off" enterkeyhint="send"><button>Угадать</button></form><output id="warmFeedback" aria-live="polite"></output>
 <div id="action"></div><div id="log"></div><small id="hint"></small><p><button class="alt" onclick="share(this)">Пригласить по ссылке</button></p></div></main>
 <script src="mqtt.min.js"></script><script>
@@ -400,8 +410,17 @@ if(admin())check(id,text);else post('guess',{text,t:turnId});$('guess').value=''
 const board=$('board'),ctx=board.getContext('2d')
 function paint(lines=ink){ctx.clearRect(0,0,720,540);ctx.lineCap=ctx.lineJoin='round'
 for(let a of lines){if(a[0]===6){sausage(a);continue}ctx.beginPath();ctx.strokeStyle=colors[a[0]];ctx.lineWidth=a[0]===5?37:7;ctx.moveTo(a[1],a[2]);ctx.lineTo(a[1]+.1,a[2]);for(let i=3;i<a.length;i+=2)ctx.lineTo(a[i],a[i+1]);ctx.stroke()}}
-function point(e){if(!stroke)return;let b=board.getBoundingClientRect(),x=Math.round((e.clientX-b.left)*720/b.width),y=Math.round((e.clientY-b.top)*540/b.height)
+function point(e){if(!stroke)return;
+if(stroke[0]!==5){
+ const type=s.pranks?.some(p=>p.i===2&&p.end>Date.now()+offset)?6:pen
+ if(type!==stroke[0]){stroke=[type];ink.push(stroke)}
+}
+let b=board.getBoundingClientRect(),x=Math.round((e.clientX-b.left)*720/b.width),y=Math.round((e.clientY-b.top)*540/b.height)
 if(flipped){x=720-x;y=540-y}
+if(stroke[0]===6){
+ const wiggle=Math.round(18*Math.sin((x+y)/23))
+ x=Math.min(720,Math.max(0,x+wiggle));y=Math.min(540,Math.max(0,y-wiggle))
+}
 if(stroke.length>2&&Math.hypot(stroke.at(-2)-x,stroke.at(-1)-y)<4)return
 stroke.push(x,y);dirty=true;paint()}
 board.onpointerdown=e=>{if(id!==s.artist||s.stage!=='play'||!e.isPrimary)return;e.preventDefault();board.setPointerCapture(e.pointerId);stroke=[pen!==5&&s.pranks?.some(e=>e.i===2&&e.end>Date.now()+offset)?6:pen];ink.push(stroke);point(e)}
@@ -410,12 +429,12 @@ board.onpointerup=board.onpointercancel=board.onlostpointercapture=()=>{stroke=n
 function tool(i){if(i<6)pen=i;else{if(i===6)ink.pop();else ink=[];dirty=true;paint()}toolsUI()}
 function toolsUI(){$('pens').innerHTML=[...colors,'white','white'].map((c,i)=>'<button aria-label="'+['Чёрный','Розовый','Синий','Зелёный','Оранжевый','Ластик','Отменить','Очистить'][i]+'" class="'+(i===pen?'active':'')+'" style="background:'+c+'" onclick="tool('+i+')">'+(i<5?'':i===5?'◇':i===6?'↶':'×')+'</button>').join('')}
 const stock=[
- ['🍅','Помидор',2,3,'Клякса на холсте'],
- ['🎨','Ведро краски',3,3,'Залить рисунок'],
- ['🌭','Сосисочная кисть',4,6,'Художник рисует сосисками'],
- ['🙃','Вверх дном',5,4,'Перевернуть холст'],
- ['🌋','Землетрясение',7,3,'Тряхнуть всех'],
- ['🕊️','Сто голубей',10,5,'Стая на весь экран']
+ ['🍅','Помидор',2,2,'Закрыть центр холста'],
+ ['🎨','Ведро краски',3,4,'Залить почти весь рисунок'],
+ ['🌭','Сосисочная кисть',4,6,'Толстые кривые сосиски вместо линий'],
+ ['🙃','Вверх дном',5,7,'Переворот и узкое окно обзора'],
+ ['🌋','Землетрясение',7,8,'Тряска, помехи и размытие у всех, кроме тебя'],
+ ['🕊️','Сто голубей',10,10,'Полностью скрыть холст от жертвы']
 ]
 let victim='',pending=0,shopKey='',fxKey='',flipped=false
 const money=j=>s.coins?.[j]??5
@@ -472,9 +491,11 @@ function shopView(){
 }
 function effects(live){
  const key=live.map(e=>e.from+e.end).join()
- if(key===fxKey)return
+ const flock=live.find(e=>e.i===5&&e.target===id)
+ const left=flock?Math.max(1,Math.ceil((flock.end-Date.now()-offset)/1000)):0
+ if(key===fxKey){if(flock&&$('birdTime'))$('birdTime').textContent='Слетят через '+left+' с';return}
  fxKey=key
- const local=live.filter(e=>e.target===id||e.target==='all')
+ const local=live.filter(e=>e.target===id||(e.target==='all'&&e.from!==id))
  const has=i=>local.some(e=>e.i===i)
  flipped=has(3)
  board.style.transform=flipped?'rotate(180deg)':''
@@ -482,13 +503,15 @@ function effects(live){
  let out=''
  if(has(0))out+='<div class="splat">🍅</div>'
  if(has(1))out+='<div class="drips"></div>'
+ if(has(3))out+='<div class="tunnel"></div>'
+ if(has(4))out+='<div class="rubble"></div>'
  $('mess').innerHTML=out
- $('birds').innerHTML=has(5)?Array.from({length:100},(_,k)=>'<i style="top:'+((k*37)%99)+'%;animation-delay:-'+(k%37)/10+'s;font-size:'+(22+k%27)+'px">🕊️</i>').join(''):''
- $('prankNote').textContent=live.slice(-2).map(e=>label(e.from)+' '+stock[e.i][0]+' → '+(e.target==='all'?'все':e.target===id?'ты':label(e.target))).join(' · ')
+ $('birds').innerHTML=flock?Array.from({length:100},(_,k)=>'<i style="animation-delay:-'+((k*7)%19)/10+'s">🕊️</i>').join('')+'<strong>Холст захвачен!<small id="birdTime">Слетят через '+left+' с</small></strong>':''
+ $('prankNote').textContent=live.slice(-2).map(e=>label(e.from)+' '+stock[e.i][0]+' → '+(e.target==='all'?'все, кроме автора':e.target===id?'ты':label(e.target))).join(' · ')
 }
 function sausage(a){
  ctx.save();ctx.lineCap=ctx.lineJoin='round'
- for(const [color,width] of [['#752939',24],['#ef754c',19],['#ffb468',5]]){
+ for(const [color,width] of [['#752939',48],['#ef754c',40],['#ffb468',9]]){
  ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(a[1],a[2]);ctx.lineTo(a[1]+1,a[2])
  for(let i=3;i<a.length;i+=2)ctx.lineTo(a[i],a[i+1])
  ctx.stroke()
