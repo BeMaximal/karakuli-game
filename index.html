@@ -62,6 +62,7 @@ body:has(.veil:not([hidden])){overflow:hidden}body:has(#reveal:not([hidden])) #b
 .dial i{font-style:normal;position:absolute;inset:50% auto auto 50%;width:40px;height:40px;margin:-20px;line-height:40px;font-size:30px}
 .dial:after{content:'★';position:absolute;inset:35%;display:grid;place-items:center;border-radius:50%;background:white;font-size:32px;border:3px solid}
 #wheelScreen h2:after{content:'▼';position:relative;display:block;top:31px;z-index:1;line-height:0}
+@keyframes resultIn{from{opacity:0}to{opacity:1}}
 @keyframes fortune{from{transform:rotate(0)}to{transform:rotate(var(--deg))}}
 @media(prefers-reduced-motion:reduce){.dial{animation:none;transform:rotate(var(--deg))}}
 .brushBack{position:absolute;inset:0;display:grid;place-content:center;font-size:clamp(54px,17vw,90px);line-height:1;transform:rotate(-16deg)}#quick{margin-top:6px}#postgame button{max-width:100%}
@@ -109,6 +110,19 @@ body{overflow-x:clip}
   100%{transform:scale(1.32);opacity:0}
  }
 }
+
+#drawingTools,#shapes{display:flex;gap:5px;align-items:center}
+#drawingTools{margin:8px auto 4px}
+#shapes{flex:1}
+#drawingTools button{height:40px;padding:5px 0;flex:1;display:grid;place-items:center;background:#fff}
+#drawingTools button[aria-pressed=true]{background:#dfff63}
+#drawingTools svg{width:24px;height:24px}
+#drawingTools #thickness{flex:0 0 25%;display:flex;justify-content:center;gap:6px;font-size:12px}
+#thickness i{border-radius:50%;background:currentColor}
+
+.updateGame{background:#dfff63;color:#231c37;border:2px solid;border-radius:14px;padding:8px 10px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-weight:800;font-size:14px;margin:6px auto;width:min(96%,480px)}
+.updateGame button{background:white;font-size:14px;padding:7px 10px;width:auto;margin:0}
+#air button[aria-pressed=true]{background:#dfff63}
 </style><div id="wheelScreen" class="veil" hidden></div><div id="notice" hidden aria-live="polite"></div><div id="alerts" hidden></div><div class="veil" id="store" hidden role="dialog" aria-modal="true" aria-label="Магазин приколов">
 <div class="panel"><header><b>Приколы</b><span id="balance"></span><button aria-label="Закрыть" onclick="toggleStore()">×</button></header>
 <p>Кого разыграть?</p><div id="targets"></div><div id="catalog"></div>
@@ -118,7 +132,7 @@ body{overflow-x:clip}
  <div class="panel">
  <span id="outcome"></span>
  <h1 id="answer"></h1>
- <div id="earned"></div><strong id="chainline"></strong><div id="postgame" hidden></div>
+ <div id="earned"></div><strong id="chainline"></strong><div id="postgame" hidden></div><div class="updateGame" id="updateDone" hidden>Есть обновление <button onclick="refreshGame()">Обновить</button></div>
  <button id="forward" onclick="next()">Следующий раунд →</button>
  <button class="alt" onclick="dismiss()">Посмотреть рисунок</button>
  <button class="exit" onclick="askExit()" id="endcard"></button>
@@ -129,16 +143,21 @@ body{overflow-x:clip}
 <button id="agree" onclick="finishRoom()"></button><button class="alt" onclick="cancelExit()">Остаться</button>
 </div></div>
 <div id="celebration" aria-live="polite"></div>
+<aside id="updateTop" hidden class="updateGame" role="status"><span>Доступно обновление</span><button onclick="refreshGame()">Обновить</button></aside>
 <main id="front" hidden><section><h1>Что за<br>каракули?</h1><b id="who"></b><div id="create" hidden><p><input id="title" value="У Максима" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" onchange="document.getElementById('desc').textContent=['Простые предметы. Первая буква в середине хода.','Слова посложнее. Подсказка в последней трети хода.','Понятия и фразы. На выбор 120, 90 или 60 секунд. Без подсказок.'][this.value]"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><p id="desc">Слова посложнее. Подсказка в последней трети хода.</p><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Приколы и дуэли</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share(this)">Ссылка для друзей</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
 <button id="nightmare" hidden aria-label="Закрыть скример" onclick="hideScare()"><img id="monster" src="nightmare.webp" alt="" draggable="false"></button>
 <main id="main" hidden><header>Что за каракули? <span id="net">Соединяемся…</span></header><div id="roomActions"><button id="speaker" aria-label="Настройки звука" aria-expanded="false">🔊</button><button id="scareSwitch" hidden onclick="toggleScares()"></button><button id="exitTop" class="exit" onclick="askExit()"></button></div>
 <div id="mixer" hidden><div id="radio">
 <small id="station">КАРАКУЛИ FM</small><b id="nowPlaying" aria-live="polite"></b>
-<div id="air"><button id="radioPlay"></button><button id="radioSkip" class="alt">Дальше ⏭</button><button id="radioSelect" class="alt">Свои песни</button><button id="radioBack" class="alt" hidden>К радио</button></div>
+<div id="air"><button id="radioPlay"></button><button id="radioSkip" class="alt">Дальше ⏭</button><button id="radioSelect" class="alt">Свои песни</button><button id="clips" class="alt" aria-pressed="false">Нарезки · 25 с</button><button id="radioBack" class="alt" hidden>К радио</button></div>
 <input type="file" id="radioFiles" multiple accept="audio/*" hidden><audio id="player" playsinline preload="none"></audio></div><label>🎵 Музыка<input type="range" min="0" max="100" id="musicLevel"></label><label>👻 Рычание<input type="range" min="0" max="100" id="roarLevel"></label></div>
 <section id="lobby"><svg viewBox="0 0 190 105" fill="none" stroke="#231c37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffe26b" d="M38 42L45 6 75 26Q90 23 101 28L134 9 130 49C165 121 1 113 38 42Z"/><path d="M58 54L58 59M103 54L103 59M74 69Q82 82 87 68Q94 82 101 69M47 64L15 58M48 71L9 78M120 66L152 55M121 73L162 80"/><path stroke="#8857ed" d="M151 18Q147 3 164 5T165 27L165 32M165 41v1"/></svg><h1>Что за<br>каракули?</h1><p><b id="roomTitle"></b><br>От двух игроков · без лимита раундов<br><small>Выбирай слово и время. Рискуй ради очков!</small></p><label>Твоё имя<br><input id="nick" maxlength="15" style="width:90%" onfocus="this.select()" oninput="rename()"></label><div id="seats"></div><button class="alt" onclick="share(this)">Скопировать ссылку</button><p id="note">Откройте одну ссылку на трёх телефонах.</p></section>
 <div id="game" hidden><div id="scores"></div><header><span id="turn"></span><span id="clock"></span></header><h2 id="word"></h2>
 <div id="luck" hidden></div><div id="shopBar"><button id="shopButton" hidden onclick="toggleStore()"></button><span id="prankNote"></span></div><div id="paper"><canvas width="720" height="540" id="board"></canvas><div id="mess" aria-hidden="true"></div><div id="birds" aria-hidden="true"></div></div><div id="film"></div><nav id="pens"></nav>
+<div id="drawingTools" hidden>
+ <div id="shapes" role="group" aria-label="Инструмент"></div>
+ <button id="thickness" onclick="nextSize()" aria-label="Толщина кисти"></button>
+</div>
 <form id="form"><input id="guess" maxlength="42" placeholder="Твоя догадка" autocomplete="off" enterkeyhint="send"><button>Угадать</button></form><output id="warmFeedback" aria-live="polite"></output>
 <div id="special" hidden></div><div id="quick" hidden></div><div id="funMenu" hidden></div><div id="again" hidden></div><div id="action"></div><div id="log"></div><small id="hint"></small><p><button class="alt" onclick="share(this)">Пригласить по ссылке</button></p></div>
 <svg id="glass" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -150,7 +169,7 @@ body{overflow-x:clip}
   </g>
  </g>
 </svg></main>
-<script src="artist.js"></script><script src="mqtt.min.js"></script><script>
+<script src="artist.js?v=2"></script><script src="mqtt.min.js"></script><script>
 const $=id=>document.getElementById(id),colors=['#231c37','#ff4267','#2775ff','#0cb676','#ffae16','#ffffff']
 const words='осьминог пельмень русалка кактус динозавр пылесос шашлык будильник вертолёт жираф крокодил единорог холодильник подушка чемодан вулкан пингвин пират самокат улитка медуза банан носорог русалка корона акула блин ракета снеговик чайник гитара попугай мышка дракон молния арбуз унитаз зонт пицца призрак кровать трактор пончик яичница кальмар коала корабль мухомор паук варежка ёжик светофор колесо вампир дельфин торт бабочка гусеница тыква самолёт зебра купальник мороженое кенгуру ананас привидение робот картошка кактус снеговик наушники сковородка акула лягушка клоун автобус скелет верблюд подкова ёлка роза кошка собака сова летучая-мышь барабан подлодка усы тапочки очки зеркало свеча мельница замок комар радуга борода рыбалка пляж цирк танец свадьба караоке чихание опоздание пикник'.split(' ').map(x=>x.replace('-',' '))
 const rand=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')
@@ -171,6 +190,43 @@ async function sign(obj){return {body:obj,signature:btoa(String.fromCharCode(...
 async function valid(x){return x.signature&&await crypto.subtle.verify(sigAlg,verifier,bytes(x.signature),enc.encode(JSON.stringify(x.body)))}
 const avatarPool=Array.from('🐶🐱🐭🐹🐰🦊🐻🐼🐨🐯🦁🐮🐷🐸🐵🐔🐧🐦🐤🦆🦉🦇🐺🐴🦄🐝🐛🦋🐌🐞🐢🐙🦑🦀🐡🐠🐬🐳🦖🦕🦥🦦🐲👽🤖👻🍉🥝🍓🥑🍕🍩🌵🍄🌻🌞🚀🛸🎃🤡')
 const previewId=rand(),faceIndex=j=>parseInt(j.slice(0,8),16)%avatarPool.length
+// Compare the loaded game code and stylesheet with the latest published page.
+const runningScript=document.currentScript?.textContent
+let checkingBuild=false,hasUpdate=false,lastPoll=0
+function showUpdate(activeRound=false){
+ if(!hasUpdate)return
+ $('updateTop').hidden=activeRound
+ $('updateDone').hidden=false
+}
+function refreshGame(){
+ const url=new URL(location.href)
+ url.searchParams.set('v',Date.now())
+ location.replace(url.href)
+}
+async function checkRelease(){
+ if(document.hidden||hasUpdate||checkingBuild||Date.now()-lastPoll<15000)return
+ checkingBuild=true;lastPoll=Date.now()
+ const controller=new AbortController()
+ const timeout=setTimeout(()=>controller.abort(),12000)
+ try{
+  const response=await fetch(homeURL+'?release='+Math.floor(Date.now()/45000),{cache:'no-store',signal:controller.signal})
+  if(!response.ok)return
+  const template=document.createElement('template')
+  template.innerHTML=await response.text()
+  const script=template.content.querySelector('script:not([src])')?.textContent
+  const styles=template.content.querySelector('style')?.textContent
+  if(!script||!styles||!template.content.querySelector('#board'))return
+  if(script!==runningScript||styles!==document.querySelector('style').textContent){
+   hasUpdate=true
+   showUpdate(!$('game').hidden&&$('reveal').hidden)
+  }
+ }catch{}finally{clearTimeout(timeout);checkingBuild=false}
+}
+if(runningScript){
+ setInterval(checkRelease,45000)
+ document.addEventListener('visibilitychange',checkRelease)
+ window.addEventListener('online',checkRelease)
+}
 async function boot(){
  verifier=await crypto.subtle.importKey('spki',bytes(pub64),alg,false,['verify'])
  let secret=raw.startsWith('admin-')?raw.slice(6):localStorage.getItem(slot)
@@ -289,7 +345,7 @@ if(!rank&&!p.rank&&!old&&p.started<started)readyAt+=850
 elect()
 if(p.type==='join'||!old){post('hi');if(owner)sync()}
 if(!owner&&p.type==='state'&&p.body?.room===room&&p.body.id===p.id&&p.body.time>last&&await valid(p)&&p.body.time>last){host=p.id;lastSigned=Date.now();last=p.body.time;offset=last-Date.now();s=p.body.s;apply()}
-if(p.type==='ink'&&p.id===s.artist&&p.t===turnId&&p.rev>rev){rev=p.rev;ink=p.ink;if(!replayFrame)paint()}
+if(p.type==='ink'&&p.id===s.artist&&p.t===turnId&&p.rev>rev){rev=p.rev;ink=restoreLines(p);if(!replayFrame)paint()}
 if(admin()&&p.type==='fun'&&p.t===s.t)handleFun(p.id,p.act,p.val)
 if(admin()&&p.t===s.t&&p.type==='pick'&&p.id===s.artist&&s.stage==='pick')choose(p.i)
 if(admin()&&p.t===s.t&&s.stage==='play'){
@@ -492,8 +548,8 @@ localStorage.setItem(room+'saved',JSON.stringify(s));apply();const publicState=s
  sign({s:publicState,room,id,time:Date.now()}).then(packet=>post('state',packet))}
 function apply(){
  if(s.stage==='pick'||s.stage==='play')loadHeat(s.word)
- if(s.stage!=='done'&&replayFrame){cancelAnimationFrame(replayFrame);replayFrame=0}if(s.stage!=='done')$('film').textContent='';if(s.stage!=='play')stroke=null;if(s.t!==turnId){$('celebration').innerHTML='';turnId=s.t;pending=0;$('store').hidden=true;stroke=null;rev=0;ink=[];dirty=false;pen=0
- if(s.artist===id){let saved=JSON.parse(localStorage.getItem(room+'ink')||'null');if(saved?.t===turnId&&turnId){ink=saved.ink;rev=saved.rev}}
+ if(s.stage!=='done'&&replayFrame){cancelAnimationFrame(replayFrame);replayFrame=0}if(s.stage!=='done')$('film').textContent='';if(s.stage!=='play')stroke=null;if(s.t!==turnId){$('celebration').innerHTML='';turnId=s.t;pending=0;$('store').hidden=true;stroke=null;rev=0;ink=[];dirty=false;pen=0;shape=0;sizeIndex=1
+ if(s.artist===id){let saved=JSON.parse(localStorage.getItem(room+'ink')||'null');if(saved?.t===turnId&&turnId){ink=restoreLines(saved);rev=saved.rev}}
  paint();$('guess').value=''}
  render()
 }
@@ -503,32 +559,87 @@ elect()
 if(admin()){if(s.stage==='play'&&s.winners.length)end();else if(s.stage==='pick'&&Date.now()>=s.until)choose(0);else if(s.stage==='play'&&(Date.now()>=s.until||(Date.now()-joined>9000&&!active().includes(s.artist))))end('');else sync()}else post('hi')
 if(id===s.artist&&rev&&Date.now()-lastInk>1800)pushInk()
 }
-function pushInk(){lastInk=Date.now();dirty=false;let a={ink,t:turnId,rev:++rev};post('ink',a);localStorage.setItem(room+'ink',JSON.stringify(a))}
+function pushInk(){lastInk=Date.now();dirty=false;let a={ink,widths:ink.map(l=>l.weight||7),shades:ink.map(l=>l.shade||null),t:turnId,rev:++rev};post('ink',a);localStorage.setItem(room+'ink',JSON.stringify(a))}
 function skip(){if(admin())end('');else post('skip',{t:turnId})}
 $('form').onsubmit=e=>{e.preventDefault();let text=$('guess').value.trim();if(!text||!online)return
 if(admin())check(id,text);else post('guess',{text,t:turnId});$('guess').value='';$('guess').focus()}
 
 const board=$('board'),ctx=board.getContext('2d')
 function paint(lines=ink){ctx.clearRect(0,0,720,540);ctx.lineCap=ctx.lineJoin='round'
-for(let a of lines){if(a[0]===6){sausage(a);continue}ctx.beginPath();ctx.strokeStyle=colors[a[0]];ctx.lineWidth=a[0]===5?37:7;ctx.moveTo(a[1],a[2]);ctx.lineTo(a[1]+.1,a[2]);for(let i=3;i<a.length;i+=2)ctx.lineTo(a[i],a[i+1]);ctx.stroke()}}
+for(let a of lines){if(a[0]===6){sausage(a);continue}ctx.beginPath();ctx.strokeStyle=colors[a[0]];ctx.lineWidth=a[0]===5?37:(a.weight||7);ctx.moveTo(a[1],a[2]);ctx.lineTo(a[1]+.1,a[2]);for(let i=3;i<a.length;i+=2)ctx.lineTo(a[i],a[i+1]);if(a.shade){ctx.strokeStyle=a.shade;if(a[1]===a.at(-2)&&a[2]===a.at(-1)){ctx.fillStyle=a.shade;ctx.fill()}}ctx.stroke()}}
+function restoreLines(packet){
+ packet.ink.forEach((line,i)=>{if(sizes.includes(packet.widths?.[i]))line.weight=packet.widths[i];if(/^#[a-f0-9]{6}$/.test(packet.shades?.[i]))line.shade=packet.shades[i]})
+ return packet.ink
+}
+let shape=0,sizeIndex=1
+const sizes=[3,7,16],shapeNames=['Кисть','Линия','Стрелка','Круг или овал','Прямоугольник']
+const glyphs=['M4 16L16 4Q19 1 21 5L9 17Q7 22 2 21Z M14 6L18 10','M4 20L20 4','M4 20L20 4H9M20 4V15','M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12','M2 5H22V19H2Z']
+function pickShape(n){
+ if(stroke)return
+ shape=n
+ if(pen===5)pen=0
+ toolsUI()
+}
+function nextSize(){
+ if(stroke)return
+ sizeIndex=(sizeIndex+1)%sizes.length
+ if(pen===5)pen=0
+ toolsUI()
+}
+function geometry(kind,x,y,u,v){
+ const dx=u-x,dy=v-y,len=Math.hypot(dx,dy)
+ const path=[x,y]
+ function to(a,b){
+  const fromX=path.at(-2),fromY=path.at(-1),steps=Math.max(1,Math.ceil(Math.hypot(a-fromX,b-fromY)/10))
+  for(let i=1;i<=steps;i++)path.push(Math.round(fromX+(a-fromX)*i/steps),Math.round(fromY+(b-fromY)*i/steps))
+ }
+ if(kind===3){
+  const rx=dx/2,ry=dy/2
+  path[1]=Math.round(y+ry)
+  for(let i=1;i<=64;i++){
+   const t=i*Math.PI/32
+   to(x+rx-rx*Math.cos(t),y+ry+ry*Math.sin(t))
+  }
+ }else if(kind===4){to(u,y);to(u,v);to(x,v);to(x,y)}
+ else{
+  to(u,v)
+  if(kind===2){
+   const a=Math.atan2(dy,dx),h=Math.min(52,len*.38)
+   for(const angle of [a-.55,a+.55]){to(u-h*Math.cos(angle),v-h*Math.sin(angle));to(u,v)}
+  }
+ }
+ return path
+}
 function point(e){if(!stroke)return;
 if(stroke[0]!==5){
  const type=s.pranks?.some(p=>p.i===2&&!p.returnedBrush&&p.end>Date.now()+offset)?6:pen
- if(type!==stroke[0]){stroke=[type];ink.push(stroke)}
+ if(type!==stroke[0]){stroke=[type];stroke.weight=sizes[sizeIndex];ink.push(stroke)}
 }
 let b=board.getBoundingClientRect(),x=Math.round((e.clientX-b.left)*720/b.width),y=Math.round((e.clientY-b.top)*540/b.height)
 if(flipped){x=720-x;y=540-y}
+x=Math.min(720,Math.max(0,x));y=Math.min(540,Math.max(0,y))
+if(shape&&stroke[0]<5){
+ stroke.origin??=[x,y]
+ stroke.length=1
+ stroke.push(...geometry(shape,...stroke.origin,x,y))
+ dirty=true;paint();return
+}
 if(stroke[0]===6){
  const wiggle=Math.round(18*Math.sin((x+y)/23))
  x=Math.min(720,Math.max(0,x+wiggle));y=Math.min(540,Math.max(0,y-wiggle))
 }
 if(stroke.length>2&&Math.hypot(stroke.at(-2)-x,stroke.at(-1)-y)<4)return
 stroke.push(x,y);dirty=true;paint()}
-board.onpointerdown=e=>{if(id!==s.artist||s.stage!=='play'||!e.isPrimary)return;e.preventDefault();board.setPointerCapture(e.pointerId);stroke=[pen!==5&&s.pranks?.some(e=>e.i===2&&!e.returnedBrush&&e.end>Date.now()+offset)?6:pen];ink.push(stroke);point(e)}
+board.onpointerdown=e=>{if(id!==s.artist||s.stage!=='play'||!e.isPrimary)return;e.preventDefault();board.setPointerCapture(e.pointerId);stroke=[pen!==5&&s.pranks?.some(e=>e.i===2&&!e.returnedBrush&&e.end>Date.now()+offset)?6:pen];stroke.weight=sizes[sizeIndex];ink.push(stroke);point(e)}
 board.onpointermove=e=>{if(e.isPrimary)point(e)}
-board.onpointerup=board.onpointercancel=board.onlostpointercapture=()=>{stroke=null}
-function tool(i){if(i<6)pen=i;else{if(i===6)ink.pop();else ink=[];dirty=true;paint()}toolsUI()}
-function toolsUI(){$('pens').innerHTML=[...colors,'white','white'].map((c,i)=>'<button aria-label="'+['Чёрный','Розовый','Синий','Зелёный','Оранжевый','Ластик','Отменить','Очистить'][i]+'" class="'+(i===pen?'active':'')+'" style="background:'+c+'" onclick="tool('+i+')">'+(i<5?'':i===5?'◇':i===6?'↶':'×')+'</button>').join('')}
+board.onpointerup=e=>{if(!e.isPrimary)return;if(shape&&stroke&&stroke[0]<5)point(e);stroke=null}
+board.onpointercancel=board.onlostpointercapture=e=>{if(e.isPrimary)stroke=null}
+function tool(i){if(stroke)return;if(i<6){pen=i;if(i===5)shape=0}else{if(i===6)ink.pop();else ink=[];dirty=true;paint()}toolsUI()}
+function toolsUI(){
+ $('shapes').innerHTML=glyphs.map((path,i)=>'<button aria-pressed="'+(pen!==5&&shape===i)+'" aria-label="'+shapeNames[i]+'" title="'+shapeNames[i]+'" onclick="pickShape('+i+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg></button>').join('')
+ const size=sizes[sizeIndex]
+ $('thickness').innerHTML='<i style="width:'+size+'px;height:'+size+'px"></i>'+['Тонкая','Средняя','Толстая'][sizeIndex]
+ $('pens').innerHTML=[...colors,'white','white'].map((c,i)=>'<button aria-label="'+['Чёрный','Розовый','Синий','Зелёный','Оранжевый','Ластик','Отменить','Очистить'][i]+'" class="'+(i===pen?'active':'')+'" style="background:'+c+'" onclick="tool('+i+')">'+(i<5?'':i===5?'◇':i===6?'↶':'×')+'</button>').join('')}
 const stock=[
  ['🍅','Помидор',2,2,'Закрыть центр холста'],
  ['🎨','Ведро краски',3,4,'Залить почти весь рисунок'],
@@ -555,7 +666,11 @@ function setupFun(){
  s.fun={wheel:-1,claims:{},votes:{},offers:{},hints:{},robbed:{},lastBuy:{},hits:[],duelled:false}
  if(s.shop&&(s.r+1)%3===0){
   const f=s.fun
-  f.wheel=Math.floor(Math.random()*spins.length)
+  if(!s.wheelBag?.length)s.wheelBag=spins.map((_,i)=>i)
+  f.wheel=pickOne(s.wheelBag.length>1?s.wheelBag.filter(i=>i!==s.lastWheel):s.wheelBag)
+  s.lastWheel=f.wheel
+  s.wheelBag.splice(s.wheelBag.indexOf(f.wheel),1)
+  f.rotation=360*(4+Math.floor(Math.random()*3))-60*f.wheel+Math.floor(Math.random()*33)-16
   f.spin=Date.now()+3300;s.until=f.spin+16000
   if(f.wheel===3){
    const t=active(),wallets=t.map(money)
@@ -675,11 +790,11 @@ function drawForMe(){
  const start=performance.now()
  let i=0,k=1,written=0,part
  function step(now){
-  if(turnId!==token||s.stage!=='play'||s.artist!==id)return
-  const upto=Math.ceil(n*Math.min(1,(now-start)/2400))
+  if(turnId!==token||s.artist!==id)return
+  const upto=s.stage==='done'?n:Math.ceil(n*Math.min(1,(now-start)/2200))
   while(written<upto&&i<lines.length){
    const line=lines[i]
-   if(k===1){part=[line[0]];ink.push(part)}
+   if(k===1){part=Object.assign([line[0]],{weight:line.weight,shade:line.shade});ink.push(part)}
    part.push(line[k],line[k+1]);written++;k+=2
    if(k>=line.length){k=1;i++}
   }
@@ -702,10 +817,10 @@ function renderFun(){
  if(spin&&wheelTurn!==turnId){
   wheelTurn=turnId
   const icons=spins.map((x,i)=>'<i style="transform:rotate('+(60*i)+'deg) translateY(-82px)">'+x.split(' ')[0]+'</i>').join('')
-  block('wheelScreen','<div class="panel"><h2>Колесо судьбы</h2><div class="dial" style="--deg:'+(1440-60*f.wheel)+'deg;animation-delay:-'+Math.max(0,3300-(f.spin-now))+'ms">'+icons+'</div><b>'+spins[f.wheel]+'</b></div>')
+  block('wheelScreen','<div class="panel"><h2>Колесо судьбы</h2><div class="dial" style="--deg:'+(f.rotation??1440-60*f.wheel)+'deg;animation-delay:-'+Math.max(0,3300-(f.spin-now))+'ms">'+icons+'</div><b style="animation:resultIn .12s '+Math.max(0,f.spin-now-950)+'ms both">'+spins[f.wheel]+'</b></div>')
  }
  if(!spin)block('wheelScreen','')
- block('luck',f.wheel>=0&&!done?spins[f.wheel]:'')
+ block('luck',f.wheel>=0&&!done&&!spin?spins[f.wheel]:'')
  $('paper').className=($('paper').className||'').replace(/ *blind/g,'')+(playing&&id===s.artist&&eventIs(2)?' blind':'')
  block('notice',f.news?.until>now?f.news.text:'')
  let top='',alarm='',after='',menu='',extra=''
@@ -787,8 +902,33 @@ const station=[
  {title:'Каракули · фанк',url:'groove.mp3'}
 ]
 const player=$('player')
+let clips=localStorage.getItem('clips')==='on',cutStart=0,cutEnd=Infinity
 let program=station,queue=[],lastSong=null,blobUrl='',blocked=false,paused=localStorage.getItem('radioPause')==='1',badSongs=0
+function chooseCut(){
+ cutEnd=Infinity;cutStart=0
+ if(!clips||!Number.isFinite(player.duration)||player.duration<=25)return
+ const slack=player.duration-25
+ cutStart=slack*(.12+Math.random()*.76)
+ cutEnd=cutStart+25
+ player.currentTime=cutStart
+}
+function volume(){
+ const fade=Number.isFinite(cutEnd)?Math.max(0,Math.min(1,(player.currentTime-cutStart)/.65,(cutEnd-player.currentTime)/1.15)):1
+ return musicLevel.value*($('nightmare').hidden ? .008 : .002)*fade
+}
+player.onloadedmetadata=()=>{chooseCut();mix()}
+player.ontimeupdate=()=>{
+ if(!sound||player.paused||!Number.isFinite(cutEnd))return
+ if(player.currentTime>=cutEnd){cutEnd=Infinity;tune();return}
+ musicGain.gain.setTargetAtTime(volume(),sound.currentTime,.06)
+}
+$('clips').onclick=()=>{
+ clips=!clips
+ localStorage.setItem('clips',clips?'on':'off')
+ chooseCut();mix();radioUI()
+}
 function radioUI(){
+ $('clips').setAttribute?.('aria-pressed',String(clips))
  $('station').textContent=program===station?'КАРАКУЛИ FM  ·  ИНСТРУМЕНТАЛЫ':'МОИ ПЕСНИ  ·  ТОЛЬКО НА ЭТОМ УСТРОЙСТВЕ'
  $('nowPlaying').textContent=blocked?'Нажми «Играть» для запуска':lastSong?.title||'Эфир готов'
  $('radioPlay').textContent=paused||blocked||!Number(musicLevel.value)?'▶ Играть':'Ⅱ Пауза'
@@ -815,6 +955,8 @@ function tune(){
  lastSong=queue.shift()
  if(blobUrl)URL.revokeObjectURL(blobUrl)
  blobUrl=lastSong.file?URL.createObjectURL(lastSong.file):''
+ cutEnd=Infinity
+ if(sound&&clips)musicGain.gain.setTargetAtTime(0,sound.currentTime,.02)
  player.src=blobUrl||lastSong.url
  radioUI();playRadio()
 }
@@ -849,7 +991,7 @@ radioUI()
 function mix(){
  $('speaker').textContent=Number(musicLevel.value)||Number(roarLevel.value)?'🔊':'🔇'
  if(!sound)return
- musicGain.gain.setTargetAtTime(musicLevel.value*($('nightmare').hidden ? .008 : .002),sound.currentTime,.045)
+ musicGain.gain.setTargetAtTime(volume(),sound.currentTime,.045)
  roarGain.gain.setTargetAtTime(roarLevel.value*.007,sound.currentTime,.012)
 }
 function unlockSound(){
@@ -1051,6 +1193,7 @@ function sausage(a){
 }
 
 function render(){
+showUpdate(s.stage==='play'||s.stage==='pick')
 showResult();
 elect()
 let team=active(),waiting=s.r<0,can=team.length>=2&&online
@@ -1073,7 +1216,7 @@ function replay(){
  if(s.stage!=='done'||token!==turnId)return
  const f=Math.min(1,(now-start)/5500),upto=Math.ceil(n*f)
  let left=upto,pieces=[]
- for(let line of ink){if(left<=0)break;pieces.push(line.slice(0,1+left*2));left-=(line.length-1)/2}
+ for(let line of ink){if(left<=0)break;pieces.push(Object.assign(line.slice(0,1+left*2),{weight:line.weight,shade:line.shade}));left-=(line.length-1)/2}
  paint(pieces)
  const messages=s.events.filter(e=>Math.min(n,e.n)<=upto)
  $('film').textContent=messages.slice(-2).map(e=>e.text).join('  ·  ')||'С чего всё начиналось…'
@@ -1110,7 +1253,7 @@ function roundView(team,can){
  const hint=hints[s.mode]&&sec<=Math.round(hints[s.mode]*duration(s.bonus-1)/seconds[s.mode])
  $('word').textContent=pick?(artist?'Что нарисуешь?':label(a)+' выбирает слово…'):done?(secret?'Это '+secret+'!':'Художник вышел'):artist?secret:hint?secret[0].toUpperCase()+' '+secret.slice(1).replace(/[а-яё]/g,'_ ').trim():'Что на рисунке?'
  board.hidden=pick
- $('pens').hidden=!artist||done||pick;$('form').hidden=artist||done||pick
+ $('drawingTools').hidden=$('pens').hidden=!artist||done||pick;$('form').hidden=artist||done||pick
  feed()
  let tag=turnId+s.stage+host+team.join(',')+can+s.winners.length
  if(ui!==tag){ui=tag;toolsUI()
@@ -1125,7 +1268,7 @@ function roundView(team,can){
 if(owner&&s.stage==='done'&&!s.payout)s.payout={guess:2,art:s.bonus}
 if(owner&&s.shop&&!s.fun&&s.r>=0){s.fun={wheel:-1,claims:{},votes:{},offers:{},hints:{},robbed:{},lastBuy:{},duelled:false}}
 if(owner)setInterval(tickFun,150)
-Object.assign(window,{trigger,orderDrawing,hideScare,toggleScares,panelMode,rateAgain,toggleStore,aim,spend,askExit,cancelExit,finishRoom,dismiss,next,choose,replay,tool,rename,skip});if(owner)setInterval(advertise,2400);setInterval(render,350);setInterval(beat,1200);setInterval(()=>{if(online&&dirty&&id===s.artist)pushInk()},130)
+Object.assign(window,{trigger,pickShape,nextSize,orderDrawing,hideScare,toggleScares,panelMode,rateAgain,toggleStore,aim,spend,askExit,cancelExit,finishRoom,dismiss,next,choose,replay,tool,rename,skip});if(owner)setInterval(advertise,2400);setInterval(render,350);setInterval(beat,1200);setInterval(()=>{if(online&&dirty&&id===s.artist)pushInk()},130)
 render()
 
 }
