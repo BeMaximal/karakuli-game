@@ -40,16 +40,40 @@ body:has(.veil:not([hidden])){overflow:hidden}body:has(#reveal:not([hidden])) #b
 @keyframes quake{0%,100%{translate:0 0}20%{translate:3% -3%}40%{translate:-4% 4%}60%{translate:2% 2%}80%{translate:-2% -3%}}
 @media(prefers-reduced-motion:reduce){#birds i,.splat,.drips,#paper.rumble canvas,.rubble,.tunnel{animation:none}}
 
- .h7,.h8{background:#ffd49d;color:#702608}.mine .badge{border:1px solid currentColor}#warmFeedback{display:block;text-align:center;overflow-wrap:anywhere;margin:6px auto;padding:6px 12px;width:fit-content;border-radius:10px;font-size:14px;font-weight:750}#warmFeedback:empty{display:none}</style><div class="veil" id="store" hidden role="dialog" aria-modal="true" aria-label="Магазин приколов">
+ .h7,.h8{background:#ffd49d;color:#702608}.mine .badge{border:1px solid currentColor}#warmFeedback{display:block;text-align:center;overflow-wrap:anywhere;margin:6px auto;padding:6px 12px;width:fit-content;border-radius:10px;font-size:14px;font-weight:750}#warmFeedback:empty{display:none}#quick,#targets,.votes{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+#quick button,#special button,#funMenu button,#postgame button,#again button{width:auto;padding:7px 9px;font-size:14px;margin:3px 2px;overflow-wrap:anywhere}
+#postgame{margin-top:10px;padding:10px 0;border-block:1px dashed #b3a8cf}
+#postgame .votes{flex-wrap:nowrap;margin:3px 0 7px}
+#postgame .votes button{flex:1;padding:6px 1px;margin:0;font-size:clamp(12px,3.6vw,17px)}
+#postgame .picked{background:#dfff63}
+#funMenu,#special>div,#luck{background:#fff8df;border:2px solid #271b3f;border-radius:13px;margin:7px 0;padding:7px;font-size:15px;overflow-wrap:anywhere}
+#special .potato{background:#ffbd8a;font-weight:bold}
+#luck{background:#ffdcf2;font-weight:800}
+.gold{background:#ffe28b}
+#alerts,#notice{position:fixed;z-index:132;left:50%;transform:translateX(-50%);max-width:94vw;border:2px solid;border-radius:17px;padding:9px;background:#fff5d3;box-shadow:3px 4px #24172f;text-align:center;font-weight:800;overflow-wrap:anywhere}
+#alerts{top:15%;width:min(390px,93vw)}
+#alerts button{width:100%;font-size:22px;padding:13px;margin:4px 0}
+#alerts .defend{background:#9beaff}
+#notice{top:5px;pointer-events:none;width:max-content;font-size:14px}
+#paper.blind canvas{opacity:0}#paper.blind{background:#261e40;border-radius:16px}
+#paper.blind:before{content:'🙈 Рисуй по памяти';display:grid;place-items:center;position:absolute;inset:0;color:white;font-size:22px;font-weight:900;pointer-events:none}
+#wheelScreen{z-index:109}
+.dial{width:220px;aspect-ratio:1;border-radius:50%;border:5px solid;position:relative;margin:25px auto 18px;background:conic-gradient(from -30deg,#ffd665 60deg,#ff95bb 60deg 120deg,#a1edff 120deg 180deg,#dfff63 180deg 240deg,#e3c3ff 240deg 300deg,#ffb793 300deg);animation:fortune 2.35s cubic-bezier(.18,.7,.23,1) both}
+.dial i{font-style:normal;position:absolute;inset:50% auto auto 50%;width:40px;height:40px;margin:-20px;line-height:40px;font-size:30px}
+.dial:after{content:'★';position:absolute;inset:35%;display:grid;place-items:center;border-radius:50%;background:white;font-size:32px;border:3px solid}
+#wheelScreen h2:after{content:'▼';position:relative;display:block;top:31px;z-index:1;line-height:0}
+@keyframes fortune{from{transform:rotate(0)}to{transform:rotate(var(--deg))}}
+@media(prefers-reduced-motion:reduce){.dial{animation:none;transform:rotate(var(--deg))}}
+.brushBack{position:absolute;inset:0;display:grid;place-content:center;font-size:clamp(54px,17vw,90px);line-height:1;transform:rotate(-16deg)}#quick{margin-top:6px}#postgame button{max-width:100%}</style><div id="wheelScreen" class="veil" hidden></div><div id="notice" hidden aria-live="polite"></div><div id="alerts" hidden></div><div class="veil" id="store" hidden role="dialog" aria-modal="true" aria-label="Магазин приколов">
 <div class="panel"><header><b>Приколы</b><span id="balance"></span><button aria-label="Закрыть" onclick="toggleStore()">×</button></header>
 <p>Кого разыграть?</p><div id="targets"></div><div id="catalog"></div>
-<small>Один прикол за раунд. На старте 5 монет. За раунд +1, за отгадку ещё +3, художнику за угаданный рисунок ещё +2. Очки не тратятся.</small></div></div>
+<small>Кидай сколько хочешь с паузой 1,2 с. На старте 5 монет. За раунд +1, за отгадку ещё +4, художнику за угаданный рисунок ещё +3.</small></div></div>
 
 <div id="reveal" class="veil" hidden role="dialog" aria-modal="true" aria-labelledby="answer">
  <div class="panel">
  <span id="outcome"></span>
  <h1 id="answer"></h1>
- <div id="earned"></div><strong id="chainline"></strong>
+ <div id="earned"></div><strong id="chainline"></strong><div id="postgame" hidden></div>
  <button id="forward" onclick="next()">Следующий раунд →</button>
  <button class="alt" onclick="dismiss()">Посмотреть рисунок</button>
  <button class="exit" onclick="askExit()" id="endcard"></button>
@@ -60,13 +84,13 @@ body:has(.veil:not([hidden])){overflow:hidden}body:has(#reveal:not([hidden])) #b
 <button id="agree" onclick="finishRoom()"></button><button class="alt" onclick="cancelExit()">Остаться</button>
 </div></div>
 <div id="celebration" aria-live="polite"></div>
-<main id="front" hidden><section><h1>Что за<br>каракули?</h1><b id="who"></b><div id="create" hidden><p><input id="title" value="У Максима" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" onchange="document.getElementById('desc').textContent=['Простые предметы. Первая буква в середине хода.','Слова посложнее. Подсказка в последней трети хода.','Понятия и фразы. На выбор 120, 90 или 60 секунд. Без подсказок.'][this.value]"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><p id="desc">Слова посложнее. Подсказка в последней трети хода.</p><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Магазин приколов</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share(this)">Ссылка для друзей</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
+<main id="front" hidden><section><h1>Что за<br>каракули?</h1><b id="who"></b><div id="create" hidden><p><input id="title" value="У Максима" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" onchange="document.getElementById('desc').textContent=['Простые предметы. Первая буква в середине хода.','Слова посложнее. Подсказка в последней трети хода.','Понятия и фразы. На выбор 120, 90 или 60 секунд. Без подсказок.'][this.value]"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><p id="desc">Слова посложнее. Подсказка в последней трети хода.</p><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Приколы, миссии и дуэли</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share(this)">Ссылка для друзей</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
 <main id="main" hidden><header>Что за каракули? <span id="net">Соединяемся…</span></header><button id="exitTop" class="exit" onclick="askExit()"></button>
 <section id="lobby"><svg viewBox="0 0 190 105" fill="none" stroke="#231c37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffe26b" d="M38 42L45 6 75 26Q90 23 101 28L134 9 130 49C165 121 1 113 38 42Z"/><path d="M58 54L58 59M103 54L103 59M74 69Q82 82 87 68Q94 82 101 69M47 64L15 58M48 71L9 78M120 66L152 55M121 73L162 80"/><path stroke="#8857ed" d="M151 18Q147 3 164 5T165 27L165 32M165 41v1"/></svg><h1>Что за<br>каракули?</h1><p><b id="roomTitle"></b><br>От двух игроков · 3 круга<br><small>Выбирай слово и время. Рискуй ради очков!</small></p><label>Твоё имя<br><input id="nick" maxlength="15" style="width:90%" onfocus="this.select()" oninput="rename()"></label><div id="seats"></div><button class="alt" onclick="share(this)">Скопировать ссылку</button><p id="note">Откройте одну ссылку на трёх телефонах.</p></section>
 <div id="game" hidden><div id="scores"></div><header><span id="turn"></span><span id="clock"></span></header><h2 id="word"></h2>
-<div id="shopBar"><button id="shopButton" hidden onclick="toggleStore()"></button><span id="prankNote"></span></div><div id="paper"><canvas width="720" height="540" id="board"></canvas><div id="mess" aria-hidden="true"></div><div id="birds" aria-hidden="true"></div></div><div id="film"></div><nav id="pens"></nav>
+<div id="luck" hidden></div><div id="shopBar"><button id="shopButton" hidden onclick="toggleStore()"></button><span id="prankNote"></span></div><div id="paper"><canvas width="720" height="540" id="board"></canvas><div id="mess" aria-hidden="true"></div><div id="birds" aria-hidden="true"></div></div><div id="film"></div><nav id="pens"></nav>
 <form id="form"><input id="guess" maxlength="42" placeholder="Твоя догадка" autocomplete="off" enterkeyhint="send"><button>Угадать</button></form><output id="warmFeedback" aria-live="polite"></output>
-<div id="action"></div><div id="log"></div><small id="hint"></small><p><button class="alt" onclick="share(this)">Пригласить по ссылке</button></p></div></main>
+<div id="special" hidden></div><div id="quick" hidden></div><div id="funMenu" hidden></div><div id="again" hidden></div><div id="action"></div><div id="log"></div><small id="hint"></small><p><button class="alt" onclick="share(this)">Пригласить по ссылке</button></p></div></main>
 <script src="mqtt.min.js"></script><script>
 const $=id=>document.getElementById(id),colors=['#231c37','#ff4267','#2775ff','#0cb676','#ffae16','#ffffff']
 const words='осьминог пельмень русалка кактус динозавр пылесос шашлык будильник вертолёт жираф крокодил единорог холодильник подушка чемодан вулкан пингвин пират самокат улитка медуза банан носорог русалка корона акула блин ракета снеговик чайник гитара попугай мышка дракон молния арбуз унитаз зонт пицца призрак кровать трактор пончик яичница кальмар коала корабль мухомор паук варежка ёжик светофор колесо вампир дельфин торт бабочка гусеница тыква самолёт зебра купальник мороженое кенгуру ананас привидение робот картошка кактус снеговик наушники сковородка акула лягушка клоун автобус скелет верблюд подкова ёлка роза кошка собака сова летучая-мышь барабан подлодка усы тапочки очки зеркало свеча мельница замок комар радуга борода рыбалка пляж цирк танец свадьба караоке чихание опоздание пикник'.split(' ').map(x=>x.replace('-',' '))
@@ -147,7 +171,7 @@ function showResult(){
  $('outcome').textContent=ok?'✓ Угадали!':'Никто не угадал'
  $('outcome').style.background=ok?'#dfff63':'#ffca92'
  $('answer').textContent=s.word||'Слово не выбрано'
- $('earned').textContent=ok?s.winners.map((j,k)=>label(j)+' +'+(k?1:2)).concat(label(s.artist)+' +'+s.bonus).join(' · '):'В этом раунде без очков'
+ $('earned').textContent=ok?s.winners.map((j,k)=>label(j)+' +'+(k?1:guessPoints())).concat(label(s.artist)+' +'+artPoints()).join(' · '):'В этом раунде без очков'
  $('chainline').textContent=s.winners.filter(j=>milestone(s.chains[j])).map(j=>['🔥','⚡','👑'][s.chains[j]>=10?2:s.chains[j]===5?1:0]+' '+label(j)+' · '+s.chains[j]+' подряд').join(' · ')
  $('forward').hidden=!owner||s.r+1>=s.total
  $('forward').disabled=!online||active().length<2
@@ -189,7 +213,7 @@ post=async function(type,data={}){
  if(!online)return
  const iv=crypto.getRandomValues(new Uint8Array(12)),buf=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key,enc.encode(JSON.stringify({id,nick,rank,started,age:Math.round(Date.now()-started),seq:++serial,type,...data})))
  if(type==='shutdown'&&online)return new Promise(resolve=>{client.publish(topic,btoa(String.fromCharCode(...iv,...new Uint8Array(buf))),{qos:1},resolve);setTimeout(resolve,2500)})
- if(online)client.publish(topic,btoa(String.fromCharCode(...iv,...new Uint8Array(buf))),{qos:(type==='guess'||type==='prank')?1:0})
+ if(online)client.publish(topic,btoa(String.fromCharCode(...iv,...new Uint8Array(buf))),{qos:(type==='guess'||type==='prank'||type==='fun')?1:0})
 }
 client.on('message',async(t,msg)=>{try{
 if(t===listing){if(msg.toString()==='?')advertise();return}
@@ -204,6 +228,7 @@ elect()
 if(p.type==='join'||!old){post('hi');if(owner)sync()}
 if(!owner&&p.type==='state'&&p.body?.room===room&&p.body.id===p.id&&p.body.time>last&&await valid(p)&&p.body.time>last){host=p.id;lastSigned=Date.now();last=p.body.time;offset=last-Date.now();s=p.body.s;apply()}
 if(p.type==='ink'&&p.id===s.artist&&p.t===turnId&&p.rev>rev){rev=p.rev;ink=p.ink;if(!replayFrame)paint()}
+if(admin()&&p.type==='fun'&&p.t===s.t)handleFun(p.id,p.act,p.val)
 if(admin()&&p.t===s.t&&p.type==='pick'&&p.id===s.artist&&s.stage==='pick')choose(p.i)
 if(admin()&&p.t===s.t&&s.stage==='play'){
  if(p.type==='prank')purchase(p.id,p.i,p.target);if(p.type==='guess')check(p.id,p.text)
@@ -339,6 +364,7 @@ function freshChoices(mode){
 function next(){
  elect()
  let team=active()
+ if(s.fun?.fight?.kind==='duel'&&s.fun.fight.end>Date.now())return
  if(!admin()||team.length<2||!['wait','done'].includes(s.stage))return
  if(s.r<0||s.r+1>=s.total){s.r=-1;s.pts={};if(s.shop)s.coins={};s.total=team.length*3;s.artist=''}
  const order=s.order??[id,...Object.keys(s.labels).filter(j=>j!==id)]
@@ -352,23 +378,25 @@ function next(){
  const choice=options[Math.floor(Math.random()*options.length)]
  choices.push(choice);s.bag.splice(s.bag.indexOf(choice),1)
  }
- s={...s,...(s.shop?{pranks:[],used:{}}:{}),r:s.r+1,artist,t:rand(),choices,word:'',stage:'pick',log:[],attempts:0,events:[],winners:[],until:Date.now()+16000,bonus:0}
- sync()
+ s={...s,payout:null,...(s.shop?{pranks:[],used:{}}:{}),r:s.r+1,artist,t:rand(),choices,word:'',stage:'pick',log:[],attempts:0,events:[],winners:[],until:Date.now()+16000,bonus:0}
+ setupFun();sync()
 }
-function duration(i){return Math.round(seconds[s.mode]*[1,.75,.5][i])}
+function duration(i){return eventIs(4)?15:Math.round(seconds[s.mode]*[1,.75,.5][i])}
 function choose(i){
- if(s.stage!=='pick'||![0,1,2].includes(i))return
+ if(s.fun?.spin>timeNow()||s.stage!=='pick'||![0,1,2].includes(i))return
  if(!admin()){if(id===s.artist)post('pick',{i,t:s.t});return}
- s.eligible=active().filter(j=>j!==s.artist);s.word=s.choices[i];s.bonus=i+1;s.began=Date.now();s.stage='play';s.until=Date.now()+duration(i)*1000;sync()
+ s.eligible=active().filter(j=>j!==s.artist);s.word=s.choices[i];s.bonus=i+1;s.began=Date.now();s.stage='play';s.until=Date.now()+duration(i)*1000;startBomb();sync()
 }
 function end(){
  if(s.stage==='done')return
+ s.payout={guess:guessPoints(),art:artPoints()}
+ if(s.fun){delete s.fun.bomb;delete s.fun.fight;delete s.fun.offer}
  if(s.shop){
- for(const j of new Set([s.artist,...(s.eligible||[]),...s.winners]))s.coins[j]=money(j)+1+(s.winners.includes(j)?3:j===s.artist&&s.winners.length?2:0)
+ for(const j of new Set([s.artist,...(s.eligible||[]),...s.winners]))s.coins[j]=money(j)+1+(s.winners.includes(j)?4:j===s.artist&&s.winners.length?3:0)
  }
  s.stage='done';s.finished=Date.now();s.chains??={};for(const j of s.eligible||[]){if(!s.winners.includes(j))s.chains[j]=0}for(const j of s.winners)s.chains[j]=(s.chains[j]||0)+1
- if(s.winners.length){s.pts[s.artist]=(s.pts[s.artist]||0)+s.bonus
- s.winners.forEach((j,k)=>s.pts[j]=(s.pts[j]||0)+(k?1:2))}
+ if(s.winners.length){s.pts[s.artist]=(s.pts[s.artist]||0)+artPoints()
+ s.winners.forEach((j,k)=>s.pts[j]=(s.pts[j]||0)+(k?1:guessPoints()))}
  sync()
 }
 function norm(x){return x.toLowerCase().replaceAll('ё','е').replace(/[^а-я]/g,'')}
@@ -388,7 +416,9 @@ function check(j,x){
 }
 function sync(){if(!admin())return
 for(let j of active()){s.labels[j]=label(j);s.pts[j]??=0}
-localStorage.setItem(room+'saved',JSON.stringify(s));apply();sign({s:structuredClone(s),room,id,time:Date.now()}).then(packet=>post('state',packet))}
+localStorage.setItem(room+'saved',JSON.stringify(s));apply();const publicState=structuredClone(s)
+ if(publicState.fun?.fight?.turns)for(const j of Object.keys(publicState.fun.fight.turns))publicState.fun.fight.turns[j]=true
+ sign({s:publicState,room,id,time:Date.now()}).then(packet=>post('state',packet))}
 function apply(){
  if(s.stage==='pick'||s.stage==='play')loadHeat(s.word)
  if(s.stage!=='done'&&replayFrame){cancelAnimationFrame(replayFrame);replayFrame=0}if(s.stage!=='done')$('film').textContent='';if(s.stage!=='play')stroke=null;if(s.t!==turnId){$('celebration').innerHTML='';turnId=s.t;pending=0;$('store').hidden=true;stroke=null;rev=0;ink=[];dirty=false;pen=0
@@ -412,7 +442,7 @@ function paint(lines=ink){ctx.clearRect(0,0,720,540);ctx.lineCap=ctx.lineJoin='r
 for(let a of lines){if(a[0]===6){sausage(a);continue}ctx.beginPath();ctx.strokeStyle=colors[a[0]];ctx.lineWidth=a[0]===5?37:7;ctx.moveTo(a[1],a[2]);ctx.lineTo(a[1]+.1,a[2]);for(let i=3;i<a.length;i+=2)ctx.lineTo(a[i],a[i+1]);ctx.stroke()}}
 function point(e){if(!stroke)return;
 if(stroke[0]!==5){
- const type=s.pranks?.some(p=>p.i===2&&p.end>Date.now()+offset)?6:pen
+ const type=s.pranks?.some(p=>p.i===2&&!p.returnedBrush&&p.end>Date.now()+offset)?6:pen
  if(type!==stroke[0]){stroke=[type];ink.push(stroke)}
 }
 let b=board.getBoundingClientRect(),x=Math.round((e.clientX-b.left)*720/b.width),y=Math.round((e.clientY-b.top)*540/b.height)
@@ -423,7 +453,7 @@ if(stroke[0]===6){
 }
 if(stroke.length>2&&Math.hypot(stroke.at(-2)-x,stroke.at(-1)-y)<4)return
 stroke.push(x,y);dirty=true;paint()}
-board.onpointerdown=e=>{if(id!==s.artist||s.stage!=='play'||!e.isPrimary)return;e.preventDefault();board.setPointerCapture(e.pointerId);stroke=[pen!==5&&s.pranks?.some(e=>e.i===2&&e.end>Date.now()+offset)?6:pen];ink.push(stroke);point(e)}
+board.onpointerdown=e=>{if(id!==s.artist||s.stage!=='play'||!e.isPrimary)return;e.preventDefault();board.setPointerCapture(e.pointerId);stroke=[pen!==5&&s.pranks?.some(e=>e.i===2&&!e.returnedBrush&&e.end>Date.now()+offset)?6:pen];ink.push(stroke);point(e)}
 board.onpointermove=e=>{if(e.isPrimary)point(e)}
 board.onpointerup=board.onpointercancel=board.onlostpointercapture=()=>{stroke=null}
 function tool(i){if(i<6)pen=i;else{if(i===6)ink.pop();else ink=[];dirty=true;paint()}toolsUI()}
@@ -438,36 +468,206 @@ const stock=[
 ]
 let victim='',pending=0,shopKey='',fxKey='',flipped=false
 const money=j=>s.coins?.[j]??5
+const spins=['💎 Двойные очки','🎁 Приколы бесплатно','🙈 Рисуем вслепую','🔄 Обмен кошельками','⚡ Всего 15 секунд','🎪 Двойная атака · каждый второй бесплатно']
+const faces=['🗿','💀','🤡','🔥','🖼️'],captions=['Что это было?','Удали','Мой кот рисует лучше','Огонь','В Третьяковку!'],hands=['✊','✌️','🖐️']
+const tasks=['Рассмеши кого-нибудь, не произнося ни слова.','Добейся вопроса «Ты серьёзно?»','Сделай так, чтобы кто-нибудь сказал «картошка».','Уговори другого игрока мяукнуть.','Заставь кого-нибудь повторить за тобой жест.','Вставь «по мнению экспертов» дважды за раунд.','Пусть кто-то из игроков покажет тебе большой палец.','Объясни вслух, почему тут точно есть огурец.','Изобрази чайник и добейся смеха.','Вызови у кого-нибудь желание дать тебе пять.','Пусть кто-нибудь спросит «Зачем?»','Незаметно назови всех игроков по отчеству.']
+const pickOne=a=>a[Math.floor(Math.random()*a.length)]
+const eventIs=i=>s.shop&&s.fun?.wheel===i
+const multiplier=()=>eventIs(0)?2:1
+const price=(i,j=id)=>eventIs(1)||eventIs(5)&&(s.fun.purchases?.[j]||0)%2===1?0:stock[i][2]
+const cooling=j=>timeNow()-(s.fun?.lastBuy?.[j]||0)<1200
+const guessPoints=()=>s.payout?.guess??3*multiplier()
+const artPoints=()=>s.payout?.art??(s.bonus+1)*multiplier()
+const timeNow=()=>Date.now()+offset
+const give=(j,n)=>{s.coins[j]=Math.max(0,money(j)+n)}
+const note=text=>{s.fun.news={text,until:Date.now()+4300}}
+const mission=()=>tasks[(parseInt(id.slice(0,6),16)+s.r+parseInt(s.t.slice(-5),16))%tasks.length]
+function setupFun(){
+ s.fun={wheel:-1,claims:{},votes:{},offers:{},hints:{},robbed:{},lastBuy:{},hits:[],duelled:false}
+ if(s.shop&&(s.r+1)%3===0){
+  const f=s.fun
+  f.wheel=Math.floor(Math.random()*spins.length)
+  f.spin=Date.now()+3300;s.until=f.spin+16000
+  if(f.wheel===3){
+   const t=active(),wallets=t.map(money)
+   t.forEach((j,k)=>s.coins[j]=wallets[(k+1)%t.length])
+  }
+ }
+}
+function startBomb(){
+ if(!s.shop||!s.fun||s.until-s.began<12000)return
+ const delay=Math.min(9000,Math.floor((s.until-s.began)/4))
+ s.fun.bomb={holder:pickOne(active()),start:s.began+delay,end:s.began+delay+8000,lock:0}
+}
+function tickFun(){
+ if(!admin()||!s.shop||!s.fun)return
+ const f=s.fun,b=f.bomb,now=Date.now()
+ let changed=false
+ if(s.stage==='play'&&b&&now>=b.end){
+  const target=b.holder,i=pickOne([0,1,3,5])
+  s.pranks.push({i,target,from:target,bomb:true,end:now+stock[i][3]*1000})
+  note('💥 '+label(target)+' получает '+stock[i][0]);delete f.bomb;changed=true
+ }
+ if(f.fight&&now>f.fight.end){
+  note(f.fight.kind==='rob'?'Ограбление сорвалось':'Дуэль закончилась без победителя')
+  delete f.fight;changed=true
+ }
+ if(f.offer&&now>f.offer.end){delete f.offer;changed=true}
+ if(changed)sync()
+}
+function trigger(act,val=''){
+ if(!online||!host)return
+ if(admin())handleFun(id,act,val)
+ else post('fun',{t:s.t,act,val})
+}
+function handleFun(j,act,v){
+ if(!admin()||!s.shop||!s.fun||!active().includes(j))return
+ const f=s.fun,now=Date.now(),b=f.bomb,d=f.fight
+ const play=s.stage==='play'&&now<s.until,done=s.stage==='done'
+ const other=typeof v==='string'&&j!==v&&active().includes(v)
+ const valid=(n,k)=>Number.isInteger(n)&&n>=0&&n<k
+ if(act==='shield'&&play){
+  const p=s.pranks.find(p=>p.token===v&&p.target===j&&p.shield>now&&!p.reflected)
+  if(!p)return
+  p.target=p.from;p.from=j;p.reflected=true;p.shield=0;p.end=now+stock[p.i][3]*1000
+  if(p.i===2&&p.target!==s.artist)p.returnedBrush=true
+  note('🛡 '+label(j)+' возвращает прикол!')
+ }else if(act==='pass'&&play&&other&&b&&b.holder===j&&now>=b.start&&now<b.end&&now>=b.lock){
+  b.holder=v;b.lock=now+500
+ }else if(act==='claim'&&play&&!f.claims[j]){
+  f.claims[j]=true;give(j,3);note('🤫 '+label(j)+' выполнил миссию · +3 🪙')
+ }else if(act==='offer'&&play&&j!==s.artist&&money(j)>=2&&!f.offers[j]&&!f.offer){
+  f.offer={by:j,end:now+9000};f.offers[j]=true
+ }else if(act==='reply'&&play&&j===s.artist&&f.offer&&now<f.offer.end){
+  const x=f.offer.by;delete f.offer
+  if(v===1&&money(x)>=2&&active().includes(x)){
+   give(x,-2);give(j,2)
+   f.hints[x]=s.word.split(' ').map(w=>w.length<=2?'•'.repeat(w.length):w[0]+'•'.repeat(w.length-2)+w.at(-1)).join(' ')
+   note('🚨 '+label(x)+' и '+label(j)+' подозреваются в коррупции!')
+  }else note('Подкуп не удался. Монеты на месте.')
+ }else if(act==='rob'&&play&&other&&!d&&!f.robbed[j]&&money(j)>=2&&money(v)>=2&&s.until-now>5000){
+  f.robbed[j]=true;const go=now+1800+Math.floor(Math.random()*1700)
+  f.fight={kind:'rob',a:j,b:v,go,end:go+4000}
+ }else if(act==='grab'&&play&&d?.kind==='rob'&&[d.a,d.b].includes(j)&&now>=d.go&&now<d.end){
+  const loser=j===d.a?d.b:d.a,n=Math.min(2,money(loser))
+  give(loser,-n);give(j,n);delete f.fight;note('💰 '+label(j)+' быстрее! +'+n+' 🪙')
+ }else if(act==='vote'&&done&&valid(v,5)){
+  f.votes[j]=v
+ }else if(act==='duel'&&done&&other&&!d&&!f.duelled){
+  f.fight={kind:'duel',a:j,b:v,end:now+9000,turns:{}}
+ }else if(act==='accept'&&done&&d?.kind==='duel'&&j===d.b&&!d.accepted&&now<d.end){
+  if(v===1){d.accepted=true;d.end=now+10000;f.duelled=true}
+  else{delete f.fight;note('Дуэль отклонена')}
+ }else if(act==='hand'&&done&&d?.accepted&&[d.a,d.b].includes(j)&&valid(v,3)&&d.turns[j]===undefined&&now<d.end){
+  d.turns[j]=v
+  const x=d.turns[d.a],y=d.turns[d.b]
+  if(x!==undefined&&y!==undefined){
+   const win=(y-x+3)%3===1?d.a:d.b
+   if(x!==y)give(win,3)
+   f.result=label(d.a)+' '+hands[x]+' : '+hands[y]+' '+label(d.b)+' · '+(x===y?'Ничья!':label(win)+' +3 🪙')
+   delete f.fight
+  }
+ }else return
+ sync()
+}
+
+let funTab='',funTurn='',wheelTurn=''
+const block=(name,html)=>{const el=$(name);if(el._was!==html){el.innerHTML=html;el._was=html}el.hidden=!html}
+const tap=(txt,cmd,cls='',disabled=false)=>'<button class="'+cls+'" '+(disabled?'disabled':'')+' onclick="'+cmd+'">'+txt+'</button>'
+const sendBtn=(txt,act,value='',cls='',off=false)=>tap(txt,"trigger('"+act+"',"+(typeof value==='number'?value:"'"+value+"'")+")",cls,off)
+function panelMode(tab){funTab=funTab===tab?'':tab;renderFun()}
+function rateAgain(){dismissed='';render()}
+function partyButtons(team,act,omitPoor=false){
+ return team.filter(j=>j!==id).map(j=>sendBtn(label(j),act,j,'',omitPoor&&money(j)<2)).join('')
+}
+function renderFun(){
+ const f=s.fun,now=timeNow(),team=active()
+ const playing=s.stage==='play',done=s.stage==='done'
+ if(funTurn!==turnId){funTab='';funTurn=turnId}
+ if(!s.shop||!f||s.r<0){
+  for(const n of ['wheelScreen','quick','funMenu','special','postgame','alerts','again','notice','luck'])block(n,'')
+  return
+ }
+ const secs=t=>Math.max(0,Math.ceil((t-now)/1000))
+ const spin=f.spin>now&&s.stage==='pick'
+ if(spin&&wheelTurn!==turnId){
+  wheelTurn=turnId
+  const icons=spins.map((x,i)=>'<i style="transform:rotate('+(60*i)+'deg) translateY(-82px)">'+x.split(' ')[0]+'</i>').join('')
+  block('wheelScreen','<div class="panel"><h2>Колесо судьбы</h2><div class="dial" style="--deg:'+(1440-60*f.wheel)+'deg;animation-delay:-'+Math.max(0,3300-(f.spin-now))+'ms">'+icons+'</div><b>'+spins[f.wheel]+'</b></div>')
+ }
+ if(!spin)block('wheelScreen','')
+ block('luck',f.wheel>=0&&!done?spins[f.wheel]:'')
+ $('paper').className=($('paper').className||'').replace(/ *blind/g,'')+(playing&&id===s.artist&&eventIs(2)?' blind':'')
+ block('notice',f.news?.until>now?f.news.text:'')
+ let top='',alarm='',after='',menu='',extra=''
+ const fight=f.fight,b=f.bomb
+ if(playing){
+  top=tap(f.claims[id]?'✓ Миссия':'🤫 Миссия',"panelMode('secret')",'alt')+tap('💰 Налёт',"panelMode('rob')",'gold')
+  if(id!==s.artist)top+=sendBtn('🤝 Подкуп · 2','offer','','alt',!!f.offers[id]||!!f.offer||money(id)<2)
+  if(funTab==='secret')menu=f.claims[id]?'Задание выполнено · +3 🪙':mission()+'<br>'+sendBtn('Готово · +3 🪙','claim')
+  if(funTab==='rob')menu=f.robbed[id]?'Один налёт за ход':money(id)<2?'Нужно 2 монеты':fight?'Уже идёт схватка':s.until-now<5000?'Поздно, попробуй в следующем раунде':'Кто первым нажмёт «Хватай!», заберёт 2 🪙 у соперника.<br>'+partyButtons(team,'rob',true)
+  if(f.hints[id])extra+='<div>🤫 Твоя подсказка · <b>'+f.hints[id]+'</b></div>'
+  if(f.offer&&f.offer.end>now&&id===s.artist)extra+='<div>'+label(f.offer.by)+' предлагает 2 🪙 за буквы '+sendBtn('Дать','reply',1)+sendBtn('Отказать','reply',0,'alt')+'</div>'
+  if(f.offer?.by===id&&f.offer.end>now)extra+='<div>🤝 Ждём решения художника</div>'
+  if(b&&now>=b.start&&now<b.end)extra+='<div class="potato">💣 '+(b.holder===id?'Брось кому-нибудь!':label(b.holder))+' · '+secs(b.end)+' с '+(b.holder===id?partyButtons(team,'pass'):'')+'</div>'
+  const hit=s.pranks.find(p=>p.target===id&&p.shield>now&&!p.reflected)
+  if(hit)alarm+=sendBtn('🛡 Отразить '+stock[hit.i][0]+'!','shield',hit.token,'defend')
+  if(fight?.kind==='rob'&&[fight.a,fight.b].includes(id)&&now<fight.end){
+   const ready=now>=fight.go
+   alarm+='<div>💰 '+label(fight.a)+' против '+label(fight.b)+' · 2 🪙</div>'+sendBtn(ready?'ХВАТАЙ!':'Жди сигнала…','grab','','grab',!ready)
+  }
+ }
+ if(done){
+  const vote=faces.map((e,i)=>sendBtn(e+' '+Object.values(f.votes).filter(v=>v===i).length,'vote',i,f.votes[id]===i?'picked':'alt')).join('')
+  after='<small>'+(captions[f.votes[id]]||'Оцени рисунок')+'</small><div class="votes">'+vote+'</div>'
+  if(f.result)after+='<p>'+f.result+'</p>'
+  else if(fight?.kind==='duel'&&fight.end>now){
+   after+='<div>⚔️ '+label(fight.a)+' против '+label(fight.b)+' · '+secs(fight.end)+' с</div>'
+   if(!fight.accepted&&id===fight.b)after+=sendBtn('Принять','accept',1)+sendBtn('Нет','accept',0,'alt')
+   else if(fight.accepted&&[fight.a,fight.b].includes(id))after+=fight.turns[id]!==undefined?'Ждём соперника…':hands.map((h,i)=>sendBtn(h,'hand',i)).join('')
+   else after+='<small>Ждём ответа…</small>'
+  }else if(!f.duelled)after+=tap('⚔️ Дуэль за 3 🪙',"panelMode('duel')",'gold')+(funTab==='duel'?'<div>'+partyButtons(team,'duel')+'</div>':'')
+  else after+='Время дуэли вышло'
+  if(fight?.kind==='duel'&&fight.end>now){
+   $('forward').disabled=true
+   if([fight.a,fight.b].includes(id)&&dismissed===s.t){dismissed='';$('reveal').hidden=false}
+  }
+ }
+ block('postgame',after);block('again',done?tap('Оценки и дуэль','rateAgain()','alt'):'')
+ block('quick',top);block('funMenu',menu);block('special',extra);block('alerts',alarm)
+}
+
 function toggleStore(){
  $('store').hidden=!$('store').hidden
  if(!$('store').hidden){$('guess').blur?.();shopKey='';shopView()}
 }
 function aim(j){victim=j;shopView()}
 function spend(i){
- if(!online||!host||Date.now()<pending||s.used?.[id]||s.stage!=='play'||!s.shop)return
+ if(!online||!host||Date.now()<pending||cooling(id)||s.stage!=='play'||!s.shop)return
  const target=i===2?s.artist:i===4?'all':victim
- if(target===id||!stock[i]||money(id)<stock[i][2])return
+ if(target===id||!stock[i]||money(id)<price(i))return
  pending=Date.now()+1800
  if(admin())purchase(id,i,target)
  else post('prank',{i,target,t:s.t})
  shopView()
 }
 function purchase(j,i,target){
- if(!admin()||!s.shop||s.stage!=='play'||Date.now()>=s.until||!Number.isInteger(i)||!stock[i]||s.used[j]||!active().includes(j))return
+ if(!admin()||!s.shop||s.stage!=='play'||Date.now()>=s.until||!Number.isInteger(i)||!stock[i]||!active().includes(j))return
  if(i===4)target='all'
  else if(!active().includes(target)||j===target||i===2&&target!==s.artist)return
  const [, ,cost,dur]=stock[i]
- if(money(j)<cost)return
+ if(money(j)<price(i,j)||Date.now()-(s.fun.lastBuy[j]||0)<1200)return
  const now=Date.now()
- s.used[j]=true;s.coins[j]=money(j)-cost
+ s.fun.lastBuy[j]=now;s.coins[j]=money(j)-price(i,j)
+ s.fun.purchases??={};s.fun.purchases[j]=(s.fun.purchases[j]||0)+1
  s.pranks=s.pranks.filter(e=>e.end>now)
- s.pranks.push({i,target,from:j,end:now+dur*1000})
+ s.pranks.push({i,target,from:j,end:now+dur*1000,token:rand(),shield:i===4?0:now+1400})
  sync()
 }
 function shopView(){
- const open=!!s.shop&&s.stage==='play',cash=money(id),spent=s.used?.[id]
+ const open=!!s.shop&&s.stage==='play',cash=money(id),spent=cooling(id)
  $('shopButton').hidden=!open
- $('shopButton').textContent=(spent?'✓ Прикол сыгран':'🛍 Приколы')+' · 🪙 '+cash
+ $('shopButton').textContent=(spent?'⏳ Секунду…':price(0)===0?'🎁 Бесплатно':'🛍 Приколы')+' · 🪙 '+cash
  $('shopButton').disabled=!!spent
  if(!open||spent){$('store').hidden=true;pending=0}
  if(!open){if(fxKey)effects([]);return}
@@ -478,7 +678,7 @@ function shopView(){
  const team=active().filter(j=>j!==id)
  if(!team.includes(victim))victim=team[0]
  const locked=Date.now()<pending||!host||!online
- const key=JSON.stringify([victim,team.map(j=>[j,label(j)]),cash,locked,s.artist])
+ const key=JSON.stringify([s.t,price(0),victim,team.map(j=>[j,label(j)]),cash,locked,s.artist])
  if(key===shopKey)return
  shopKey=key
  $('balance').textContent='🪙 '+cash
@@ -486,11 +686,11 @@ function shopView(){
  $('catalog').innerHTML=stock.map(([icon,name,cost,dur,detail],i)=>{
  const unavailable=i===2&&s.artist===id
  const description=unavailable?'Ты сейчас рисуешь':detail+' · '+dur+' с'
- return '<button '+(locked||!team.length||cash<cost||unavailable?'disabled':'')+' onclick="spend('+i+')"><em>'+icon+'</em><b>'+name+'<small>'+description+'</small></b><span>🪙 '+cost+'</span></button>'
+ return '<button '+(locked||!team.length||cash<price(i)||unavailable?'disabled':'')+' onclick="spend('+i+')"><em>'+icon+'</em><b>'+name+'<small>'+description+'</small></b><span>🪙 '+price(i)+'</span></button>'
  }).join('')
 }
 function effects(live){
- const key=live.map(e=>e.from+e.end).join()
+ const key=live.map(e=>e.from+e.end+e.target).join()
  const flock=live.find(e=>e.i===5&&e.target===id)
  const left=flock?Math.max(1,Math.ceil((flock.end-Date.now()-offset)/1000)):0
  if(key===fxKey){if(flock&&$('birdTime'))$('birdTime').textContent='Слетят через '+left+' с';return}
@@ -503,6 +703,7 @@ function effects(live){
  let out=''
  if(has(0))out+='<div class="splat">🍅</div>'
  if(has(1))out+='<div class="drips"></div>'
+ if(local.some(e=>e.returnedBrush))out+='<div class="brushBack">🌭🌭🌭<br>🌭🌭🌭<br>🌭🌭🌭</div>'
  if(has(3))out+='<div class="tunnel"></div>'
  if(has(4))out+='<div class="rubble"></div>'
  $('mess').innerHTML=out
@@ -531,7 +732,7 @@ let html='<p>'+team.map(j=>(j===host?'👑 ':'')+label(j)+(j===id?' (ты)':''))
 if(ui!==html){ui=html;$('seats').innerHTML=html}
 $('note').textContent=!host?'Ждём подключения Максима…':!can?'Пригласи ещё хотя бы одного игрока.':admin()?'Начинай сейчас или подожди остальных.':'Игру запускает '+label(host)
 return}
-roundView(team,can);shopView();celebrate()
+roundView(team,can);shopView();renderFun();celebrate()
 }
 let replayFrame=0
 function replay(){
@@ -573,7 +774,7 @@ function celebrate(){
 function roundView(team,can){
  const a=s.artist,artist=a===id,done=s.stage==='done',pick=s.stage==='pick',sec=Math.max(0,Math.ceil((s.until-Date.now()-offset)/1000)),final=done&&s.r+1>=s.total,secret=s.word
  $('scores').innerHTML=team.map(j=>'<span class="'+(j===a?'on':'')+'">'+(j===host?'👑 ':'')+label(j)+' · '+(s.pts[j]||0)+(s.chains?.[j]>=2?' <b class="chain">🔥 '+s.chains[j]+'</b>':'')+'</span>').join(' ')
- $('turn').textContent=(s.r+1)+'/'+s.total+' · '+(done?'Итог раунда':pick?'Выбор слова':artist?'Ты рисуешь · +'+s.bonus:'Рисует '+label(a))
+ $('turn').textContent=(s.r+1)+'/'+s.total+' · '+(done?'Итог раунда':pick?'Выбор слова':artist?'Ты рисуешь · +'+artPoints():'Рисует '+label(a))
  $('clock').textContent=done?'✓':sec+' с'
  $('clock').style.background=sec<=10&&!done?'#ba2259':'#281d45'
  const hint=hints[s.mode]&&sec<=Math.round(hints[s.mode]*duration(s.bonus-1)/seconds[s.mode])
@@ -584,14 +785,17 @@ function roundView(team,can){
  let tag=turnId+s.stage+host+team.join(',')+can+s.winners.length
  if(ui!==tag){ui=tag;toolsUI()
  if(pick){
- $('action').innerHTML=artist?s.choices.map((w,i)=>'<button class="choice" onclick="choose('+i+')"><span>'+w+'</span><small>'+duration(i)+' с · +'+(i+1)+'</small></button>').join(''):'<section><h2>✎</h2>Кто первым угадает, получит 2 очка. Раунд закончится сразу после верного ответа.</section>'
+ $('action').innerHTML=artist?s.choices.map((w,i)=>'<button class="choice" onclick="choose('+i+')"><span>'+w+'</span><small>'+duration(i)+' с · +'+(i+2)*multiplier()+'</small></button>').join(''):'<section><h2>✎</h2>Кто первым угадает, получит +'+guessPoints()+'. Раунд закончится сразу после верного ответа.</section>'
  }else if(done){
- $('action').innerHTML='<strong>'+(!s.winners.length?'Никто не угадал':s.winners.map((j,k)=>label(j)+' +'+(k?1:2)).concat(label(a)+' +'+s.bonus).join(' · '))+'</strong>'+(final?'<h2>🏆 '+Object.keys(s.pts).filter(j=>s.pts[j]===Math.max(...Object.values(s.pts))).map(label).join(' и ')+'</h2>':'')+'<p>'+(ink.length?'<button class="alt" onclick="replay()">▶ Повтор</button> ':'')+(admin()?'<button onclick="next()" '+(can?'':'disabled')+'>'+(final?'Ещё партию':'Дальше →')+'</button>':'Ждём Максима')+'</p>'
+ $('action').innerHTML='<strong>'+(!s.winners.length?'Никто не угадал':s.winners.map((j,k)=>label(j)+' +'+(k?1:guessPoints())).concat(label(a)+' +'+artPoints()).join(' · '))+'</strong>'+(final?'<h2>🏆 '+Object.keys(s.pts).filter(j=>s.pts[j]===Math.max(...Object.values(s.pts))).map(label).join(' и ')+'</h2>':'')+'<p>'+(ink.length?'<button class="alt" onclick="replay()">▶ Повтор</button> ':'')+(admin()?'<button onclick="next()" '+(can?'':'disabled')+'>'+(final?'Ещё партию':'Дальше →')+'</button>':'Ждём Максима')+'</p>'
  }else $('action').innerHTML=artist?'<button class="alt" onclick="skip()">Пропустить слово</button>':''
  }
- $('hint').textContent=!host?'Ждём возвращения Максима':!can?'Ждём ещё одного игрока':pick?(artist?'Чем меньше времени, тем больше награда, если слово угадают. По таймеру выберем первое слово.':'Не произноси догадку вслух.'):done?'':artist?'Без букв и цифр. ◇ ластик · ↶ отмена · × очистить':'Первый верный ответ +2 · художнику +'+s.bonus
+ $('hint').textContent=!host?'Ждём возвращения Максима':!can?'Ждём ещё одного игрока':pick?(artist?'Чем меньше времени, тем больше награда, если слово угадают. По таймеру выберем первое слово.':'Не произноси догадку вслух.'):done?'':artist?'Без букв и цифр. ◇ ластик · ↶ отмена · × очистить':'Первый верный ответ +'+guessPoints()+' · художнику +'+artPoints()
 }
-Object.assign(window,{toggleStore,aim,spend,askExit,cancelExit,finishRoom,dismiss,next,choose,replay,tool,rename,skip});if(owner)setInterval(advertise,2400);setInterval(render,350);setInterval(beat,1200);setInterval(()=>{if(online&&dirty&&id===s.artist)pushInk()},130)
+if(owner&&s.stage==='done'&&!s.payout)s.payout={guess:2,art:s.bonus}
+if(owner&&s.shop&&!s.fun&&s.r>=0){s.fun={wheel:-1,claims:{},votes:{},offers:{},hints:{},robbed:{},lastBuy:{},duelled:false}}
+if(owner)setInterval(tickFun,150)
+Object.assign(window,{trigger,panelMode,rateAgain,toggleStore,aim,spend,askExit,cancelExit,finishRoom,dismiss,next,choose,replay,tool,rename,skip});if(owner)setInterval(advertise,2400);setInterval(render,350);setInterval(beat,1200);setInterval(()=>{if(online&&dirty&&id===s.artist)pushInk()},130)
 render()
 
 }
