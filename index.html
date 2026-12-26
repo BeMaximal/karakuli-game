@@ -248,9 +248,9 @@ function check(j,x){
  s.attempts++;s.events.push({n:count(),text,by:j,name:label(j),hit,guess:hit?'':x.slice(0,42),sec:Math.max(0,Math.floor((Date.now()-s.began)/1000))});if(s.events.length>40)s.events.shift()
  if(hit){
  s.winners.push(j)
- if(active().every(k=>k===s.artist||s.winners.includes(k)))return end()
- if(s.winners.length===1)s.until=Date.now()+7000
- }else if(!s.winners.length){s.log.unshift(text);s.log.length=Math.min(4,s.log.length)}
+ return end()
+ }
+ s.log.unshift(text);s.log.length=Math.min(4,s.log.length)
  sync()
 }
 function sync(){if(!admin())return
@@ -337,25 +337,24 @@ function celebrate(){
 
 function roundView(team,can){
  const a=s.artist,artist=a===id,done=s.stage==='done',pick=s.stage==='pick',sec=Math.max(0,Math.ceil((s.until-Date.now()-offset)/1000)),final=done&&s.r+1>=s.total,secret=s.word
- const sprint=!done&&s.winners.length>0,hit=s.winners.includes(id)
  $('scores').innerHTML=team.map(j=>'<span class="'+(j===a?'on':'')+'">'+(j===host?'👑 ':'')+label(j)+' · '+(s.pts[j]||0)+(s.chains?.[j]>=2?' <b class="chain">🔥 '+s.chains[j]+'</b>':'')+'</span>').join(' ')
- $('turn').textContent=(s.r+1)+'/'+s.total+' · '+(done?'Итог раунда':pick?'Выбор слова':sprint?'Фотофиниш':artist?'Ты рисуешь · +'+s.bonus:'Рисует '+label(a))
+ $('turn').textContent=(s.r+1)+'/'+s.total+' · '+(done?'Итог раунда':pick?'Выбор слова':artist?'Ты рисуешь · +'+s.bonus:'Рисует '+label(a))
  $('clock').textContent=done?'✓':sec+' с'
  $('clock').style.background=sec<=10&&!done?'#ba2259':'#281d45'
  const hint=hints[s.mode]&&sec<=Math.round(hints[s.mode]*duration(s.bonus-1)/seconds[s.mode])
- $('word').textContent=pick?(artist?'Что нарисуешь?':label(a)+' выбирает слово…'):done?(secret?'Это '+secret+'!':'Художник вышел'):artist?secret:hit?'Верно! '+(s.winners[0]===id?'+2':'+1'):sprint?'Успей за 7 секунд!':hint?secret[0].toUpperCase()+' '+secret.slice(1).replace(/[а-яё]/g,'_ ').trim():'Что на рисунке?'
+ $('word').textContent=pick?(artist?'Что нарисуешь?':label(a)+' выбирает слово…'):done?(secret?'Это '+secret+'!':'Художник вышел'):artist?secret:hint?secret[0].toUpperCase()+' '+secret.slice(1).replace(/[а-яё]/g,'_ ').trim():'Что на рисунке?'
  board.hidden=pick
- $('pens').hidden=!artist||done||pick;$('form').hidden=artist||done||pick||hit
+ $('pens').hidden=!artist||done||pick;$('form').hidden=artist||done||pick
  feed()
  let tag=turnId+s.stage+host+team.join(',')+can+s.winners.length
  if(ui!==tag){ui=tag;toolsUI()
  if(pick){
- $('action').innerHTML=artist?s.choices.map((w,i)=>'<button class="choice" onclick="choose('+i+')"><span>'+w+'</span><small>'+duration(i)+' с · +'+(i+1)+'</small></button>').join(''):'<section><h2>✎</h2>Кто первым угадает, получит 2 очка. Остальным достанется ещё 7 секунд на ответ за 1 очко.</section>'
+ $('action').innerHTML=artist?s.choices.map((w,i)=>'<button class="choice" onclick="choose('+i+')"><span>'+w+'</span><small>'+duration(i)+' с · +'+(i+1)+'</small></button>').join(''):'<section><h2>✎</h2>Кто первым угадает, получит 2 очка. Раунд закончится сразу после верного ответа.</section>'
  }else if(done){
  $('action').innerHTML='<strong>'+(!s.winners.length?'Никто не угадал':s.winners.map((j,k)=>label(j)+' +'+(k?1:2)).concat(label(a)+' +'+s.bonus).join(' · '))+'</strong>'+(final?'<h2>🏆 '+Object.keys(s.pts).filter(j=>s.pts[j]===Math.max(...Object.values(s.pts))).map(label).join(' и ')+'</h2>':'')+'<p>'+(ink.length?'<button class="alt" onclick="replay()">▶ Повтор</button> ':'')+(admin()?'<button onclick="next()" '+(can?'':'disabled')+'>'+(final?'Ещё партию':'Дальше →')+'</button>':'Ждём Максима')+'</p>'
- }else $('action').innerHTML=artist&&!sprint?'<button class="alt" onclick="skip()">Пропустить слово</button>':''
+ }else $('action').innerHTML=artist?'<button class="alt" onclick="skip()">Пропустить слово</button>':''
  }
- $('hint').textContent=!host?'Ждём возвращения Максима':!can?'Ждём ещё одного игрока':pick?(artist?'Чем меньше времени, тем больше награда, если слово угадают. По таймеру выберем первое слово.':'Не произноси догадку вслух.'):done?'':sprint?'Ответ откроется всем одновременно.':artist?'Без букв и цифр. ◇ ластик · ↶ отмена · × очистить':'Первый ответ +2 · фотофиниш +1 · художнику +'+s.bonus
+ $('hint').textContent=!host?'Ждём возвращения Максима':!can?'Ждём ещё одного игрока':pick?(artist?'Чем меньше времени, тем больше награда, если слово угадают. По таймеру выберем первое слово.':'Не произноси догадку вслух.'):done?'':artist?'Без букв и цифр. ◇ ластик · ↶ отмена · × очистить':'Первый верный ответ +2 · художнику +'+s.bonus
 }
 Object.assign(window,{askExit,cancelExit,finishRoom,dismiss,next,choose,replay,tool,rename,skip});if(owner)setInterval(advertise,2400);setInterval(render,350);setInterval(beat,1200);setInterval(()=>{if(online&&dirty&&id===s.artist)pushInk()},130)
 render()
