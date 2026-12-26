@@ -85,6 +85,11 @@ body{overflow-x:clip}
 @keyframes fracture{from{clip-path:circle(0% at 73% 37%)}to{clip-path:circle(120% at 73% 37%)}}
 
 #mixer{background:white;border:2px solid;border-radius:14px;padding:9px;margin-bottom:8px}
+#radio{padding:9px 11px;border-radius:12px;background:#291d45;color:white;margin-bottom:6px;text-align:left}
+#radio small{color:#dcff68;letter-spacing:1px;font-size:11px;font-weight:900}
+#nowPlaying{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 9px}
+#radio button{font-size:13px;padding:6px 9px;border-radius:9px;color:#231c37;box-shadow:none}
+#air{display:flex;flex-wrap:wrap;gap:4px}
 #mixer label{display:flex;align-items:center;gap:12px;font-size:14px}
 #mixer input{width:100px;accent-color:#7851da;touch-action:pan-y}
 #speaker{font-size:15px;padding:6px 8px}
@@ -127,7 +132,10 @@ body{overflow-x:clip}
 <main id="front" hidden><section><h1>Что за<br>каракули?</h1><b id="who"></b><div id="create" hidden><p><input id="title" value="У Максима" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" onchange="document.getElementById('desc').textContent=['Простые предметы. Первая буква в середине хода.','Слова посложнее. Подсказка в последней трети хода.','Понятия и фразы. На выбор 120, 90 или 60 секунд. Без подсказок.'][this.value]"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><p id="desc">Слова посложнее. Подсказка в последней трети хода.</p><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Приколы и дуэли</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share(this)">Ссылка для друзей</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
 <button id="nightmare" hidden aria-label="Закрыть скример" onclick="hideScare()"><img id="monster" src="nightmare.webp" alt="" draggable="false"></button>
 <main id="main" hidden><header>Что за каракули? <span id="net">Соединяемся…</span></header><div id="roomActions"><button id="speaker" aria-label="Настройки звука" aria-expanded="false">🔊</button><button id="scareSwitch" hidden onclick="toggleScares()"></button><button id="exitTop" class="exit" onclick="askExit()"></button></div>
-<div id="mixer" hidden><label>🎵 Музыка<input type="range" min="0" max="100" id="musicLevel"></label><label>👻 Рычание<input type="range" min="0" max="100" id="roarLevel"></label></div>
+<div id="mixer" hidden><div id="radio">
+<small id="station">КАРАКУЛИ FM</small><b id="nowPlaying" aria-live="polite"></b>
+<div id="air"><button id="radioPlay"></button><button id="radioSkip" class="alt">Дальше ⏭</button><button id="radioSelect" class="alt">Свои песни</button><button id="radioBack" class="alt" hidden>К радио</button></div>
+<input type="file" id="radioFiles" multiple accept="audio/*" hidden><audio id="player" playsinline preload="none"></audio></div><label>🎵 Музыка<input type="range" min="0" max="100" id="musicLevel"></label><label>👻 Рычание<input type="range" min="0" max="100" id="roarLevel"></label></div>
 <section id="lobby"><svg viewBox="0 0 190 105" fill="none" stroke="#231c37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffe26b" d="M38 42L45 6 75 26Q90 23 101 28L134 9 130 49C165 121 1 113 38 42Z"/><path d="M58 54L58 59M103 54L103 59M74 69Q82 82 87 68Q94 82 101 69M47 64L15 58M48 71L9 78M120 66L152 55M121 73L162 80"/><path stroke="#8857ed" d="M151 18Q147 3 164 5T165 27L165 32M165 41v1"/></svg><h1>Что за<br>каракули?</h1><p><b id="roomTitle"></b><br>От двух игроков · без лимита раундов<br><small>Выбирай слово и время. Рискуй ради очков!</small></p><label>Твоё имя<br><input id="nick" maxlength="15" style="width:90%" onfocus="this.select()" oninput="rename()"></label><div id="seats"></div><button class="alt" onclick="share(this)">Скопировать ссылку</button><p id="note">Откройте одну ссылку на трёх телефонах.</p></section>
 <div id="game" hidden><div id="scores"></div><header><span id="turn"></span><span id="clock"></span></header><h2 id="word"></h2>
 <div id="luck" hidden></div><div id="shopBar"><button id="shopButton" hidden onclick="toggleStore()"></button><span id="prankNote"></span></div><div id="paper"><canvas width="720" height="540" id="board"></canvas><div id="mess" aria-hidden="true"></div><div id="birds" aria-hidden="true"></div></div><div id="film"></div><nav id="pens"></nav>
@@ -772,6 +780,72 @@ let sound,track,roar,musicGain,roarGain,growlBuffer
 const musicLevel=$('musicLevel'),roarLevel=$('roarLevel')
 musicLevel.value=localStorage.getItem('musicLevel')??(owner?32:0)
 roarLevel.value=localStorage.getItem('roarLevel')??45
+const station=[
+ {title:'Ночной проспект · танцевальный поп',url:'night.mp3'},
+ {title:'Во дворах · мелодичный рэп',url:'street.mp3'},
+ {title:'Лето рядом · инди-поп',url:'summer.mp3'},
+ {title:'Каракули · фанк',url:'groove.mp3'}
+]
+const player=$('player')
+let program=station,queue=[],lastSong=null,blobUrl='',blocked=false,paused=localStorage.getItem('radioPause')==='1',badSongs=0
+function radioUI(){
+ $('station').textContent=program===station?'КАРАКУЛИ FM  ·  ИНСТРУМЕНТАЛЫ':'МОИ ПЕСНИ  ·  ТОЛЬКО НА ЭТОМ УСТРОЙСТВЕ'
+ $('nowPlaying').textContent=blocked?'Нажми «Играть» для запуска':lastSong?.title||'Эфир готов'
+ $('radioPlay').textContent=paused||blocked||!Number(musicLevel.value)?'▶ Играть':'Ⅱ Пауза'
+ $('radioBack').hidden=program===station
+}
+function playRadio(){
+ if(!sound||document.hidden||paused||!Number(musicLevel.value))return
+ if(!lastSong)return tune()
+ const source=player.src
+ player.play().catch(err=>{
+  if(source!==player.src||err.name==='AbortError')return
+  if(err.name==='NotAllowedError'){blocked=true;radioUI()}
+ })
+}
+function tune(){
+ if(!queue.length){
+  queue=program.slice()
+  for(let i=queue.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1))
+   ;[queue[i],queue[j]]=[queue[j],queue[i]]
+  }
+  if(queue.length>1&&queue[0]===lastSong)queue.push(queue.shift())
+ }
+ lastSong=queue.shift()
+ if(blobUrl)URL.revokeObjectURL(blobUrl)
+ blobUrl=lastSong.file?URL.createObjectURL(lastSong.file):''
+ player.src=blobUrl||lastSong.url
+ radioUI();playRadio()
+}
+function radioOn(){
+ paused=blocked=false;badSongs=0
+ localStorage.setItem('radioPause','0')
+ if(!Number(musicLevel.value)){musicLevel.value=32;localStorage.setItem('musicLevel','32')}
+ unlockSound();mix()
+}
+player.onended=()=>tune()
+player.onplaying=()=>{badSongs=0;blocked=false;radioUI()}
+player.onerror=()=>{
+ if(++badSongs<program.length)return tune()
+ paused=true;lastSong=null;radioUI()
+ $('nowPlaying').textContent='Не удалось воспроизвести треки'
+}
+$('radioPlay').onclick=()=>{
+ if(paused||blocked||!Number(musicLevel.value)){radioOn();playRadio()}
+ else{paused=true;localStorage.setItem('radioPause','1');player.pause()}
+ radioUI()
+}
+$('radioSkip').onclick=()=>{radioOn();tune()}
+$('radioSelect').onclick=()=>$('radioFiles').click()
+$('radioFiles').onchange=e=>{
+ const files=Array.from(e.target.files)
+ if(!files.length)return
+ program=files.map(file=>({title:file.name.replace(/\.[^.]+$/,''),file}))
+ e.target.value='';queue=[];radioOn();tune()
+}
+$('radioBack').onclick=()=>{program=station;queue=[];radioOn();tune()}
+radioUI()
 function mix(){
  $('speaker').textContent=Number(musicLevel.value)||Number(roarLevel.value)?'🔊':'🔇'
  if(!sound)return
@@ -787,9 +861,8 @@ function unlockSound(){
   mix()
   const loadClip=async path=>sound.decodeAudioData(await (await fetch(path)).arrayBuffer())
   loadClip('growl.mp3').then(buf=>growlBuffer=buf).catch(()=>{})
-  loadClip('groove.mp3').then(buf=>{
-   track=sound.createBufferSource();track.buffer=buf;track.loop=true;track.connect(musicGain);track.start()
-  }).catch(()=>{})
+  track=sound.createMediaElementSource(player);track.connect(musicGain)
+  playRadio()
  }
  if(sound.state!=='running')sound.resume().catch(()=>{})
 }
@@ -800,6 +873,11 @@ function growl(){
 }
 for(const slider of [musicLevel,roarLevel])slider.oninput=()=>{
  localStorage.setItem(slider.id,slider.value);unlockSound();mix()
+ if(slider===musicLevel){
+  if(Number(musicLevel.value)){if(player.paused){radioOn();playRadio()}}
+  else player.pause()
+  radioUI()
+ }
 }
 $('speaker').onclick=()=>{
  $('mixer').hidden=!$('mixer').hidden
@@ -807,8 +885,8 @@ $('speaker').onclick=()=>{
 }
 for(const type of ['click','touchend','keydown'])document.addEventListener?.(type,unlockSound,true)
 document.addEventListener?.('visibilitychange',()=>{
- if(document.hidden){hideScare();sound?.suspend().catch(()=>{})}
- else if(sound)sound.resume().catch(()=>{})
+ if(document.hidden){hideScare();player.pause();sound?.suspend().catch(()=>{})}
+ else if(sound){sound.resume().catch(()=>{});playRadio()}
 })
 mix()
 let scareOn=localStorage.getItem('scares')!=='off',scaredTurn='',pendingScare=0,hideTimer=0
