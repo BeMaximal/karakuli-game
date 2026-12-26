@@ -64,7 +64,33 @@ body:has(.veil:not([hidden])){overflow:hidden}body:has(#reveal:not([hidden])) #b
 #wheelScreen h2:after{content:'▼';position:relative;display:block;top:31px;z-index:1;line-height:0}
 @keyframes fortune{from{transform:rotate(0)}to{transform:rotate(var(--deg))}}
 @media(prefers-reduced-motion:reduce){.dial{animation:none;transform:rotate(var(--deg))}}
-.brushBack{position:absolute;inset:0;display:grid;place-content:center;font-size:clamp(54px,17vw,90px);line-height:1;transform:rotate(-16deg)}#quick{margin-top:6px}#postgame button{max-width:100%}</style><div id="wheelScreen" class="veil" hidden></div><div id="notice" hidden aria-live="polite"></div><div id="alerts" hidden></div><div class="veil" id="store" hidden role="dialog" aria-modal="true" aria-label="Магазин приколов">
+.brushBack{position:absolute;inset:0;display:grid;place-content:center;font-size:clamp(54px,17vw,90px);line-height:1;transform:rotate(-16deg)}#quick{margin-top:6px}#postgame button{max-width:100%}
+body{overflow-x:clip}
+#game.drift #form{position:relative;z-index:6}
+#glass{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;visibility:hidden;color:#271f42;opacity:.72;filter:drop-shadow(1px 1px 0 white)}
+#game.broken+#glass{visibility:visible}
+#game.drift #quick button,#game.drift #shopButton{position:relative;z-index:5}
+@media(prefers-reduced-motion:no-preference){
+ #game.broken+#glass{animation:fracture .43s cubic-bezier(.16,.9,.25,1) both}
+ #game.broken{animation:tremor .94s ease-out infinite}
+ #game.drift #shopButton,#game.drift #quick button{animation:orbit 4.6s ease-in-out infinite;--dx:min(32vw,145px);--dy:min(24vh,180px)}
+ #game.drift #quick button{--dy:max(-23vh,-165px);animation-duration:5.1s}
+ #game.drift #quick button:nth-child(even){--dx:max(-34vw,-150px);--dy:max(-14vh,-104px);animation-duration:3.8s}
+ #game.drift #quick button:active,#game.drift #shopButton:active{animation-play-state:paused}
+ #game.drift #scores,#game.drift #word{animation:weightless 2.9s ease-in-out infinite alternate}
+ #game.drift #word{animation-direction:alternate-reverse}
+ #game.drift #log{animation:weightless 3.6s ease-in-out infinite alternate}
+}
+@keyframes orbit{
+ 0%,100%{transform:translate(0,0) rotate(0)}
+ 24%{transform:translate(calc(var(--dx)*.38),calc(var(--dy)*.7)) rotate(-19deg)}
+ 50%{transform:translate(var(--dx),var(--dy)) rotate(23deg)}
+ 78%{transform:translate(calc(var(--dx)*.68),calc(var(--dy)*.18)) rotate(9deg)}
+}
+@keyframes weightless{from{transform:translate(-3%,4px) rotate(-3deg)}to{transform:translate(3%,-6px) rotate(3deg)}}
+@keyframes tremor{0%,55%,100%{transform:none}9%{transform:translate(9px,-6px) rotate(1deg)}21%{transform:translate(-8px,5px) rotate(-1deg)}32%{transform:translate(5px,1px)}44%{transform:translate(-3px,-2px)}}
+@keyframes fracture{from{clip-path:circle(0% at 73% 37%)}to{clip-path:circle(120% at 73% 37%)}}
+</style><div id="wheelScreen" class="veil" hidden></div><div id="notice" hidden aria-live="polite"></div><div id="alerts" hidden></div><div class="veil" id="store" hidden role="dialog" aria-modal="true" aria-label="Магазин приколов">
 <div class="panel"><header><b>Приколы</b><span id="balance"></span><button aria-label="Закрыть" onclick="toggleStore()">×</button></header>
 <p>Кого разыграть?</p><div id="targets"></div><div id="catalog"></div>
 <small>Кидай сколько хочешь с паузой 1,2 с. На старте 5 монет. За раунд +1, за отгадку ещё +4, художнику за угаданный рисунок ещё +3.</small></div></div>
@@ -84,13 +110,22 @@ body:has(.veil:not([hidden])){overflow:hidden}body:has(#reveal:not([hidden])) #b
 <button id="agree" onclick="finishRoom()"></button><button class="alt" onclick="cancelExit()">Остаться</button>
 </div></div>
 <div id="celebration" aria-live="polite"></div>
-<main id="front" hidden><section><h1>Что за<br>каракули?</h1><b id="who"></b><div id="create" hidden><p><input id="title" value="У Максима" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" onchange="document.getElementById('desc').textContent=['Простые предметы. Первая буква в середине хода.','Слова посложнее. Подсказка в последней трети хода.','Понятия и фразы. На выбор 120, 90 или 60 секунд. Без подсказок.'][this.value]"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><p id="desc">Слова посложнее. Подсказка в последней трети хода.</p><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Приколы, миссии и дуэли</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share(this)">Ссылка для друзей</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
+<main id="front" hidden><section><h1>Что за<br>каракули?</h1><b id="who"></b><div id="create" hidden><p><input id="title" value="У Максима" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" onchange="document.getElementById('desc').textContent=['Простые предметы. Первая буква в середине хода.','Слова посложнее. Подсказка в последней трети хода.','Понятия и фразы. На выбор 120, 90 или 60 секунд. Без подсказок.'][this.value]"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><p id="desc">Слова посложнее. Подсказка в последней трети хода.</p><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Приколы и дуэли</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share(this)">Ссылка для друзей</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
 <main id="main" hidden><header>Что за каракули? <span id="net">Соединяемся…</span></header><button id="exitTop" class="exit" onclick="askExit()"></button>
-<section id="lobby"><svg viewBox="0 0 190 105" fill="none" stroke="#231c37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffe26b" d="M38 42L45 6 75 26Q90 23 101 28L134 9 130 49C165 121 1 113 38 42Z"/><path d="M58 54L58 59M103 54L103 59M74 69Q82 82 87 68Q94 82 101 69M47 64L15 58M48 71L9 78M120 66L152 55M121 73L162 80"/><path stroke="#8857ed" d="M151 18Q147 3 164 5T165 27L165 32M165 41v1"/></svg><h1>Что за<br>каракули?</h1><p><b id="roomTitle"></b><br>От двух игроков · 3 круга<br><small>Выбирай слово и время. Рискуй ради очков!</small></p><label>Твоё имя<br><input id="nick" maxlength="15" style="width:90%" onfocus="this.select()" oninput="rename()"></label><div id="seats"></div><button class="alt" onclick="share(this)">Скопировать ссылку</button><p id="note">Откройте одну ссылку на трёх телефонах.</p></section>
+<section id="lobby"><svg viewBox="0 0 190 105" fill="none" stroke="#231c37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffe26b" d="M38 42L45 6 75 26Q90 23 101 28L134 9 130 49C165 121 1 113 38 42Z"/><path d="M58 54L58 59M103 54L103 59M74 69Q82 82 87 68Q94 82 101 69M47 64L15 58M48 71L9 78M120 66L152 55M121 73L162 80"/><path stroke="#8857ed" d="M151 18Q147 3 164 5T165 27L165 32M165 41v1"/></svg><h1>Что за<br>каракули?</h1><p><b id="roomTitle"></b><br>От двух игроков · без лимита раундов<br><small>Выбирай слово и время. Рискуй ради очков!</small></p><label>Твоё имя<br><input id="nick" maxlength="15" style="width:90%" onfocus="this.select()" oninput="rename()"></label><div id="seats"></div><button class="alt" onclick="share(this)">Скопировать ссылку</button><p id="note">Откройте одну ссылку на трёх телефонах.</p></section>
 <div id="game" hidden><div id="scores"></div><header><span id="turn"></span><span id="clock"></span></header><h2 id="word"></h2>
 <div id="luck" hidden></div><div id="shopBar"><button id="shopButton" hidden onclick="toggleStore()"></button><span id="prankNote"></span></div><div id="paper"><canvas width="720" height="540" id="board"></canvas><div id="mess" aria-hidden="true"></div><div id="birds" aria-hidden="true"></div></div><div id="film"></div><nav id="pens"></nav>
 <form id="form"><input id="guess" maxlength="42" placeholder="Твоя догадка" autocomplete="off" enterkeyhint="send"><button>Угадать</button></form><output id="warmFeedback" aria-live="polite"></output>
-<div id="special" hidden></div><div id="quick" hidden></div><div id="funMenu" hidden></div><div id="again" hidden></div><div id="action"></div><div id="log"></div><small id="hint"></small><p><button class="alt" onclick="share(this)">Пригласить по ссылке</button></p></div></main>
+<div id="special" hidden></div><div id="quick" hidden></div><div id="funMenu" hidden></div><div id="again" hidden></div><div id="action"></div><div id="log"></div><small id="hint"></small><p><button class="alt" onclick="share(this)">Пригласить по ссылке</button></p></div>
+<svg id="glass" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+ <g fill="none" stroke="currentColor" stroke-linejoin="bevel">
+  <g transform="translate(292 296)">
+   <path stroke-width="2.1" d="M-22 4L-11 -13 2 -8 12 -21 17 -2 30 7 9 10 4 24 -6 11Z M0 0L-59 -42 -83 -40 -138 -101 -205 -120 -322 -263 M0 0L-8 -57 7 -94 -12 -161 18 -223 11 -325 M0 0L47 -40 53 -60 151 -118 M0 0L26 45 21 84 87 148 145 259 M0 0L-53 89 -91 110 -110 169 -227 252 -246 325 -334 408 M0 0L-67 17 -95 49 -167 35 -318 91"/>
+   <path stroke-width=".95" d="M-83 -40L-124 -36 -176 -57 -239 -48 M-138 -101L-165 -175 -163 -207 M-8 -57L-56 -119 -64 -171 M7 -94L46 -173 80 -186 139 -299 M53 -60L84 -64 127 -43 M17 -2L74 17 128 14 M26 45L64 66 129 65 M21 84L3 125 22 207 -17 274 4 369 M-91 110L-149 117 -172 154 -218 162 M-67 17L-109 2 -137 13 -192 -10 M-34 -24L-15 -35 16 -30 33 -11 37 5 19 32 -23 39 -47 12Z M-59 -42L-46 -65 -8 -57 15 -71 47 -40 74 17 64 66 21 84 -53 89 -67 17 -83 -40"/>
+   <path fill="white" opacity=".65" stroke="none" d="M0 0L-67 17 -37 5Z M0 0L-8 -57 2 -28Z M17 -2L74 17 37 5Z M0 0L26 45 9 10Z M-23 39L-53 89 -19 47Z"/>
+  </g>
+ </g>
+</svg></main>
 <script src="mqtt.min.js"></script><script>
 const $=id=>document.getElementById(id),colors=['#231c37','#ff4267','#2775ff','#0cb676','#ffae16','#ffffff']
 const words='осьминог пельмень русалка кактус динозавр пылесос шашлык будильник вертолёт жираф крокодил единорог холодильник подушка чемодан вулкан пингвин пират самокат улитка медуза банан носорог русалка корона акула блин ракета снеговик чайник гитара попугай мышка дракон молния арбуз унитаз зонт пицца призрак кровать трактор пончик яичница кальмар коала корабль мухомор паук варежка ёжик светофор колесо вампир дельфин торт бабочка гусеница тыква самолёт зебра купальник мороженое кенгуру ананас привидение робот картошка кактус снеговик наушники сковородка акула лягушка клоун автобус скелет верблюд подкова ёлка роза кошка собака сова летучая-мышь барабан подлодка усы тапочки очки зеркало свеча мельница замок комар радуга борода рыбалка пляж цирк танец свадьба караоке чихание опоздание пикник'.split(' ').map(x=>x.replace('-',' '))
@@ -474,15 +509,14 @@ const stock=[
  ['🍅','Помидор',2,2,'Закрыть центр холста'],
  ['🎨','Ведро краски',3,4,'Залить почти весь рисунок'],
  ['🌭','Сосисочная кисть',4,6,'Толстые кривые сосиски вместо линий'],
- ['🙃','Вверх дном',5,7,'Переворот и узкое окно обзора'],
- ['🌋','Землетрясение',7,8,'Тряска, помехи и размытие у всех, кроме тебя'],
- ['🕊️','Сто голубей',10,10,'Полностью скрыть холст от жертвы']
+ ['🙃','Вверх дном',5,7,'Переворот, тоннель и летающие кнопки'],
+ ['🌋','Землетрясение',7,8,'Разбить и растрясти экран у всех, кроме тебя'],
+ ['🕊️','Сто голубей',10,10,'Спрятать холст и отправить кнопки в полёт']
 ]
 let victim='',pending=0,shopKey='',fxKey='',flipped=false
 const money=j=>s.coins?.[j]??5
 const spins=['💎 Двойные очки','🎁 Приколы бесплатно','🙈 Рисуем вслепую','🔄 Обмен кошельками','⚡ Всего 15 секунд','🎪 Двойная атака · каждый второй бесплатно']
 const faces=['🗿','💀','🤡','🔥','🖼️'],captions=['Что это было?','Удали','Мой кот рисует лучше','Огонь','В Третьяковку!'],hands=['✊','✌️','🖐️']
-const tasks=['Рассмеши кого-нибудь, не произнося ни слова.','Добейся вопроса «Ты серьёзно?»','Сделай так, чтобы кто-нибудь сказал «картошка».','Уговори другого игрока мяукнуть.','Заставь кого-нибудь повторить за тобой жест.','Вставь «по мнению экспертов» дважды за раунд.','Пусть кто-то из игроков покажет тебе большой палец.','Объясни вслух, почему тут точно есть огурец.','Изобрази чайник и добейся смеха.','Вызови у кого-нибудь желание дать тебе пять.','Пусть кто-нибудь спросит «Зачем?»','Незаметно назови всех игроков по отчеству.']
 const pickOne=a=>a[Math.floor(Math.random()*a.length)]
 const eventIs=i=>s.shop&&s.fun?.wheel===i
 const multiplier=()=>eventIs(0)?2:1
@@ -493,7 +527,6 @@ const artPoints=()=>s.payout?.art??(s.bonus+1)*multiplier()
 const timeNow=()=>Date.now()+offset
 const give=(j,n)=>{s.coins[j]=Math.max(0,money(j)+n)}
 const note=text=>{s.fun.news={text,until:Date.now()+4300}}
-const mission=()=>tasks[(parseInt(id.slice(0,6),16)+s.r+parseInt(s.t.slice(-5),16))%tasks.length]
 function setupFun(){
  s.fun={wheel:-1,claims:{},votes:{},offers:{},hints:{},robbed:{},lastBuy:{},hits:[],duelled:false}
  if(s.shop&&(s.r+1)%3===0){
@@ -546,8 +579,6 @@ function handleFun(j,act,v){
   note('🛡 '+label(j)+' возвращает прикол!')
  }else if(act==='pass'&&play&&other&&b&&b.holder===j&&now>=b.start&&now<b.end&&now>=b.lock){
   b.holder=v;b.lock=now+500
- }else if(act==='claim'&&play&&!f.claims[j]){
-  f.claims[j]=true;give(j,3);note('🤫 '+label(j)+' выполнил миссию · +3 🪙')
  }else if(act==='offer'&&play&&j!==s.artist&&money(j)>=2&&!f.offers[j]&&!f.offer){
   f.offer={by:j,end:now+9000};f.offers[j]=true
  }else if(act==='reply'&&play&&j===s.artist&&f.offer&&now<f.offer.end){
@@ -614,9 +645,8 @@ function renderFun(){
  let top='',alarm='',after='',menu='',extra=''
  const fight=f.fight,b=f.bomb
  if(playing){
-  top=tap(f.claims[id]?'✓ Миссия':'🤫 Миссия',"panelMode('secret')",'alt')+tap('💰 Налёт',"panelMode('rob')",'gold')
+  top=tap('💰 Налёт',"panelMode('rob')",'gold')
   if(id!==s.artist)top+=sendBtn('🤝 Подкуп · 2','offer','','alt',!!f.offers[id]||!!f.offer||money(id)<2)
-  if(funTab==='secret')menu=f.claims[id]?'Задание выполнено · +3 🪙':mission()+'<br>'+sendBtn('Готово · +3 🪙','claim')
   if(funTab==='rob')menu=f.robbed[id]?'Один налёт за ход':money(id)<2?'Нужно 2 монеты':fight?'Уже идёт схватка':s.until-now<5000?'Поздно, попробуй в следующем раунде':'Кто первым нажмёт «Хватай!», заберёт 2 🪙 у соперника.<br>'+partyButtons(team,'rob',true)
   if(f.hints[id])extra+='<div>🤫 Твоя подсказка · <b>'+f.hints[id]+'</b></div>'
   if(f.offer&&f.offer.end>now&&id===s.artist)extra+='<div>'+label(f.offer.by)+' предлагает 2 🪙 за буквы '+sendBtn('Дать','reply',1)+sendBtn('Отказать','reply',0,'alt')+'</div>'
@@ -701,6 +731,7 @@ function shopView(){
  return '<button '+(locked||!team.length||cash<price(i)||unavailable?'disabled':'')+' onclick="spend('+i+')"><em>'+icon+'</em><b>'+name+'<small>'+description+'</small></b><span>🪙 '+price(i)+'</span></button>'
  }).join('')
 }
+let lastHits=new Set()
 function effects(live){
  const key=live.map(e=>e.from+e.end+e.target).join()
  const flock=live.find(e=>e.i===5&&e.target===id)
@@ -709,6 +740,14 @@ function effects(live){
  fxKey=key
  const local=live.filter(e=>e.target===id||(e.target==='all'&&e.from!==id))
  const has=i=>local.some(e=>e.i===i)
+ const game=$('game')
+ game.className=[has(4)?'broken':'',has(3)||has(5)?'drift':''].join(' ').trim()
+ const incoming=local.some(e=>!lastHits.has(e.token||e.end))
+ lastHits=new Set(local.map(e=>e.token||e.end))
+ if(incoming&&game.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const kick=has(4)||has(5)?16:has(3)?11:6
+  game.animate([{translate:'0 0'},{translate:kick+'px -6px'},{translate:-kick+'px 5px'},{translate:kick/2+'px 2px'},{translate:'0 0'}],{duration:440,easing:'ease-out'})
+ }
  flipped=has(3)
  board.style.transform=flipped?'rotate(180deg)':''
  $('paper').className=has(4)?'rumble':''
