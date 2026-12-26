@@ -662,9 +662,39 @@ const artPoints=()=>s.payout?.art??(s.bonus+1)*multiplier()
 const timeNow=()=>Date.now()+offset
 const give=(j,n)=>{s.coins[j]=Math.max(0,money(j)+n)}
 const note=text=>{s.fun.news={text,until:Date.now()+4300}}
+// Select the featured artist independently of the event. Count only actual spins.
+function wheelDue(){
+ const order=s.order,n=order.length,at=order.indexOf(s.artist)
+ if(n<2||at<0)return false
+ if(!s.wheelTurns){
+  // In a running legacy game, count the most recent third-round artist once.
+  const prev=s.r-s.r%3-1
+  const last=prev<0?null:order[(at-(s.r-prev)%n+n)%n]
+  s.wheelTurns={last,round:prev,used:last?[last]:[]}
+ }
+ const state=s.wheelTurns
+ state.used=state.used.filter(j=>order.includes(j))
+ if(state.used.length===n)state.used=[]
+ if(state.next&&!order.includes(state.next))delete state.next
+ if(s.r-state.round<2)return false
+ if(!state.next){
+  const candidates=[]
+  for(let k=0;k<n;k++){
+   const j=order[(at+k)%n]
+   if(j!==state.last&&!state.used.includes(j))candidates.push(j)
+  }
+  // Prefer a two-to-four round gap while keeping every player in the draw.
+  const nearby=candidates.filter(j=>(order.indexOf(j)-at+n)%n<3)
+  state.next=pickOne(nearby.length?nearby:candidates.slice(0,1))
+ }
+ if(state.next!==s.artist)return false
+ state.used.push(s.artist)
+ state.last=s.artist;state.round=s.r;delete state.next
+ return true
+}
 function setupFun(){
  s.fun={wheel:-1,claims:{},votes:{},offers:{},hints:{},robbed:{},lastBuy:{},hits:[],duelled:false}
- if(s.shop&&(s.r+1)%3===0){
+ if(s.shop&&wheelDue()){
   const f=s.fun
   if(!s.wheelBag?.length)s.wheelBag=spins.map((_,i)=>i)
   f.wheel=pickOne(s.wheelBag.length>1?s.wheelBag.filter(i=>i!==s.lastWheel):s.wheelBag)
