@@ -110,6 +110,8 @@ let room=/^[a-f0-9]{32}$/.test(raw)?raw:'',owner=false,signer,verifier,groups={}
 const key=room?crypto.subtle.importKey('raw',enc.encode(room),'AES-GCM',false,['encrypt','decrypt']):null
 async function sign(obj){return {body:obj,signature:btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign(sigAlg,signer,enc.encode(JSON.stringify(obj))))))}}
 async function valid(x){return x.signature&&await crypto.subtle.verify(sigAlg,verifier,bytes(x.signature),enc.encode(JSON.stringify(x.body)))}
+const avatarPool=Array.from('🐶🐱🐭🐹🐰🦊🐻🐼🐨🐯🦁🐮🐷🐸🐵🐔🐧🐦🐤🦆🦉🦇🐺🐴🦄🐝🐛🦋🐌🐞🐢🐙🦑🦀🐡🐠🐬🐳🦖🦕🦥🦦🐲👽🤖👻🍉🥝🍓🥑🍕🍩🌵🍄🌻🌞🚀🛸🎃🤡')
+const previewId=rand(),faceIndex=j=>parseInt(j.slice(0,8),16)%avatarPool.length
 async function boot(){
  verifier=await crypto.subtle.importKey('spki',bytes(pub64),alg,false,['verify'])
  let secret=raw.startsWith('admin-')?raw.slice(6):localStorage.getItem(slot)
@@ -122,7 +124,7 @@ async function boot(){
  $('front').hidden=!!room
  if(room){$('main').hidden=false;startGame();return}
  $('create').hidden=!owner
- $('who').textContent=owner?'👑 Максим · админ':'Выбери группу Максима'
+ $('who').textContent=owner?avatarPool[faceIndex(previewId)]+' Максим · админ':'Выбери группу Максима'
  directory=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{reconnectPeriod:1500})
  directory.on('connect',()=>directory.subscribe(listing,()=>{directory.publish(listing,'?');list()}))
  directory.on('error',()=>{})
@@ -134,7 +136,7 @@ const items=Object.values(groups).filter(g=>Date.now()-g.at<8500)
 $('rooms').innerHTML=items.map(g=>'<button onclick="enter(\''+g.room+'\')">'+clean(g.title)+' · '+g.size+' чел.<br><small>'+modes[g.mode]+' · '+(g.play?'Игра идёт':'Войти →')+'</small></button>').join('')||(directory.connected?'Пока нет открытых групп. Список обновится автоматически.':'Соединяемся…')
 }
 function enter(r){location.hash=r;location.reload()}
-function createRoom(){if(!owner)return;let r=rand();localStorage.setItem(r+'shop',$('shopOn').checked?'on':'off');localStorage.setItem(r+'title',clean($('title').value.trim()||'У Максима'));localStorage.setItem(r+'mode',$('mode').value);enter(r)}
+function createRoom(){if(!owner)return;let r=rand();localStorage.setItem(r+'id',previewId);localStorage.setItem(r+'shop',$('shopOn').checked?'on':'off');localStorage.setItem(r+'title',clean($('title').value.trim()||'У Максима'));localStorage.setItem(r+'mode',$('mode').value);enter(r)}
 function leave(){history.replaceState(null,'',homeURL);location.reload()}
 async function share(b){try{await navigator.clipboard.writeText(homeURL);b.textContent='Скопировано ✓'}catch{prompt('Для друзей',homeURL)}}
 const clean=x=>String(x).replace(/[<>&]/g,'').slice(0,24)||'Игрок'
@@ -156,6 +158,7 @@ if(owner&&!(s.version>=2)){
 if(owner&&s.shop){
  s.coins??={};s.used??={};s.pranks??=[]
 }
+const avatar=j=>avatarPool[s.avatars?.[j]??faceIndex(j)]
 const label=j=>clean(j===id?nick:seen[j]?.nick||s.labels[j]||'Игрок')
 const active=()=>[id,...Object.keys(seen).filter(j=>Date.now()-seen[j].at<10500)].sort((a,b)=>((a===id?rank:seen[a].rank)||Infinity)-((b===id?rank:seen[b].rank)||Infinity)||(a===id?started:seen[a].started)-(b===id?started:seen[b].started)||a.localeCompare(b))
 
@@ -415,7 +418,16 @@ function check(j,x){
  sync()
 }
 function sync(){if(!admin())return
-for(let j of active()){s.labels[j]=label(j);s.pts[j]??=0}
+s.avatars??={}
+const used=new Set(Object.values(s.avatars))
+for(let j of active()){
+ s.labels[j]=label(j);s.pts[j]??=0
+ if(s.avatars[j]==null){
+  let n=faceIndex(j)
+  while(used.size<avatarPool.length&&used.has(n))n=(n+1)%avatarPool.length
+  s.avatars[j]=n;used.add(n)
+ }
+}
 localStorage.setItem(room+'saved',JSON.stringify(s));apply();const publicState=structuredClone(s)
  if(publicState.fun?.fight?.turns)for(const j of Object.keys(publicState.fun.fight.turns))publicState.fun.fight.turns[j]=true
  sign({s:publicState,room,id,time:Date.now()}).then(packet=>post('state',packet))}
@@ -724,11 +736,11 @@ function render(){
 showResult();
 elect()
 let team=active(),waiting=s.r<0,can=team.length>=2&&online
-$('net').textContent=!online?'Соединяемся…':!host?'Ждём Максима':admin()?'👑 Ты админ':label(id)
+$('net').textContent=!online?'Соединяемся…':!host?'Ждём Максима':avatar(id)+' '+(admin()?'Ты админ':label(id))
 $('lobby').hidden=!waiting;$('game').hidden=waiting
 $('roomTitle').textContent=s.title+' · '+modes[s.mode]+' · '+seconds[s.mode]+' с'+(s.shop?' · 🛍 Приколы':'')
 if(waiting){
-let html='<p>'+team.map(j=>(j===host?'👑 ':'')+label(j)+(j===id?' (ты)':'')).join('<br>')+'</p>'+(admin()?'<button onclick="next()" '+(can?'':'disabled')+'>Начать игру · '+team.length+'</button>':'')
+let html='<p>'+team.map(j=>avatar(j)+' '+label(j)+(j===id?' (ты)':'')).join('<br>')+'</p>'+(admin()?'<button onclick="next()" '+(can?'':'disabled')+'>Начать игру · '+team.length+'</button>':'')
 if(ui!==html){ui=html;$('seats').innerHTML=html}
 $('note').textContent=!host?'Ждём подключения Максима…':!can?'Пригласи ещё хотя бы одного игрока.':admin()?'Начинай сейчас или подожди остальных.':'Игру запускает '+label(host)
 return}
@@ -773,7 +785,7 @@ function celebrate(){
 
 function roundView(team,can){
  const a=s.artist,artist=a===id,done=s.stage==='done',pick=s.stage==='pick',sec=Math.max(0,Math.ceil((s.until-Date.now()-offset)/1000)),final=done&&s.r+1>=s.total,secret=s.word
- $('scores').innerHTML=team.map(j=>'<span class="'+(j===a?'on':'')+'">'+(j===host?'👑 ':'')+label(j)+' · '+(s.pts[j]||0)+(s.chains?.[j]>=2?' <b class="chain">🔥 '+s.chains[j]+'</b>':'')+'</span>').join(' ')
+ $('scores').innerHTML=team.map(j=>'<span class="'+(j===a?'on':'')+'">'+avatar(j)+' '+label(j)+' · '+(s.pts[j]||0)+(s.chains?.[j]>=2?' <b class="chain">🔥 '+s.chains[j]+'</b>':'')+'</span>').join(' ')
  $('turn').textContent=(s.r+1)+'/'+s.total+' · '+(done?'Итог раунда':pick?'Выбор слова':artist?'Ты рисуешь · +'+artPoints():'Рисует '+label(a))
  $('clock').textContent=done?'✓':sec+' с'
  $('clock').style.background=sec<=10&&!done?'#ba2259':'#281d45'
