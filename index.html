@@ -142,7 +142,7 @@ body{overflow-x:clip}
   </g>
  </g>
 </svg></main>
-<script src="mqtt.min.js"></script><script>
+<script src="artist.js"></script><script src="mqtt.min.js"></script><script>
 const $=id=>document.getElementById(id),colors=['#231c37','#ff4267','#2775ff','#0cb676','#ffae16','#ffffff']
 const words='осьминог пельмень русалка кактус динозавр пылесос шашлык будильник вертолёт жираф крокодил единорог холодильник подушка чемодан вулкан пингвин пират самокат улитка медуза банан носорог русалка корона акула блин ракета снеговик чайник гитара попугай мышка дракон молния арбуз унитаз зонт пицца призрак кровать трактор пончик яичница кальмар коала корабль мухомор паук варежка ёжик светофор колесо вампир дельфин торт бабочка гусеница тыква самолёт зебра купальник мороженое кенгуру ананас привидение робот картошка кактус снеговик наушники сковородка акула лягушка клоун автобус скелет верблюд подкова ёлка роза кошка собака сова летучая-мышь барабан подлодка усы тапочки очки зеркало свеча мельница замок комар радуга борода рыбалка пляж цирк танец свадьба караоке чихание опоздание пикник'.split(' ').map(x=>x.replace('-',' '))
 const rand=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')
@@ -587,7 +587,9 @@ function handleFun(j,act,v){
  const play=s.stage==='play'&&now<s.until,done=s.stage==='done'
  const other=typeof v==='string'&&j!==v&&active().includes(v)
  const valid=(n,k)=>Number.isInteger(n)&&n>=0&&n<k
- if(act==='shield'&&play){
+ if(act==='draft'&&play&&j===s.artist&&!f.draft&&money(j)>=20&&s.until-now>3500){
+  f.draft=true;give(j,-20);note('🤖 За карандаш берётся робот!')
+ }else if(act==='shield'&&play){
   const p=s.pranks.find(p=>p.token===v&&p.target===j&&p.shield>now&&!p.reflected)
   if(!p)return
   p.target=p.from;p.from=j;p.reflected=true;p.shield=0;p.end=now+stock[p.i][3]*1000
@@ -639,6 +641,46 @@ function rateAgain(){dismissed='';render()}
 function partyButtons(team,act,omitPoor=false){
  return team.filter(j=>j!==id).map(j=>sendBtn(label(j),act,j,'',omitPoor&&money(j)<2)).join('')
 }
+let orderTurn='',orderUntil=0,failedPlan='',drawing=[],autoTurn=''
+async function orderDrawing(){
+ if(!online||!host||s.stage!=='play'||id!==s.artist||!s.shop||s.fun.draft||money(id)<20||s.until-timeNow()<4000)return
+ if(orderTurn===turnId&&Date.now()<orderUntil)return
+ const turn=turnId,word=s.word
+ orderTurn=turn;orderUntil=Date.now()+5500;renderFun()
+ const base=window.sketchPlan[expanded.flat().indexOf(word)]||''
+ const plan=await window.planDrawing(word,base,s.until-timeNow()).catch(()=>base)
+ if(turnId!==turn||s.stage!=='play'||s.word!==word)return
+ try{
+  drawing=plan?window.drawPlan(plan):[]
+  if(!drawing.length&&plan!==base)drawing=window.drawPlan(base)
+ }catch{drawing=[]}
+ orderUntil=0
+ if(!drawing.length){failedPlan=turnId;renderFun();return}
+ orderTurn=turnId;orderUntil=Date.now()+3000
+ trigger('draft');renderFun()
+}
+function drawForMe(){
+ if(s.stage!=='play'||!s.fun?.draft||s.artist!==id||orderTurn!==turnId||autoTurn===turnId||!drawing.length)return
+ const token=autoTurn=turnId,lines=drawing
+ drawing=[]
+ const n=lines.reduce((sum,line)=>sum+(line.length-1)/2,0)
+ const start=performance.now()
+ let i=0,k=1,written=0,part
+ function step(now){
+  if(turnId!==token||s.stage!=='play'||s.artist!==id)return
+  const upto=Math.ceil(n*Math.min(1,(now-start)/2400))
+  while(written<upto&&i<lines.length){
+   const line=lines[i]
+   if(k===1){part=[line[0]];ink.push(part)}
+   part.push(line[k],line[k+1]);written++;k+=2
+   if(k>=line.length){k=1;i++}
+  }
+  paint();dirty=true
+  if(i<lines.length)requestAnimationFrame(step)
+  else pushInk()
+ }
+ requestAnimationFrame(step)
+}
 function renderFun(){
  const f=s.fun,now=timeNow(),team=active()
  const playing=s.stage==='play',done=s.stage==='done'
@@ -662,6 +704,10 @@ function renderFun(){
  const fight=f.fight,b=f.bomb
  if(playing){
   top=tap('💰 Налёт',"panelMode('rob')",'gold')
+  if(id===s.artist&&window.drawPlan){
+   const waiting=orderTurn===turnId&&Date.now()<orderUntil
+   top+=tap(f.draft?'🤖 Художник помог':waiting?'Ждём ведущего…':failedPlan===turnId?'Не вышло · без оплаты':'🤖 Нарисуй за меня · 20 🪙','orderDrawing()','alt',f.draft||waiting||failedPlan===turnId||money(id)<20||s.until-now<4000||!host||!online)
+  }
   if(id!==s.artist)top+=sendBtn('🤝 Подкуп · 2','offer','','alt',!!f.offers[id]||!!f.offer||money(id)<2)
   if(funTab==='rob')menu=f.robbed[id]?'Один налёт за ход':money(id)<2?'Нужно 2 монеты':fight?'Уже идёт схватка':s.until-now<5000?'Поздно, попробуй в следующем раунде':'Кто первым нажмёт «Хватай!», заберёт 2 🪙 у соперника.<br>'+partyButtons(team,'rob',true)
   if(f.hints[id])extra+='<div>🤫 Твоя подсказка · <b>'+f.hints[id]+'</b></div>'
@@ -938,7 +984,7 @@ let html='<p>'+team.map(j=>avatar(j)+' '+label(j)+(j===id?' (ты)':'')).join('<
 if(ui!==html){ui=html;$('seats').innerHTML=html}
 $('note').textContent=!host?'Ждём подключения Максима…':!can?'Пригласи ещё хотя бы одного игрока.':admin()?'Начинай сейчас или подожди остальных.':'Игру запускает '+label(host)
 return}
-roundView(team,can);shopView();renderFun();celebrate()
+roundView(team,can);shopView();renderFun();drawForMe();celebrate()
 }
 let replayFrame=0
 function replay(){
@@ -1001,7 +1047,7 @@ function roundView(team,can){
 if(owner&&s.stage==='done'&&!s.payout)s.payout={guess:2,art:s.bonus}
 if(owner&&s.shop&&!s.fun&&s.r>=0){s.fun={wheel:-1,claims:{},votes:{},offers:{},hints:{},robbed:{},lastBuy:{},duelled:false}}
 if(owner)setInterval(tickFun,150)
-Object.assign(window,{trigger,hideScare,toggleScares,panelMode,rateAgain,toggleStore,aim,spend,askExit,cancelExit,finishRoom,dismiss,next,choose,replay,tool,rename,skip});if(owner)setInterval(advertise,2400);setInterval(render,350);setInterval(beat,1200);setInterval(()=>{if(online&&dirty&&id===s.artist)pushInk()},130)
+Object.assign(window,{trigger,orderDrawing,hideScare,toggleScares,panelMode,rateAgain,toggleStore,aim,spend,askExit,cancelExit,finishRoom,dismiss,next,choose,replay,tool,rename,skip});if(owner)setInterval(advertise,2400);setInterval(render,350);setInterval(beat,1200);setInterval(()=>{if(online&&dirty&&id===s.artist)pushInk()},130)
 render()
 
 }
