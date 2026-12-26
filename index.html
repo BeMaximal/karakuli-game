@@ -69,24 +69,17 @@ body{overflow-x:clip}
 #game.drift #form{position:relative;z-index:6}
 #glass{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;visibility:hidden;color:#271f42;opacity:.72;filter:drop-shadow(1px 1px 0 white)}
 #game.broken+#glass{visibility:visible}
-#game.drift #quick button,#game.drift #shopButton{position:relative;z-index:5}
+#exitTop{position:relative;z-index:9}
+#game .flying{position:relative;z-index:5;will-change:transform;touch-action:none}
+#game .flying:active{z-index:7}
 @media(prefers-reduced-motion:no-preference){
  #game.broken+#glass{animation:fracture .43s cubic-bezier(.16,.9,.25,1) both}
  #game.broken{animation:tremor .94s ease-out infinite}
- #game.drift #shopButton,#game.drift #quick button{animation:orbit 4.6s ease-in-out infinite;--dx:min(32vw,145px);--dy:min(24vh,180px)}
- #game.drift #quick button{--dy:max(-23vh,-165px);animation-duration:5.1s}
- #game.drift #quick button:nth-child(even){--dx:max(-34vw,-150px);--dy:max(-14vh,-104px);animation-duration:3.8s}
- #game.drift #quick button:active,#game.drift #shopButton:active{animation-play-state:paused}
  #game.drift #scores,#game.drift #word{animation:weightless 2.9s ease-in-out infinite alternate}
  #game.drift #word{animation-direction:alternate-reverse}
  #game.drift #log{animation:weightless 3.6s ease-in-out infinite alternate}
 }
-@keyframes orbit{
- 0%,100%{transform:translate(0,0) rotate(0)}
- 24%{transform:translate(calc(var(--dx)*.38),calc(var(--dy)*.7)) rotate(-19deg)}
- 50%{transform:translate(var(--dx),var(--dy)) rotate(23deg)}
- 78%{transform:translate(calc(var(--dx)*.68),calc(var(--dy)*.18)) rotate(9deg)}
-}
+
 @keyframes weightless{from{transform:translate(-3%,4px) rotate(-3deg)}to{transform:translate(3%,-6px) rotate(3deg)}}
 @keyframes tremor{0%,55%,100%{transform:none}9%{transform:translate(9px,-6px) rotate(1deg)}21%{transform:translate(-8px,5px) rotate(-1deg)}32%{transform:translate(5px,1px)}44%{transform:translate(-3px,-2px)}}
 @keyframes fracture{from{clip-path:circle(0% at 73% 37%)}to{clip-path:circle(120% at 73% 37%)}}
@@ -509,7 +502,7 @@ const stock=[
  ['🍅','Помидор',2,2,'Закрыть центр холста'],
  ['🎨','Ведро краски',3,4,'Залить почти весь рисунок'],
  ['🌭','Сосисочная кисть',4,6,'Толстые кривые сосиски вместо линий'],
- ['🙃','Вверх дном',5,7,'Переворот, тоннель и летающие кнопки'],
+ ['🙃','Вверх дном',5,7,'Переворот и невесомость по всему экрану'],
  ['🌋','Землетрясение',7,8,'Разбить и растрясти экран у всех, кроме тебя'],
  ['🕊️','Сто голубей',10,10,'Спрятать холст и отправить кнопки в полёт']
 ]
@@ -731,6 +724,67 @@ function shopView(){
  return '<button '+(locked||!team.length||cash<price(i)||unavailable?'disabled':'')+' onclick="spend('+i+')"><em>'+icon+'</em><b>'+name+'<small>'+description+'</small></b><span>🪙 '+price(i)+'</span></button>'
  }).join('')
 }
+// Move the live controls, leaving their layout slots in place.
+let flightFrame=0,previousFrame=0
+const flyers=new Map()
+function landButtons(){
+ cancelAnimationFrame(flightFrame)
+ flightFrame=previousFrame=0
+ for(const el of flyers.keys()){
+  const from=el.style.transform
+  el.style.transform=''
+  el.classList.remove('flying')
+  if(el.isConnected&&from&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+   el.animate([{transform:from},{transform:'none'}],{duration:270,easing:'cubic-bezier(.6,0,.2,1)'})
+ }
+ flyers.clear()
+}
+function flyButtons(now){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return landButtons()
+ const dt=Math.min(.045,(now-(previousFrame||now))/1000)
+ previousFrame=now
+ const view=window.visualViewport
+ const left=view?.offsetLeft||0,top=view?.offsetTop||0,w=view?.width||innerWidth,h=view?.height||innerHeight
+ const buttons=document.querySelectorAll('#shopButton,#quick button,#pens button:nth-child(-n+6)')
+ for(const el of flyers.keys())if(!el.isConnected)flyers.delete(el)
+ const moves=[]
+ for(const el of buttons){
+  const rect=el.getBoundingClientRect()
+  if(!rect.width)continue
+  let p=flyers.get(el)
+  const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2
+  if(!p){
+   const speed=Math.min(440,Math.max(230,h*.38))*(.86+Math.random()*.5)
+   const angle=.52+Math.random()*.61
+   p={x:cx,y:cy,dx:0,dy:0,rotation:0,
+    vx:Math.cos(angle)*speed*(Math.random()<.5?-1:1),
+    vy:Math.sin(angle)*speed*(Math.random()<.5?-1:1),
+    spin:(55+Math.random()*100)*(Math.random()<.5?-1:1)}
+   flyers.set(el,p)
+  }
+  if(!el.matches(':active')){
+   p.x+=p.vx*dt;p.y+=p.vy*dt;p.rotation+=p.spin*dt
+   if(Math.abs(p.rotation)>180)p.rotation-=Math.sign(p.rotation)*360
+   const radius=Math.hypot(el.offsetWidth,el.offsetHeight)/2+10
+   const rx=Math.min(w/2,radius),ry=Math.min(h/2,radius)
+   if(p.x<left+rx||p.x>left+w-rx){
+    p.vx=(p.x<left+rx?1:-1)*Math.abs(p.vx)
+    p.x=Math.max(left+rx,Math.min(left+w-rx,p.x))
+   }
+   if(p.y<top+ry||p.y>top+h-ry){
+    p.vy=(p.y<top+ry?1:-1)*Math.abs(p.vy)
+    p.y=Math.max(top+ry,Math.min(top+h-ry,p.y))
+   }
+  }
+  p.dx+=p.x-cx;p.dy+=p.y-cy
+  moves.push([el,'translate3d('+p.dx+'px,'+p.dy+'px,0) rotate('+p.rotation+'deg)'])
+ }
+ for(const [el,transform] of moves){
+  el.classList.add('flying')
+  el.style.transform=transform
+ }
+ flightFrame=requestAnimationFrame(flyButtons)
+}
 let lastHits=new Set()
 function effects(live){
  const key=live.map(e=>e.from+e.end+e.target).join()
@@ -742,6 +796,10 @@ function effects(live){
  const has=i=>local.some(e=>e.i===i)
  const game=$('game')
  game.className=[has(4)?'broken':'',has(3)||has(5)?'drift':''].join(' ').trim()
+ if(has(3)||has(5)){
+  if(!flightFrame&&window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+   flightFrame=requestAnimationFrame(flyButtons)
+ }else if(flightFrame)landButtons()
  const incoming=local.some(e=>!lastHits.has(e.token||e.end))
  lastHits=new Set(local.map(e=>e.token||e.end))
  if(incoming&&game.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
