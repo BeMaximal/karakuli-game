@@ -111,6 +111,15 @@ $('nick').value=nick;$('nick').disabled=owner
 function rename(){nick=$('nick').value.trim().slice(0,15)||nick;localStorage.setItem(room+'name',nick);beat()}
 let s=owner&&JSON.parse(localStorage.getItem(room+'saved')||'null')||{version:localStorage.getItem(room+'shop')?2:1,shop:localStorage.getItem(room+'shop')==='on',mode:Number(localStorage.getItem(room+'mode')||1),title:localStorage.getItem(room+'title')||'Комната',r:-1,stage:'wait',pts:{},bag:[],log:[],labels:{}}
 const clean=x=>String(x).replace(/[<>&]/g,'').slice(0,15)||'Игрок'
+if(owner&&!(s.version>=2)){
+ const {key,used}=deckHistory(s.mode)
+ const previous=s.r>=0&&s.choices&&Array.isArray(s.bag)?pools[s.mode].filter(w=>!s.bag.includes(w)):[]
+ localStorage.setItem(key,JSON.stringify([...new Set([...used,...previous,...(s.choices||[]),s.word].filter(Boolean))]))
+ s.version=2;s.shop=true;s.bag=[]
+}
+if(owner&&s.shop){
+ s.coins??={};s.used??={};s.pranks??=[]
+}
 const label=j=>clean(j===id?nick:seen[j]?.nick||s.labels[j]||'Игрок')
 const active=()=>[id,...Object.keys(seen).filter(j=>Date.now()-seen[j].at<10500)].sort((a,b)=>((a===id?rank:seen[a].rank)||Infinity)-((b===id?rank:seen[b].rank)||Infinity)||(a===id?started:seen[a].started)-(b===id?started:seen[b].started)||a.localeCompare(b))
 
@@ -227,8 +236,8 @@ function feed(){
  log.innerHTML='<div class="loghead">Догадки <span>'+(s.attempts||0)+'</span></div>'+(list?'<div class="stream">'+list+'</div>':'<div class="empty">Здесь появятся первые версии</div>')
 }
 
-function freshChoices(mode){
- const deck=expanded[mode],key=slot+'-deck-v2-'+mode
+function deckHistory(mode){
+ const key=slot+'-deck-v2-'+mode
  let used=JSON.parse(localStorage.getItem(key)||'null')
  if(!used){
   used=[]
@@ -237,11 +246,15 @@ function freshChoices(mode){
    if(!/^[a-f0-9]{32}saved$/.test(k))continue
    try{
     const prev=JSON.parse(localStorage.getItem(k))
-    if(prev?.mode!==mode||prev.version||prev.r<0||!prev.choices||!Array.isArray(prev.bag))continue
+    if(prev?.mode!==mode||prev.version>=2||prev.r<0||!prev.choices||!Array.isArray(prev.bag))continue
     used.push(...pools[mode].filter(x=>!prev.bag.includes(x)))
    }catch{}
   }
  }
+ return {key,used}
+}
+function freshChoices(mode){
+ const deck=expanded[mode],{key,used}=deckHistory(mode)
  const cards=[],already=new Set(used)
  let available=deck.filter(w=>!already.has(w))
  while(cards.length<3){
@@ -269,7 +282,9 @@ function next(){
  let team=active()
  if(!admin()||team.length<2||!['wait','done'].includes(s.stage))return
  if(s.r<0||s.r+1>=s.total){s.r=-1;s.pts={};if(s.shop)s.coins={};s.total=team.length*3;s.artist=''}
- const artist=team[(team.indexOf(s.artist)+1)%team.length]
+ const order=s.order??[id,...Object.keys(s.labels).filter(j=>j!==id)]
+ s.order=[...new Set([...order,...team])].filter(j=>team.includes(j))
+ const artist=s.order[(s.order.indexOf(s.artist)+1)%s.order.length]
  const choices=s.version===2?freshChoices(s.mode):[]
  while(choices.length<3){
  if(!s.bag.length)s.bag=[...new Set(pools[s.mode])]
@@ -325,7 +340,7 @@ function apply(){
 function beat(){
 if(!online)return
 elect()
-if(admin()){if(s.stage==='pick'&&Date.now()>=s.until)choose(0);else if(s.stage==='play'&&(Date.now()>=s.until||(Date.now()-joined>9000&&!active().includes(s.artist))))end('');else sync()}else post('hi')
+if(admin()){if(s.stage==='play'&&s.winners.length)end();else if(s.stage==='pick'&&Date.now()>=s.until)choose(0);else if(s.stage==='play'&&(Date.now()>=s.until||(Date.now()-joined>9000&&!active().includes(s.artist))))end('');else sync()}else post('hi')
 if(id===s.artist&&rev&&Date.now()-lastInk>1800)pushInk()
 }
 function pushInk(){lastInk=Date.now();dirty=false;let a={ink,t:turnId,rev:++rev};post('ink',a);localStorage.setItem(room+'ink',JSON.stringify(a))}
