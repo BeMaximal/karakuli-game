@@ -179,6 +179,14 @@ nav button.active{outline-color:#b63038}
 #holidayRadio{display:flex;align-items:center;text-align:left;gap:10px;padding:10px 12px;border-radius:12px;background:#104e45;color:white;text-decoration:none;margin-bottom:8px}
 #holidayRadio>span:first-child{font-size:25px}
 #holidayRadio small{display:block;color:#d9f2e9;font-size:13px}
+#streamBox{margin:8px 0;background:#eaf7f1;border:1px solid #a2d0be;border-radius:12px;text-align:left;padding:10px 12px;font-size:14px}
+#streamBox summary{font-weight:850;cursor:pointer;padding:2px}
+#streamBox small{display:block;font-size:13px;line-height:1.35;margin:6px 0}
+#mixer #streamURL{width:100%;display:block;font-size:16px;box-sizing:border-box;font-weight:500;padding:9px;touch-action:auto}
+#streamToggle{width:100%;margin-top:8px;font-size:15px}
+#streamStatus{font-size:13px;overflow-wrap:anywhere;font-weight:700}
+#streamStatus:not(:empty){margin-top:8px}
+#streamBox[data-live] summary::after{content:' • В эфире';color:#006449}
 </style>
 <dialog id="inviteMenu" aria-labelledby="inviteTitle">
 <h2 id="inviteTitle">Поделиться</h2>
@@ -228,7 +236,15 @@ nav button.active{outline-color:#b63038}
 </svg></div><h1>Что за <em>каракули?</em></h1><b id="who"></b><p id="profile" hidden><input id="profileName" maxlength="15" aria-label="Твоё имя" placeholder="Твоё имя" autocomplete="nickname" style="width:100%"></p><div id="create" hidden><p><input id="title" value="Наша компания" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" onchange="document.getElementById('desc').textContent=['Простые предметы. Первая буква в середине хода.','Слова посложнее. Подсказка в последней трети хода.','Понятия и фразы. На выбор 120, 90 или 60 секунд. Без подсказок.'][this.value]"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><p id="desc">Слова посложнее. Подсказка в последней трети хода.</p><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Магазин приколов</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share()">Ссылка для друзей</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
 <button id="nightmare" hidden aria-label="Закрыть скример" onclick="hideScare()"><img id="monster" src="nightmare.webp" alt="" draggable="false"></button>
 <main id="main" hidden><header><svg class="festoon" viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 0 Q90 30 180 0 Q270 30 363 0" fill="none" stroke="#082f35" stroke-width="2.6"/><g transform="translate(13.0 4.0) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(38.6 10.1) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(64.3 13.8) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(89.9 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(115.6 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(141.3 10.1) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(166.9 4.0) rotate(21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(192.5 3.9) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(218.2 10.0) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(243.8 13.7) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(269.5 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(295.1 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(320.8 10.2) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(346.4 4.2) rotate(20)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g></svg>Что за каракули? <span id="net">Соединяемся…</span></header><div id="roomActions"><button id="speaker" aria-label="Настройки" aria-expanded="false" aria-controls="mixer">⚙ Настройки</button><button id="exitTop" class="exit" onclick="askExit()"></button></div>
-<div id="mixer" hidden><button id="scareSwitch" hidden onclick="toggleScares()"></button><a id="holidayRadio" href="https://101.ru/radio/channel/159" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎄</span><span><b>Новогодние хиты ↗</b><small>Эфир 101.ru · в новой вкладке</small></span></a><div id="radio">
+<div id="mixer" hidden><button id="scareSwitch" hidden onclick="toggleScares()"></button><a id="holidayRadio" href="https://101.ru/radio/channel/159" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎄</span><span><b>Новогодние хиты ↗</b><small>Эфир 101.ru · в новой вкладке</small></span></a><details id="streamBox">
+<summary>📻 Свой радиопоток</summary>
+<small>Вставь прямую HTTPS-ссылку на свой аудиоэфир. Звук будет только на этом устройстве.</small>
+<form id="streamForm" style="display:block" novalidate>
+<input id="streamURL" type="url" inputmode="url" placeholder="https://…" aria-label="Адрес своего радиопотока" spellcheck="false" autocapitalize="none" autocomplete="off">
+<button id="streamToggle" type="submit">▶ Включить поток</button>
+</form>
+<div id="streamStatus" role="status"></div>
+</details><div id="radio">
 <small id="station">КАРАКУЛИ FM</small><b id="nowPlaying" aria-live="polite"></b>
 <div id="air"><button id="radioPlay"></button><button id="radioSkip" class="alt">Дальше ⏭</button><button id="radioSelect" class="alt">Свои песни</button><button id="clips" class="alt" aria-pressed="false">Нарезки · 25 с</button><button id="radioBack" class="alt" hidden>К радио</button></div>
 <input type="file" id="radioFiles" multiple accept="audio/*" hidden><audio id="player" playsinline preload="none"></audio></div><label>🎵 Музыка<input type="range" min="0" max="100" id="musicLevel"></label><label>👻 Рычание<input type="range" min="0" max="100" id="roarLevel"></label></div>
@@ -1031,11 +1047,75 @@ $('clips').onclick=()=>{
 function radioUI(){
  $('clips').setAttribute?.('aria-pressed',String(clips))
  $('station').textContent=program===station?'КАРАКУЛИ FM  ·  ИНСТРУМЕНТАЛЫ':'МОИ ПЕСНИ  ·  ТОЛЬКО НА ЭТОМ УСТРОЙСТВЕ'
- $('nowPlaying').textContent=blocked?'Нажми «Играть» для запуска':lastSong?.title||'Эфир готов'
+ $('nowPlaying').textContent=liveAudio?'Музыка игры на паузе':blocked?'Нажми «Играть» для запуска':lastSong?.title||'Эфир готов'
  $('radioPlay').textContent=paused||blocked||!Number(musicLevel.value)?'▶ Играть':'Ⅱ Пауза'
  $('radioBack').hidden=program===station
 }
+// The personal stream belongs to this tab only. Its URL is never part of room state.
+let liveAudio=null,streamTimeout=0
+function updateStreamVolume(){
+ if(!liveAudio)return
+ liveAudio.muted=Number(musicLevel.value)===0
+ liveAudio.volume=Number(musicLevel.value)*($('nightmare').hidden ? .008 : .002)
+}
+function stopStream(message=''){
+ const prev=liveAudio
+ liveAudio=null
+ clearTimeout(streamTimeout)
+ if(prev){
+  prev.pause()
+  prev.removeAttribute('src')
+  prev.load()
+ }
+ $('streamBox').removeAttribute('data-live')
+ $('streamURL').readOnly=false
+ $('streamToggle').textContent='▶ Включить поток'
+ $('streamStatus').textContent=message
+ radioUI()
+}
+function startStream(){
+ if(liveAudio){stopStream('Поток остановлен');return}
+ let address
+ try{
+  address=new URL($('streamURL').value.trim())
+  if(address.protocol!=='https:'||address.username||address.password)throw Error()
+ }catch{
+  $('streamStatus').textContent='Нужна прямая ссылка на аудио, начинающаяся с https://'
+  return
+ }
+ paused=true
+ player.pause()
+ blocked=false
+ const audio=liveAudio=new Audio()
+ audio.playsInline=true
+ if(!Number(musicLevel.value))musicLevel.value=32
+ updateStreamVolume()
+ radioUI()
+ $('streamURL').readOnly=true
+ $('streamToggle').textContent='■ Остановить поток'
+ $('streamStatus').textContent='Подключаемся…'
+ const fail=()=>{if(liveAudio===audio)stopStream('Не удалось включить эфир. Проверь адрес и формат потока.')}
+ const waitForStream=()=>{
+  if(liveAudio!==audio)return
+  clearTimeout(streamTimeout)
+  streamTimeout=setTimeout(fail,18000)
+ }
+ audio.onwaiting=()=>{if(liveAudio===audio){$('streamStatus').textContent='Буферизация…';waitForStream()}}
+ audio.onplaying=()=>{
+  if(liveAudio!==audio)return
+  clearTimeout(streamTimeout)
+  $('streamBox').setAttribute('data-live','')
+  $('streamStatus').textContent='Играет · '+address.hostname
+ }
+ audio.onerror=fail
+ audio.onended=()=>{if(liveAudio===audio)stopStream('Эфир завершён')}
+ audio.src=address.href
+ waitForStream()
+ audio.play().catch(fail)
+}
+$('streamForm').onsubmit=e=>{e.preventDefault();startStream()}
 function playRadio(){
+ if(liveAudio)return
  if(!sound||document.hidden||paused||!Number(musicLevel.value))return
  if(!lastSong)return tune()
  const source=player.src
@@ -1062,6 +1142,7 @@ function tune(){
  radioUI();playRadio()
 }
 function radioOn(){
+ if(liveAudio)stopStream()
  paused=blocked=false;badSongs=0
  localStorage.setItem('radioPause','0')
  if(!Number(musicLevel.value)){musicLevel.value=32;localStorage.setItem('musicLevel','32')}
@@ -1075,6 +1156,7 @@ player.onerror=()=>{
  $('nowPlaying').textContent='Не удалось воспроизвести треки'
 }
 $('holidayRadio').onclick=()=>{
+ if(liveAudio)stopStream()
  paused=true;localStorage.setItem('radioPause','1')
  player.pause();radioUI()
 }
@@ -1094,6 +1176,7 @@ $('radioFiles').onchange=e=>{
 $('radioBack').onclick=()=>{program=station;queue=[];radioOn();tune()}
 radioUI()
 function mix(){
+ updateStreamVolume()
 
  if(!sound)return
  musicGain.gain.setTargetAtTime(volume(),sound.currentTime,.045)
@@ -1120,7 +1203,7 @@ function growl(){
 }
 for(const slider of [musicLevel,roarLevel])slider.oninput=()=>{
  localStorage.setItem(slider.id,slider.value);unlockSound();mix()
- if(slider===musicLevel){
+ if(slider===musicLevel&&!liveAudio){
   if(Number(musicLevel.value)){if(player.paused){radioOn();playRadio()}}
   else player.pause()
   radioUI()
@@ -1132,7 +1215,7 @@ $('speaker').onclick=()=>{
 }
 for(const type of ['click','touchend','keydown'])document.addEventListener?.(type,unlockSound,true)
 document.addEventListener?.('visibilitychange',()=>{
- if(document.hidden){hideScare();player.pause();sound?.suspend().catch(()=>{})}
+ if(document.hidden){if(liveAudio)stopStream('Вкладка была скрыта. Нажми «Включить поток», чтобы продолжить.');hideScare();player.pause();sound?.suspend().catch(()=>{})}
  else if(sound){sound.resume().catch(()=>{});playRadio()}
 })
 mix()
