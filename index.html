@@ -25,14 +25,14 @@ body:has(.veil:not([hidden])){overflow:hidden}body:has(#reveal:not([hidden])) #b
 #mess,#birds{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:15px;z-index:2}
 .splat{position:absolute;top:50%;left:50%;width:43%;aspect-ratio:1;transform:translate(-50%,-50%);background:#e92d31;border-radius:61% 36% 53% 40%;box-shadow:-84px -60px 0 -66px #e0322c,80px 55px 0 -58px #ed423b,100px -55px 0 -63px #e0322c;display:grid;place-items:center;font-size:64px;animation:splat .32s ease-out}
 .drips{position:absolute;inset:0;background:linear-gradient(115deg,#8d32f6,#fc4f99);clip-path:polygon(0 0,100% 0,100% 81%,90% 65%,84% 94%,73% 63%,68% 79%,50% 57%,40% 92%,32% 72%,22% 91%,14% 63%,0 88%);animation:pour .45s both}
-#birds:not(:empty){background:#423375;display:grid;grid-template-columns:repeat(10,10%);grid-template-rows:repeat(10,10%);border:2px solid #251843;z-index:3}
-#birds i{font-style:normal;font-size:clamp(31px,11vw,56px);display:grid;place-content:center;line-height:1;animation:flap 1.2s ease-in-out infinite alternate}
+#birds:not(:empty){display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);z-index:3}
+#birds i{opacity:.62;font-style:normal;font-size:clamp(31px,11vw,56px);display:grid;place-content:center;line-height:1;animation:flap 1.2s ease-in-out infinite alternate}
 #birds i:nth-child(even){animation-direction:alternate-reverse}
 #birds strong{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-5deg);border:3px solid #231c37;background:#e4ff63;box-shadow:4px 5px #231c37;border-radius:19px;padding:12px 18px;font-size:clamp(18px,5.4vw,26px);font-weight:950;line-height:1.1;width:max-content;max-width:93%}
-#birds small{display:block;margin-top:6px}
-#paper.rumble canvas{animation:quake .52s linear infinite;filter:blur(2px)}
-.rubble{position:absolute;inset:0;background:repeating-linear-gradient(112deg,#38274d 0 7%,transparent 7% 19%);animation:rock 1s alternate ease-in-out infinite;background-size:140% 100%}
-.tunnel{position:absolute;inset:0;background:radial-gradient(ellipse 36% 37% at center,transparent 70%,#281b40 96%);background-size:125% 125%;animation:rock 2.7s ease-in-out infinite alternate}
+#birds strong{top:auto;left:auto;right:4px;bottom:4px;transform:none;padding:3px 6px;border-width:1px;box-shadow:none;font-size:14px}
+#paper.rumble canvas{animation:quake .52s linear infinite;filter:blur(.7px)}
+.rubble{position:absolute;inset:0;background:repeating-linear-gradient(112deg,#38274d73 0 7%,transparent 7% 19%);animation:rock 1s alternate ease-in-out infinite;background-size:140% 100%}
+.tunnel{position:absolute;inset:0;background:radial-gradient(ellipse 52% 55% at center,transparent 70%,#281b4099 96%);background-size:125% 125%;animation:rock 2.7s ease-in-out infinite alternate}
 @keyframes pour{from{transform:translateY(-100%)}}
 @keyframes splat{from{transform:translate(-50%,-50%) scale(.05) rotate(-80deg)}}
 @keyframes flap{from{transform:translate(-42%,-24%) rotate(-15deg)}to{transform:translate(46%,29%) rotate(17deg)}}
@@ -40,14 +40,13 @@ body:has(.veil:not([hidden])){overflow:hidden}body:has(#reveal:not([hidden])) #b
 @keyframes quake{0%,100%{translate:0 0}20%{translate:3% -3%}40%{translate:-4% 4%}60%{translate:2% 2%}80%{translate:-2% -3%}}
 @media(prefers-reduced-motion:reduce){#birds i,.splat,.drips,#paper.rumble canvas,.rubble,.tunnel{animation:none}}
 
- .h7,.h8{background:#ffd49d;color:#702608}.mine .badge{border:1px solid currentColor}#warmFeedback{display:block;text-align:center;overflow-wrap:anywhere;margin:6px auto;padding:6px 12px;width:fit-content;border-radius:10px;font-size:14px;font-weight:750}#warmFeedback:empty{display:none}#quick,#targets,.votes{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
-#quick button,#special button,#funMenu button,#postgame button,#again button{width:auto;padding:7px 9px;font-size:14px;margin:3px 2px;overflow-wrap:anywhere}
+ .h7,.h8{background:#ffd49d;color:#702608}.mine .badge{border:1px solid currentColor}#warmFeedback{display:block;text-align:center;overflow-wrap:anywhere;margin:6px auto;padding:6px 12px;width:fit-content;border-radius:10px;font-size:14px;font-weight:750}#warmFeedback:empty{display:none}#targets,.votes{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+#postgame button,#again button{width:auto;padding:7px 9px;font-size:14px;margin:3px 2px;overflow-wrap:anywhere}
 #postgame{margin-top:10px;padding:10px 0;border-block:1px dashed #b3a8cf}
 #postgame .votes{flex-wrap:nowrap;margin:3px 0 7px}
 #postgame .votes button{flex:1;padding:6px 1px;margin:0;font-size:clamp(12px,3.6vw,17px)}
 #postgame .picked{background:#dfff63}
-#funMenu,#special>div,#luck{background:#fff8df;border:2px solid #271b3f;border-radius:13px;margin:7px 0;padding:7px;font-size:15px;overflow-wrap:anywhere}
-#special .potato{background:#ffbd8a;font-weight:bold}
+#luck{background:#fff8df;border:2px solid #271b3f;border-radius:13px;margin:7px 0;padding:7px;font-size:15px;overflow-wrap:anywhere}
 #luck{background:#ffdcf2;font-weight:800}
 .gold{background:#ffe28b}
 #alerts,#notice{position:fixed;z-index:132;left:50%;transform:translateX(-50%);max-width:94vw;border:2px solid;border-radius:17px;padding:9px;background:#fff5d3;box-shadow:3px 4px #24172f;text-align:center;font-weight:800;overflow-wrap:anywhere}
@@ -55,8 +54,8 @@ body:has(.veil:not([hidden])){overflow:hidden}body:has(#reveal:not([hidden])) #b
 #alerts button{width:100%;font-size:22px;padding:13px;margin:4px 0}
 #alerts .defend{background:#9beaff}
 #notice{top:5px;pointer-events:none;width:max-content;font-size:14px}
-#paper.blind canvas{opacity:0}#paper.blind{background:#261e40;border-radius:16px}
-#paper.blind:before{content:'🙈 Рисуй по памяти';display:grid;place-items:center;position:absolute;inset:0;color:white;font-size:22px;font-weight:900;pointer-events:none}
+#paper.blind canvas{opacity:.72;filter:blur(2px)}#paper.blind{background:#261e40;border-radius:16px}
+
 #wheelScreen{z-index:109}
 .dial{width:220px;aspect-ratio:1;border-radius:50%;border:5px solid;position:relative;margin:25px auto 18px;background:conic-gradient(from -30deg,#ffd665 60deg,#ff95bb 60deg 120deg,#a1edff 120deg 180deg,#dfff63 180deg 240deg,#e3c3ff 240deg 300deg,#ffb793 300deg);animation:fortune 2.35s cubic-bezier(.18,.7,.23,1) both}
 .dial i{font-style:normal;position:absolute;inset:50% auto auto 50%;width:40px;height:40px;margin:-20px;line-height:40px;font-size:30px}
@@ -65,7 +64,7 @@ body:has(.veil:not([hidden])){overflow:hidden}body:has(#reveal:not([hidden])) #b
 @keyframes resultIn{from{opacity:0}to{opacity:1}}
 @keyframes fortune{from{transform:rotate(0)}to{transform:rotate(var(--deg))}}
 @media(prefers-reduced-motion:reduce){.dial{animation:none;transform:rotate(var(--deg))}}
-.brushBack{position:absolute;inset:0;display:grid;place-content:center;font-size:clamp(54px,17vw,90px);line-height:1;transform:rotate(-16deg)}#quick{margin-top:6px}#postgame button{max-width:100%}
+.brushBack{position:absolute;inset:0;display:grid;place-content:center;font-size:clamp(54px,17vw,90px);line-height:1;transform:rotate(-16deg)}#postgame button{max-width:100%}
 body{overflow-x:clip}
 #game.drift #form{position:relative;z-index:6}
 #glass{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;visibility:hidden;color:#271f42;opacity:.72;filter:drop-shadow(1px 1px 0 white)}
@@ -164,6 +163,12 @@ nav button.active{outline-color:#b63038}
 #reveal .panel{position:relative;padding-top:42px;overflow:hidden}
 #reveal .festoon{background:#104540;height:31px}
 @media(max-width:380px){#roomActions button{font-size:12px}#game{padding-inline:5px}#pens{gap:4px}#drawingTools #thickness{font-size:11px;gap:3px}}
+#speaker{font-size:14px;background:#d9f2e9;padding:8px 12px}
+#scareSwitch{width:100%;margin-bottom:9px}
+#scareSwitch[aria-pressed=true]{background:#ffda7e}
+#roomActions{justify-content:space-between}
+#postgame .votes button{font-size:18px}
+#postgame .votes .picked{background:#97ead0}
 </style><div id="wheelScreen" class="veil" hidden></div><div id="notice" hidden aria-live="polite"></div><div id="alerts" hidden></div><div class="veil" id="store" hidden role="dialog" aria-modal="true" aria-label="Магазин приколов">
 <div class="panel"><header><b>Приколы</b><span id="balance"></span><button aria-label="Закрыть" onclick="toggleStore()">×</button></header>
 <p>Кого разыграть?</p><div id="targets"></div><div id="catalog"></div>
@@ -204,10 +209,10 @@ nav button.active{outline-color:#b63038}
 </g>
 <path fill="#fffaf0" d="M0 110Q52 99 98 118T203 124Q235 118 282 110T360 115V140H0Z"/>
 <g fill="#ffbe55" stroke="#142f38" stroke-width="3"><path d="M118 124q-1-16 15-15t14 17q-16 12-29-2ZM214 125q-1-16 15-16t14 15q-16 12-29 1Z"/></g>
-</svg></div><h1>Что за <em>каракули?</em></h1><b id="who"></b><div id="create" hidden><p><input id="title" value="У Максима" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" onchange="document.getElementById('desc').textContent=['Простые предметы. Первая буква в середине хода.','Слова посложнее. Подсказка в последней трети хода.','Понятия и фразы. На выбор 120, 90 или 60 секунд. Без подсказок.'][this.value]"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><p id="desc">Слова посложнее. Подсказка в последней трети хода.</p><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Приколы и дуэли</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share(this)">Ссылка для друзей</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
+</svg></div><h1>Что за <em>каракули?</em></h1><b id="who"></b><div id="create" hidden><p><input id="title" value="У Максима" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" onchange="document.getElementById('desc').textContent=['Простые предметы. Первая буква в середине хода.','Слова посложнее. Подсказка в последней трети хода.','Понятия и фразы. На выбор 120, 90 или 60 секунд. Без подсказок.'][this.value]"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><p id="desc">Слова посложнее. Подсказка в последней трети хода.</p><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Магазин приколов</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share(this)">Ссылка для друзей</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
 <button id="nightmare" hidden aria-label="Закрыть скример" onclick="hideScare()"><img id="monster" src="nightmare.webp" alt="" draggable="false"></button>
-<main id="main" hidden><header><svg class="festoon" viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 0 Q90 30 180 0 Q270 30 363 0" fill="none" stroke="#082f35" stroke-width="2.6"/><g transform="translate(13.0 4.0) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(38.6 10.1) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(64.3 13.8) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(89.9 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(115.6 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(141.3 10.1) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(166.9 4.0) rotate(21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(192.5 3.9) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(218.2 10.0) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(243.8 13.7) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(269.5 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(295.1 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(320.8 10.2) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(346.4 4.2) rotate(20)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g></svg>Что за каракули? <span id="net">Соединяемся…</span></header><div id="roomActions"><button id="speaker" aria-label="Настройки звука" aria-expanded="false">🔊</button><button id="scareSwitch" hidden onclick="toggleScares()"></button><button id="exitTop" class="exit" onclick="askExit()"></button></div>
-<div id="mixer" hidden><div id="radio">
+<main id="main" hidden><header><svg class="festoon" viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 0 Q90 30 180 0 Q270 30 363 0" fill="none" stroke="#082f35" stroke-width="2.6"/><g transform="translate(13.0 4.0) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(38.6 10.1) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(64.3 13.8) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(89.9 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(115.6 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(141.3 10.1) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(166.9 4.0) rotate(21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(192.5 3.9) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(218.2 10.0) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(243.8 13.7) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(269.5 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(295.1 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(320.8 10.2) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(346.4 4.2) rotate(20)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g></svg>Что за каракули? <span id="net">Соединяемся…</span></header><div id="roomActions"><button id="speaker" aria-label="Настройки" aria-expanded="false" aria-controls="mixer">⚙ Настройки</button><button id="exitTop" class="exit" onclick="askExit()"></button></div>
+<div id="mixer" hidden><button id="scareSwitch" hidden onclick="toggleScares()"></button><div id="radio">
 <small id="station">КАРАКУЛИ FM</small><b id="nowPlaying" aria-live="polite"></b>
 <div id="air"><button id="radioPlay"></button><button id="radioSkip" class="alt">Дальше ⏭</button><button id="radioSelect" class="alt">Свои песни</button><button id="clips" class="alt" aria-pressed="false">Нарезки · 25 с</button><button id="radioBack" class="alt" hidden>К радио</button></div>
 <input type="file" id="radioFiles" multiple accept="audio/*" hidden><audio id="player" playsinline preload="none"></audio></div><label>🎵 Музыка<input type="range" min="0" max="100" id="musicLevel"></label><label>👻 Рычание<input type="range" min="0" max="100" id="roarLevel"></label></div>
@@ -238,7 +243,7 @@ nav button.active{outline-color:#b63038}
  <button id="thickness" onclick="nextSize()" aria-label="Толщина кисти"></button>
 </div>
 <form id="form"><input id="guess" maxlength="42" placeholder="Твоя догадка" autocomplete="off" enterkeyhint="send"><button>Угадать</button></form><output id="warmFeedback" aria-live="polite"></output>
-<div id="special" hidden></div><div id="quick" hidden></div><div id="funMenu" hidden></div><div id="again" hidden></div><div id="action"></div><div id="log"></div><small id="hint"></small><p><button class="alt" onclick="share(this)">Пригласить по ссылке</button></p></div>
+<div id="again" hidden></div><div id="action"></div><div id="log"></div><small id="hint"></small><p><button class="alt" onclick="share(this)">Пригласить по ссылке</button></p></div>
 <svg id="glass" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
  <g fill="none" stroke="currentColor" stroke-linejoin="bevel">
   <g transform="translate(292 296)">
@@ -248,7 +253,7 @@ nav button.active{outline-color:#b63038}
   </g>
  </g>
 </svg></main>
-<script src="artist.js?v=2"></script><script src="mqtt.min.js"></script><script>
+<script src="mqtt.min.js"></script><script>
 const $=id=>document.getElementById(id),colors=['#231c37','#ff4267','#2775ff','#0cb676','#ffae16','#ffffff']
 const words='осьминог пельмень русалка кактус динозавр пылесос шашлык будильник вертолёт жираф крокодил единорог холодильник подушка чемодан вулкан пингвин пират самокат улитка медуза банан носорог русалка корона акула блин ракета снеговик чайник гитара попугай мышка дракон молния арбуз унитаз зонт пицца призрак кровать трактор пончик яичница кальмар коала корабль мухомор паук варежка ёжик светофор колесо вампир дельфин торт бабочка гусеница тыква самолёт зебра купальник мороженое кенгуру ананас привидение робот картошка кактус снеговик наушники сковородка акула лягушка клоун автобус скелет верблюд подкова ёлка роза кошка собака сова летучая-мышь барабан подлодка усы тапочки очки зеркало свеча мельница замок комар радуга борода рыбалка пляж цирк танец свадьба караоке чихание опоздание пикник'.split(' ').map(x=>x.replace('-',' '))
 const rand=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')
@@ -350,7 +355,11 @@ if(owner&&!(s.version>=2)){
  s.version=2;s.shop=true;s.bag=[]
 }
 if(owner&&s.shop){
- s.coins??={};s.used??={};s.pranks??=[]
+ s.coins??={};s.pranks??=[]
+ if(s.fun){
+  const {wheel,rotation,spin,votes,lastBuy,purchases}=s.fun
+  s.fun={wheel,rotation,spin,votes:votes||{},lastBuy:lastBuy||{},purchases:purchases||{}}
+ }
 }
 const avatar=j=>avatarPool[s.avatars?.[j]??faceIndex(j)]
 const label=j=>clean(j===id?nick:seen[j]?.nick||s.labels[j]||'Игрок')
@@ -402,12 +411,42 @@ async function advertise(){
  client.publish(listing,JSON.stringify(packet))
 }
 const client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{reconnectPeriod:1500,connectTimeout:9000})
+// The host adjudicates guesses. A participant needs a separate private key to read the drawing prompt.
+const boxAlgorithm={name:'RSA-OAEP',hash:'SHA-256'}
+let personalKey,publicBox='',sentBox=null,openedBox=null
+const to64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)))
+async function prepareBox(){
+ personalKey=await crypto.subtle.generateKey({...boxAlgorithm,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},false,['encrypt','decrypt'])
+ publicBox=to64(await crypto.subtle.exportKey('spki',personalKey.publicKey))
+ if(online)post('hi')
+}
+async function sealPrompt(target,t,choices){
+ const key=await crypto.subtle.importKey('spki',bytes(target),boxAlgorithm,false,['encrypt'])
+ const data=enc.encode(JSON.stringify(choices))
+ return to64(await crypto.subtle.encrypt({name:'RSA-OAEP',label:enc.encode(t)},key,data))
+}
+async function receiveState(packet){
+ const {time,id:sender,s:state}=packet.body
+ if(state.artist===id&&state.box&&personalKey&&state.stage!=='done'){
+  try{
+   if(openedBox?.cipher!==state.box){
+    const data=await crypto.subtle.decrypt({name:'RSA-OAEP',label:enc.encode(state.t)},personalKey.privateKey,bytes(state.box))
+    openedBox={cipher:state.box,cards:JSON.parse(new TextDecoder().decode(data))}
+   }
+   state.choices=openedBox.cards
+   if(state.stage==='play')state.word=state.choices[state.bonus-1]
+  }catch{ /* A page reload replaces the key. Wait for the next signed state. */ }
+ }
+ if(time<=last)return
+ host=sender;lastSigned=Date.now();last=time;offset=last-lastSigned;s=state;apply()
+}
 let post;async function init(){
 const topic='draw2/'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(room)))).join('-')
 client.on('connect',()=>client.subscribe(topic,e=>{if(!e){online=true;rank=owner?1:2;joined=Date.now();post('join');if(owner){client.subscribe(listing);advertise();sync()}}}))
 client.on('error',()=>{});client.on('close',()=>{online=false;rank=0;host=''})
 post=async function(type,data={}){
  if(!online)return
+ if(!owner&&(type==='hi'||type==='join'))data={...data,publicBox}
  const iv=crypto.getRandomValues(new Uint8Array(12)),buf=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key,enc.encode(JSON.stringify({id,nick,rank,started,age:Math.round(Date.now()-started),seq:++serial,type,...data})))
  if(type==='shutdown'&&online)return new Promise(resolve=>{client.publish(topic,btoa(String.fromCharCode(...iv,...new Uint8Array(buf))),{qos:1},resolve);setTimeout(resolve,2500)})
  if(online)client.publish(topic,btoa(String.fromCharCode(...iv,...new Uint8Array(buf))),{qos:(type==='guess'||type==='prank'||type==='fun')?1:0})
@@ -419,11 +458,13 @@ if(p.id===id||!/^[a-f0-9]{32}$/.test(p.id))return
 if(p.type==='shutdown'&&p.body?.closed&&p.body.room===room&&await valid(p)){leave();return}
 if(p.type==='bye'){delete seen[p.id];render();return}
 let old=seen[p.id]
-seen[p.id]={started:p.started,at:Date.now(),nick:clean(p.nick),rank:p.rank}
+const advertised=typeof p.publicBox==='string'&&p.publicBox.length>300&&p.publicBox.length<500?p.publicBox:null
+seen[p.id]={started:p.started,at:Date.now(),nick:clean(p.nick),rank:p.rank,box:advertised||old?.box}
+if(owner&&advertised&&old&&old.box!==advertised&&p.id===s.artist)sync()
 if(!rank&&!p.rank&&!old&&p.started<started)readyAt+=850
 elect()
 if(p.type==='join'||!old){post('hi');if(owner)sync()}
-if(!owner&&p.type==='state'&&p.body?.room===room&&p.body.id===p.id&&p.body.time>last&&await valid(p)&&p.body.time>last){host=p.id;lastSigned=Date.now();last=p.body.time;offset=last-Date.now();s=p.body.s;apply()}
+if(!owner&&p.type==='state'&&p.body?.room===room&&p.body.id===p.id&&p.body.time>last&&await valid(p)&&p.body.time>last)await receiveState(p)
 if(p.type==='ink'&&p.id===s.artist&&p.t===turnId&&p.rev>rev){rev=p.rev;ink=restoreLines(p);if(!replayFrame)paint()}
 if(admin()&&p.type==='fun'&&p.t===s.t)handleFun(p.id,p.act,p.val)
 if(admin()&&p.t===s.t&&p.type==='pick'&&p.id===s.artist&&s.stage==='pick')choose(p.i)
@@ -434,6 +475,7 @@ if(admin()&&p.t===s.t&&s.stage==='play'){
 }catch{}})
 }
 init()
+if(!owner)prepareBox().catch(()=>{$('net').textContent='Обнови браузер для выбора слов'})
 const heatIndex=new Map(expanded.flat().map((w,i)=>[w,Math.floor(i/10)]))
 const dictionary=new Map(),temperatures=new Map(),heatJobs=new Map()
 let refreshHeat=0,formsReady=false
@@ -505,20 +547,20 @@ function heat(target,guess){
 const ratings=['Нет оценки','Холодно','Прохладно','Теплее','Тепло','Горячо','Угадано','Есть слово','Почти!']
 let logKey=''
 function feed(){
- const log=$('log'),rows=s.events||[],key=turnId+'-'+rows.length+'-'+(rows.at(-1)?.text||'')+s.attempts+s.stage+refreshHeat
+ const log=$('log'),rows=s.events||[],key=turnId+'-'+rows.length+'-'+(rows.at(-1)?.text||'')+s.attempts+s.stage+refreshHeat+rows.map(e=>e.rating).join(',')
  if(key===logKey)return
  logKey=key
  const escape=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
  const mineLast=rows.slice().reverse().find(e=>e.by===id),feedback=$('warmFeedback')
  feedback.textContent=''
  if(s.stage==='play'&&mineLast&&!mineLast.hit){
- const h=heat(s.word,mineLast.guess)
+ const h=mineLast.rating??(s.word?heat(s.word,mineLast.guess):-1)
  feedback.className='h'+h
  feedback.textContent=mineLast.guess+' · '+(h<0?'Сверяем…':h===7?'Есть слово из фразы':h===8?'Почти! Проверь написание':ratings[h])
  }
  log.hidden=s.stage==='pick'
  const list=rows.slice().reverse().map(e=>{
- const mine=e.by===id,n=mine?'Вы':clean(e.name),h=e.hit?6:mine?heat(s.word,e.guess):null
+ const mine=e.by===id,n=mine?'Вы':clean(e.name),h=e.hit?6:mine?(e.rating??(s.word?heat(s.word,e.guess):-1)):null
  const chip=h==null?'':'<span class="badge h'+h+'">'+(h<0?'Сверяем…':ratings[h])+'</span>'
  return '<div class="entry '+(mine?'mine':'')+'"><b style="background:'+['#ffd0e4','#c5ddff','#ffe39d','#b9f2d7','#dfcafa'][parseInt(e.by.slice(-3),16)%5]+'">'+escape(e.name.slice(0,1).toUpperCase())+'</b><div><small>'+escape(n)+' · '+e.sec+' с</small><strong>'+escape(e.hit?'Верный ответ!':e.guess)+'</strong></div>'+chip+'</div>'
  }).join('')
@@ -561,7 +603,7 @@ function freshChoices(mode){
 function next(){
  elect()
  let team=active()
- if(s.fun?.fight?.kind==='duel'&&s.fun.fight.end>Date.now())return
+
  if(!admin()||team.length<2||!['wait','done'].includes(s.stage))return
  if(s.r<0){s.pts={};if(s.shop)s.coins={};s.artist=''}
  const order=s.order??[id,...Object.keys(s.labels).filter(j=>j!==id)]
@@ -582,12 +624,12 @@ function duration(i){return eventIs(4)?15:Math.round(seconds[s.mode]*[1,.75,.5][
 function choose(i){
  if(s.fun?.spin>timeNow()||s.stage!=='pick'||![0,1,2].includes(i))return
  if(!admin()){if(id===s.artist)post('pick',{i,t:s.t});return}
- s.eligible=active().filter(j=>j!==s.artist);s.word=s.choices[i];s.bonus=i+1;s.began=Date.now();s.stage='play';s.until=Date.now()+duration(i)*1000;startBomb();sync()
+ s.eligible=active().filter(j=>j!==s.artist);s.word=s.choices[i];s.bonus=i+1;s.began=Date.now();s.stage='play';s.until=Date.now()+duration(i)*1000;sync()
 }
 function end(){
  if(s.stage==='done')return
  s.payout={guess:guessPoints(),art:artPoints()}
- if(s.fun){delete s.fun.bomb;delete s.fun.fight;delete s.fun.offer}
+
  if(s.shop){
  for(const j of new Set([s.artist,...(s.eligible||[]),...s.winners]))s.coins[j]=money(j)+1+(s.winners.includes(j)?4:j===s.artist&&s.winners.length?3:0)
  }
@@ -611,6 +653,29 @@ function check(j,x){
  s.log.unshift(text);s.log.length=Math.min(4,s.log.length)
  sync()
 }
+let lastSentTime=0
+async function broadcastState(){
+ const state=structuredClone(s),time=lastSentTime=Math.max(Date.now(),lastSentTime+1)
+ const target=seen[state.artist]?.box
+ state.choices=[];state.bag=[]
+ delete state.wheelBag;delete state.wheelTurns
+ // Keep old tabs functional until they accept the update between rounds.
+ if(state.fun)Object.assign(state.fun,{hints:{},offers:{},robbed:{}})
+ if(state.stage!=='done')state.word=''
+ if(state.stage==='play')state.clue=firstLetterHint(s,Math.ceil((s.until-Date.now())/1000))
+ if(state.artist!==id&&target&&(state.stage==='pick'||state.stage==='play')){
+  if(sentBox?.t!==state.t||sentBox.target!==target)
+   sentBox={t:state.t,target,value:sealPrompt(target,state.t,s.choices).catch(()=>null)}
+  state.box=await sentBox.value
+ }
+ if(time!==lastSentTime||!admin())return
+ const packet=await sign({s:state,room,id,time})
+ if(time===lastSentTime&&admin())post('state',packet)
+}
+function firstLetterHint(state,sec){
+ if(!state.word||!hints[state.mode]||sec>Math.round(hints[state.mode]*duration(state.bonus-1)/seconds[state.mode]))return ''
+ return state.word[0].toUpperCase()+' '+state.word.slice(1).replace(/[а-яё]/g,'_ ').trim()
+}
 function sync(){if(!admin())return
 s.avatars??={}
 const used=new Set(Object.values(s.avatars))
@@ -622,11 +687,10 @@ for(let j of active()){
   s.avatars[j]=n;used.add(n)
  }
 }
-localStorage.setItem(room+'saved',JSON.stringify(s));apply();const publicState=structuredClone(s)
- if(publicState.fun?.fight?.turns)for(const j of Object.keys(publicState.fun.fight.turns))publicState.fun.fight.turns[j]=true
- sign({s:publicState,room,id,time:Date.now()}).then(packet=>post('state',packet))}
+if(s.word)for(const e of s.events||[])if(!e.hit&&(e.rating==null||e.rating<0))e.rating=heat(s.word,e.guess)
+localStorage.setItem(room+'saved',JSON.stringify(s));apply();broadcastState()}
 function apply(){
- if(s.stage==='pick'||s.stage==='play')loadHeat(s.word)
+ if(owner&&s.stage==='play'&&s.word)loadHeat(s.word)
  if(s.stage!=='done'&&replayFrame){cancelAnimationFrame(replayFrame);replayFrame=0}if(s.stage!=='done')$('film').textContent='';if(s.stage!=='play')stroke=null;if(s.t!==turnId){$('celebration').innerHTML='';turnId=s.t;pending=0;$('store').hidden=true;stroke=null;rev=0;ink=[];dirty=false;pen=0;shape=0;sizeIndex=1
  if(s.artist===id){let saved=JSON.parse(localStorage.getItem(room+'ink')||'null');if(saved?.t===turnId&&turnId){ink=restoreLines(saved);rev=saved.rev}}
  paint();$('guess').value=''}
@@ -719,18 +783,20 @@ function toolsUI(){
  const size=sizes[sizeIndex]
  $('thickness').innerHTML='<i style="width:'+size+'px;height:'+size+'px"></i>'+['Тонкая','Средняя','Толстая'][sizeIndex]
  $('pens').innerHTML=[...colors,'white','white'].map((c,i)=>'<button aria-label="'+['Чёрный','Розовый','Синий','Зелёный','Оранжевый','Ластик','Отменить','Очистить'][i]+'" class="'+(i===pen?'active':'')+'" style="background:'+c+'" onclick="tool('+i+')">'+(i<5?'':i===5?'◇':i===6?'↶':'×')+'</button>').join('')}
+// Keep the original IDs so in-progress effects survive a refresh.
+const forSale=[2,3,4,5]
 const stock=[
  ['🍅','Помидор',2,2,'Закрыть центр холста'],
  ['🎨','Ведро краски',3,4,'Залить почти весь рисунок'],
  ['🌭','Сосисочная кисть',4,6,'Толстые кривые сосиски вместо линий'],
  ['🙃','Вверх дном',5,7,'Переворот и невесомость по всему экрану'],
  ['🌋','Землетрясение',7,8,'Разбить и растрясти экран у всех, кроме тебя'],
- ['🕊️','Сто голубей',10,10,'Спрятать холст и отправить кнопки в полёт']
+ ['🕊️','Стая голубей',10,8,'Голуби на холсте и кнопки в полёте']
 ]
 let victim='',pending=0,shopKey='',fxKey='',flipped=false
 const money=j=>s.coins?.[j]??5
-const spins=['💎 Двойные очки','🎁 Приколы бесплатно','🙈 Рисуем вслепую','🔄 Обмен кошельками','⚡ Всего 15 секунд','🎪 Двойная атака · каждый второй бесплатно']
-const faces=['🗿','💀','🤡','🔥','🖼️'],captions=['Что это было?','Удали','Мой кот рисует лучше','Огонь','В Третьяковку!'],hands=['✊','✌️','🖐️']
+const spins=['💎 Двойные очки','🎁 Приколы бесплатно','🙈 Рисунок в тумане','🔄 Обмен кошельками','⚡ Всего 15 секунд','🎪 Двойная атака · каждый второй бесплатно']
+const faces=['😂','🔥','🖼️'],captions=['До слёз!','Огонь!','В Третьяковку!']
 const pickOne=a=>a[Math.floor(Math.random()*a.length)]
 const eventIs=i=>s.shop&&s.fun?.wheel===i
 const multiplier=()=>eventIs(0)?2:1
@@ -739,7 +805,7 @@ const cooling=j=>timeNow()-(s.fun?.lastBuy?.[j]||0)<1200
 const guessPoints=()=>s.payout?.guess??3*multiplier()
 const artPoints=()=>s.payout?.art??(s.bonus+1)*multiplier()
 const timeNow=()=>Date.now()+offset
-const give=(j,n)=>{s.coins[j]=Math.max(0,money(j)+n)}
+
 const note=text=>{s.fun.news={text,until:Date.now()+4300}}
 // Select the featured artist independently of the event. Count only actual spins.
 function wheelDue(){
@@ -772,7 +838,7 @@ function wheelDue(){
  return true
 }
 function setupFun(){
- s.fun={wheel:-1,claims:{},votes:{},offers:{},hints:{},robbed:{},lastBuy:{},hits:[],duelled:false}
+ s.fun={wheel:-1,votes:{},lastBuy:{}}
  if(s.shop&&wheelDue()){
   const f=s.fun
   if(!s.wheelBag?.length)s.wheelBag=spins.map((_,i)=>i)
@@ -787,27 +853,6 @@ function setupFun(){
   }
  }
 }
-function startBomb(){
- if(!s.shop||!s.fun||s.until-s.began<12000)return
- const delay=Math.min(9000,Math.floor((s.until-s.began)/4))
- s.fun.bomb={holder:pickOne(active()),start:s.began+delay,end:s.began+delay+8000,lock:0}
-}
-function tickFun(){
- if(!admin()||!s.shop||!s.fun)return
- const f=s.fun,b=f.bomb,now=Date.now()
- let changed=false
- if(s.stage==='play'&&b&&now>=b.end){
-  const target=b.holder,i=pickOne([0,1,3,5])
-  s.pranks.push({i,target,from:target,bomb:true,end:now+stock[i][3]*1000})
-  note('💥 '+label(target)+' получает '+stock[i][0]);delete f.bomb;changed=true
- }
- if(f.fight&&now>f.fight.end){
-  note(f.fight.kind==='rob'?'Ограбление сорвалось':'Дуэль закончилась без победителя')
-  delete f.fight;changed=true
- }
- if(f.offer&&now>f.offer.end){delete f.offer;changed=true}
- if(changed)sync()
-}
 function trigger(act,val=''){
  if(!online||!host)return
  if(admin())handleFun(id,act,val)
@@ -815,113 +860,32 @@ function trigger(act,val=''){
 }
 function handleFun(j,act,v){
  if(!admin()||!s.shop||!s.fun||!active().includes(j))return
- const f=s.fun,now=Date.now(),b=f.bomb,d=f.fight
- const play=s.stage==='play'&&now<s.until,done=s.stage==='done'
- const other=typeof v==='string'&&j!==v&&active().includes(v)
- const valid=(n,k)=>Number.isInteger(n)&&n>=0&&n<k
- if(act==='draft'&&play&&j===s.artist&&!f.draft&&money(j)>=20&&s.until-now>3500){
-  f.draft=true;give(j,-20);note('🤖 За карандаш берётся робот!')
- }else if(act==='shield'&&play){
+ const f=s.fun,now=Date.now()
+ if(act==='shield'&&s.stage==='play'&&now<s.until){
   const p=s.pranks.find(p=>p.token===v&&p.target===j&&p.shield>now&&!p.reflected)
   if(!p)return
   p.target=p.from;p.from=j;p.reflected=true;p.shield=0;p.end=now+stock[p.i][3]*1000
   if(p.i===2&&p.target!==s.artist)p.returnedBrush=true
   note('🛡 '+label(j)+' возвращает прикол!')
- }else if(act==='pass'&&play&&other&&b&&b.holder===j&&now>=b.start&&now<b.end&&now>=b.lock){
-  b.holder=v;b.lock=now+500
- }else if(act==='offer'&&play&&j!==s.artist&&money(j)>=2&&!f.offers[j]&&!f.offer){
-  f.offer={by:j,end:now+9000};f.offers[j]=true
- }else if(act==='reply'&&play&&j===s.artist&&f.offer&&now<f.offer.end){
-  const x=f.offer.by;delete f.offer
-  if(v===1&&money(x)>=2&&active().includes(x)){
-   give(x,-2);give(j,2)
-   f.hints[x]=s.word.split(' ').map(w=>w.length<=2?'•'.repeat(w.length):w[0]+'•'.repeat(w.length-2)+w.at(-1)).join(' ')
-   note('🚨 '+label(x)+' и '+label(j)+' подозреваются в коррупции!')
-  }else note('Подкуп не удался. Монеты на месте.')
- }else if(act==='rob'&&play&&other&&!d&&!f.robbed[j]&&money(j)>=2&&money(v)>=2&&s.until-now>5000){
-  f.robbed[j]=true;const go=now+1800+Math.floor(Math.random()*1700)
-  f.fight={kind:'rob',a:j,b:v,go,end:go+4000}
- }else if(act==='grab'&&play&&d?.kind==='rob'&&[d.a,d.b].includes(j)&&now>=d.go&&now<d.end){
-  const loser=j===d.a?d.b:d.a,n=Math.min(2,money(loser))
-  give(loser,-n);give(j,n);delete f.fight;note('💰 '+label(j)+' быстрее! +'+n+' 🪙')
- }else if(act==='vote'&&done&&valid(v,5)){
+ }else if(act==='vote'&&s.stage==='done'&&Number.isInteger(v)&&v>=0&&v<faces.length){
   f.votes[j]=v
- }else if(act==='duel'&&done&&other&&!d&&!f.duelled){
-  f.fight={kind:'duel',a:j,b:v,end:now+9000,turns:{}}
- }else if(act==='accept'&&done&&d?.kind==='duel'&&j===d.b&&!d.accepted&&now<d.end){
-  if(v===1){d.accepted=true;d.end=now+10000;f.duelled=true}
-  else{delete f.fight;note('Дуэль отклонена')}
- }else if(act==='hand'&&done&&d?.accepted&&[d.a,d.b].includes(j)&&valid(v,3)&&d.turns[j]===undefined&&now<d.end){
-  d.turns[j]=v
-  const x=d.turns[d.a],y=d.turns[d.b]
-  if(x!==undefined&&y!==undefined){
-   const win=(y-x+3)%3===1?d.a:d.b
-   if(x!==y)give(win,3)
-   f.result=label(d.a)+' '+hands[x]+' : '+hands[y]+' '+label(d.b)+' · '+(x===y?'Ничья!':label(win)+' +3 🪙')
-   delete f.fight
-  }
  }else return
  sync()
 }
-
-let funTab='',funTurn='',wheelTurn=''
+let wheelTurn=''
 const block=(name,html)=>{const el=$(name);if(el._was!==html){el.innerHTML=html;el._was=html}el.hidden=!html}
 const tap=(txt,cmd,cls='',disabled=false)=>'<button class="'+cls+'" '+(disabled?'disabled':'')+' onclick="'+cmd+'">'+txt+'</button>'
 const sendBtn=(txt,act,value='',cls='',off=false)=>tap(txt,"trigger('"+act+"',"+(typeof value==='number'?value:"'"+value+"'")+")",cls,off)
-function panelMode(tab){funTab=funTab===tab?'':tab;renderFun()}
 function rateAgain(){dismissed='';render()}
-function partyButtons(team,act,omitPoor=false){
- return team.filter(j=>j!==id).map(j=>sendBtn(label(j),act,j,'',omitPoor&&money(j)<2)).join('')
-}
-let orderTurn='',orderUntil=0,failedPlan='',drawing=[],autoTurn=''
-async function orderDrawing(){
- if(!online||!host||s.stage!=='play'||id!==s.artist||!s.shop||s.fun.draft||money(id)<20||s.until-timeNow()<4000)return
- if(orderTurn===turnId&&Date.now()<orderUntil)return
- const turn=turnId,word=s.word
- orderTurn=turn;orderUntil=Date.now()+5500;renderFun()
- const base=window.sketchPlan[expanded.flat().indexOf(word)]||''
- const plan=await window.planDrawing(word,base,s.until-timeNow()).catch(()=>base)
- if(turnId!==turn||s.stage!=='play'||s.word!==word)return
- try{
-  drawing=plan?window.drawPlan(plan):[]
-  if(!drawing.length&&plan!==base)drawing=window.drawPlan(base)
- }catch{drawing=[]}
- orderUntil=0
- if(!drawing.length){failedPlan=turnId;renderFun();return}
- orderTurn=turnId;orderUntil=Date.now()+3000
- trigger('draft');renderFun()
-}
-function drawForMe(){
- if(s.stage!=='play'||!s.fun?.draft||s.artist!==id||orderTurn!==turnId||autoTurn===turnId||!drawing.length)return
- const token=autoTurn=turnId,lines=drawing
- drawing=[]
- const n=lines.reduce((sum,line)=>sum+(line.length-1)/2,0)
- const start=performance.now()
- let i=0,k=1,written=0,part
- function step(now){
-  if(turnId!==token||s.artist!==id)return
-  const upto=s.stage==='done'?n:Math.ceil(n*Math.min(1,(now-start)/2200))
-  while(written<upto&&i<lines.length){
-   const line=lines[i]
-   if(k===1){part=Object.assign([line[0]],{weight:line.weight,shade:line.shade});ink.push(part)}
-   part.push(line[k],line[k+1]);written++;k+=2
-   if(k>=line.length){k=1;i++}
-  }
-  paint();dirty=true
-  if(i<lines.length)requestAnimationFrame(step)
-  else pushInk()
- }
- requestAnimationFrame(step)
-}
 function renderFun(){
- const f=s.fun,now=timeNow(),team=active()
+ const f=s.fun,now=timeNow()
  const playing=s.stage==='play',done=s.stage==='done'
- if(funTurn!==turnId){funTab='';funTurn=turnId}
+
  if(!s.shop||!f||s.r<0){
-  for(const n of ['wheelScreen','quick','funMenu','special','postgame','alerts','again','notice','luck'])block(n,'')
+  for(const n of ['wheelScreen','postgame','alerts','again','notice','luck'])block(n,'')
   return
  }
- const secs=t=>Math.max(0,Math.ceil((t-now)/1000))
+
  const spin=f.spin>now&&s.stage==='pick'
  if(spin&&wheelTurn!==turnId){
   wheelTurn=turnId
@@ -932,45 +896,18 @@ function renderFun(){
  block('luck',f.wheel>=0&&!done&&!spin?spins[f.wheel]:'')
  $('paper').className=($('paper').className||'').replace(/ *blind/g,'')+(playing&&id===s.artist&&eventIs(2)?' blind':'')
  block('notice',f.news?.until>now?f.news.text:'')
- let top='',alarm='',after='',menu='',extra=''
- const fight=f.fight,b=f.bomb
+ let alarm='',after=''
  if(playing){
-  top=tap('💰 Налёт',"panelMode('rob')",'gold')
-  if(id===s.artist&&window.drawPlan){
-   const waiting=orderTurn===turnId&&Date.now()<orderUntil
-   top+=tap(f.draft?'🤖 Художник помог':waiting?'Ждём ведущего…':failedPlan===turnId?'Не вышло · без оплаты':'🤖 Нарисуй за меня · 20 🪙','orderDrawing()','alt',f.draft||waiting||failedPlan===turnId||money(id)<20||s.until-now<4000||!host||!online)
-  }
-  if(id!==s.artist)top+=sendBtn('🤝 Подкуп · 2','offer','','alt',!!f.offers[id]||!!f.offer||money(id)<2)
-  if(funTab==='rob')menu=f.robbed[id]?'Один налёт за ход':money(id)<2?'Нужно 2 монеты':fight?'Уже идёт схватка':s.until-now<5000?'Поздно, попробуй в следующем раунде':'Кто первым нажмёт «Хватай!», заберёт 2 🪙 у соперника.<br>'+partyButtons(team,'rob',true)
-  if(f.hints[id])extra+='<div>🤫 Твоя подсказка · <b>'+f.hints[id]+'</b></div>'
-  if(f.offer&&f.offer.end>now&&id===s.artist)extra+='<div>'+label(f.offer.by)+' предлагает 2 🪙 за буквы '+sendBtn('Дать','reply',1)+sendBtn('Отказать','reply',0,'alt')+'</div>'
-  if(f.offer?.by===id&&f.offer.end>now)extra+='<div>🤝 Ждём решения художника</div>'
-  if(b&&now>=b.start&&now<b.end)extra+='<div class="potato">💣 '+(b.holder===id?'Брось кому-нибудь!':label(b.holder))+' · '+secs(b.end)+' с '+(b.holder===id?partyButtons(team,'pass'):'')+'</div>'
   const hit=s.pranks.find(p=>p.target===id&&p.shield>now&&!p.reflected)
   if(hit)alarm+=sendBtn('🛡 Отразить '+stock[hit.i][0]+'!','shield',hit.token,'defend')
-  if(fight?.kind==='rob'&&[fight.a,fight.b].includes(id)&&now<fight.end){
-   const ready=now>=fight.go
-   alarm+='<div>💰 '+label(fight.a)+' против '+label(fight.b)+' · 2 🪙</div>'+sendBtn(ready?'ХВАТАЙ!':'Жди сигнала…','grab','','grab',!ready)
-  }
  }
  if(done){
   const vote=faces.map((e,i)=>sendBtn(e+' '+Object.values(f.votes).filter(v=>v===i).length,'vote',i,f.votes[id]===i?'picked':'alt')).join('')
   after='<small>'+(captions[f.votes[id]]||'Оцени рисунок')+'</small><div class="votes">'+vote+'</div>'
-  if(f.result)after+='<p>'+f.result+'</p>'
-  else if(fight?.kind==='duel'&&fight.end>now){
-   after+='<div>⚔️ '+label(fight.a)+' против '+label(fight.b)+' · '+secs(fight.end)+' с</div>'
-   if(!fight.accepted&&id===fight.b)after+=sendBtn('Принять','accept',1)+sendBtn('Нет','accept',0,'alt')
-   else if(fight.accepted&&[fight.a,fight.b].includes(id))after+=fight.turns[id]!==undefined?'Ждём соперника…':hands.map((h,i)=>sendBtn(h,'hand',i)).join('')
-   else after+='<small>Ждём ответа…</small>'
-  }else if(!f.duelled)after+=tap('⚔️ Дуэль за 3 🪙',"panelMode('duel')",'gold')+(funTab==='duel'?'<div>'+partyButtons(team,'duel')+'</div>':'')
-  else after+='Время дуэли вышло'
-  if(fight?.kind==='duel'&&fight.end>now){
-   $('forward').disabled=true
-   if([fight.a,fight.b].includes(id)&&dismissed===s.t){dismissed='';$('reveal').hidden=false}
-  }
  }
- block('postgame',after);block('again',done?tap('Оценки и дуэль','rateAgain()','alt'):'')
- block('quick',top);block('funMenu',menu);block('special',extra);block('alerts',alarm)
+ block('postgame',after)
+ block('again',done?tap('Оценить рисунок','rateAgain()','alt'):'')
+ block('alerts',alarm)
 }
 
 function toggleStore(){
@@ -981,14 +918,14 @@ function aim(j){victim=j;shopView()}
 function spend(i){
  if(!online||!host||Date.now()<pending||cooling(id)||s.stage!=='play'||!s.shop)return
  const target=i===2?s.artist:i===4?'all':victim
- if(target===id||!stock[i]||money(id)<price(i))return
+ if(target===id||!forSale.includes(i)||money(id)<price(i))return
  pending=Date.now()+1800
  if(admin())purchase(id,i,target)
  else post('prank',{i,target,t:s.t})
  shopView()
 }
 function purchase(j,i,target){
- if(!admin()||!s.shop||s.stage!=='play'||Date.now()>=s.until||!Number.isInteger(i)||!stock[i]||!active().includes(j))return
+ if(!admin()||!s.shop||s.stage!=='play'||Date.now()>=s.until||!forSale.includes(i)||!active().includes(j))return
  if(i===4)target='all'
  else if(!active().includes(target)||j===target||i===2&&target!==s.artist)return
  const [, ,cost,dur]=stock[i]
@@ -1098,7 +1035,7 @@ $('radioFiles').onchange=e=>{
 $('radioBack').onclick=()=>{program=station;queue=[];radioOn();tune()}
 radioUI()
 function mix(){
- $('speaker').textContent=Number(musicLevel.value)||Number(roarLevel.value)?'🔊':'🔇'
+
  if(!sound)return
  musicGain.gain.setTargetAtTime(volume(),sound.currentTime,.045)
  roarGain.gain.setTargetAtTime(roarLevel.value*.007,sound.currentTime,.012)
@@ -1146,6 +1083,11 @@ function hideScare(){
  pendingScare=0
  $('nightmare').hidden=true;roar?.stop();roar=null;mix()
 }
+function updateScareSwitch(){
+ $('scareSwitch').hidden=!s.shop; $('roarLevel').parentElement?.toggleAttribute('hidden',!s.shop||!scareOn)
+ $('scareSwitch').textContent=scareOn?'👻 Скримеры включены':'👻 Скримеры выключены'
+ $('scareSwitch').setAttribute?.('aria-pressed',String(scareOn))
+}
 function toggleScares(){
  scareOn=!scareOn
  localStorage.setItem('scares',scareOn?'on':'off')
@@ -1153,7 +1095,7 @@ function toggleScares(){
  shopView()
 }
 function maybeScare(hit){
- if(!hit||!scareOn||pendingScare||scaredTurn===s.t||Math.random()>=.25)return
+ if(!hit||!scareOn||pendingScare||scaredTurn===s.t||Math.random()>=.10)return
  const turn=s.t
  pendingScare=setTimeout(()=>{
   pendingScare=0
@@ -1168,12 +1110,12 @@ function maybeScare(hit){
  },1650+Math.random()*1300)
 }
 function shopView(){
- $('scareSwitch').hidden=!s.shop
- $('scareSwitch').textContent=scareOn?'👻 Скримеры вкл':'👻 Скримеры выкл'
+ updateScareSwitch()
+
  if(s.stage!=='play'&&(pendingScare||!$('nightmare').hidden))hideScare()
  const open=!!s.shop&&s.stage==='play',cash=money(id),spent=cooling(id)
  $('shopButton').hidden=!open
- $('shopButton').textContent=(spent?'⏳ Секунду…':price(0)===0?'🎁 Бесплатно':'🛍 Приколы')+' · 🪙 '+cash
+ $('shopButton').textContent=(spent?'⏳ Секунду…':price(2)===0?'🎁 Бесплатно':'🛍 Приколы')+' · 🪙 '+cash
  $('shopButton').disabled=!!spent
  if(!open||spent){$('store').hidden=true;pending=0}
  if(!open){if(fxKey)effects([]);return}
@@ -1184,14 +1126,15 @@ function shopView(){
  const team=active().filter(j=>j!==id)
  if(!team.includes(victim))victim=team[0]
  const locked=Date.now()<pending||!host||!online
- const key=JSON.stringify([s.t,price(0),victim,team.map(j=>[j,label(j)]),cash,locked,s.artist])
+ const key=JSON.stringify([s.t,price(2),victim,team.map(j=>[j,label(j)]),cash,locked,s.artist])
  if(key===shopKey)return
  shopKey=key
  $('balance').textContent='🪙 '+cash
  $('targets').innerHTML=team.map(j=>'<button class="'+(victim===j?'chosen':'')+'" onclick="aim(\''+j+'\')">'+label(j)+(j===s.artist?' ✎':'')+'</button>').join('')
- $('catalog').innerHTML=stock.map(([icon,name,cost,dur,detail],i)=>{
+ $('catalog').innerHTML=forSale.map(i=>{
+ const [icon,name,cost,dur,detail]=stock[i]
  const unavailable=i===2&&s.artist===id
- const description=unavailable?'Ты сейчас рисуешь':detail+' · '+dur+' с'
+ const description=unavailable?'Ты сейчас рисуешь':detail+' · '+dur+' с'
  return '<button '+(locked||!team.length||cash<price(i)||unavailable?'disabled':'')+' onclick="spend('+i+')"><em>'+icon+'</em><b>'+name+'<small>'+description+'</small></b><span>🪙 '+price(i)+'</span></button>'
  }).join('')
 }
@@ -1216,7 +1159,7 @@ function flyButtons(now){
  previousFrame=now
  const view=window.visualViewport
  const left=view?.offsetLeft||0,top=view?.offsetTop||0,w=view?.width||innerWidth,h=view?.height||innerHeight
- const buttons=document.querySelectorAll('#shopButton,#quick button,#pens button:nth-child(-n+6)')
+ const buttons=document.querySelectorAll('#shopButton,#pens button:nth-child(-n+6)')
  for(const el of flyers.keys())if(!el.isConnected)flyers.delete(el)
  const moves=[]
  for(const el of buttons){
@@ -1288,7 +1231,7 @@ function effects(live){
  if(has(3))out+='<div class="tunnel"></div>'
  if(has(4))out+='<div class="rubble"></div>'
  $('mess').innerHTML=out
- $('birds').innerHTML=flock?Array.from({length:100},(_,k)=>'<i style="animation-delay:-'+((k*7)%19)/10+'s">🕊️</i>').join('')+'<strong>Холст захвачен!<small id="birdTime">Слетят через '+left+' с</small></strong>':''
+ $('birds').innerHTML=flock?Array.from({length:24},(_,k)=>'<i style="animation-delay:-'+((k*7)%19)/10+'s">🕊️</i>').join('')+'<strong><small id="birdTime">Слетят через '+left+' с</small></strong>':''
  $('prankNote').textContent=live.slice(-2).map(e=>label(e.from)+' '+stock[e.i][0]+' → '+(e.target==='all'?'все, кроме автора':e.target===id?'ты':label(e.target))).join(' · ')
 }
 function sausage(a){
@@ -1310,11 +1253,12 @@ $('net').textContent=!online?'Соединяемся…':!host?'Ждём Мак�
 $('lobby').hidden=!waiting;$('game').hidden=waiting
 $('roomTitle').textContent=s.title+' · '+modes[s.mode]+' · '+seconds[s.mode]+' с'+(s.shop?' · 🛍 Приколы':'')
 if(waiting){
+updateScareSwitch()
 let html='<p>'+team.map(j=>avatar(j)+' '+label(j)+(j===id?' (ты)':'')).join('<br>')+'</p>'+(admin()?'<button onclick="next()" '+(can?'':'disabled')+'>Начать игру · '+team.length+'</button>':'')
 if(ui!==html){ui=html;$('seats').innerHTML=html}
 $('note').textContent=!host?'Ждём подключения Максима…':!can?'Пригласи ещё хотя бы одного игрока.':admin()?'Начинай сейчас или подожди остальных.':'Игру запускает '+label(host)
 return}
-roundView(team,can);shopView();renderFun();drawForMe();celebrate()
+roundView(team,can);shopView();renderFun();celebrate()
 }
 let replayFrame=0
 function replay(){
@@ -1359,14 +1303,16 @@ function roundView(team,can){
  $('turn').textContent='Раунд '+(s.r+1)+' · '+(done?'Итог раунда':pick?'Выбор слова':artist?'Ты рисуешь · +'+artPoints():'Рисует '+label(a))
  $('clock').textContent=done?'✓':sec+' с'
  $('clock').style.background=sec<=10&&!done?'#ba2259':'#104e45'
- const hint=hints[s.mode]&&sec<=Math.round(hints[s.mode]*duration(s.bonus-1)/seconds[s.mode])
- $('word').textContent=pick?(artist?'Что нарисуешь?':label(a)+' выбирает слово…'):done?(secret?'Это '+secret+'!':'Художник вышел'):artist?secret:hint?secret[0].toUpperCase()+' '+secret.slice(1).replace(/[а-яё]/g,'_ ').trim():'Что на рисунке?'
+ const hint=owner?firstLetterHint(s,sec):s.clue
+ $('word').textContent=pick?(artist?'Что нарисуешь?':label(a)+' выбирает слово…'):done?(secret?'Это '+secret+'!':'Художник вышел'):artist?(secret||'Получаем слово…'):(hint||'Что на рисунке?')
  board.hidden=pick
  $('drawingTools').hidden=$('pens').hidden=!artist||done||pick;$('form').hidden=artist||done||pick
  feed()
- let tag=turnId+s.stage+host+team.join(',')+can+s.winners.length
+ let tag=turnId+s.stage+(s.choices?.length||0)+host+team.join(',')+can+s.winners.length
  if(ui!==tag){ui=tag;toolsUI()
- if(pick){
+ if(pick&&artist&&!s.choices?.length){
+ $('action').textContent='Получаем варианты слов…'
+ }else if(pick){
  $('action').innerHTML=artist?s.choices.map((w,i)=>'<button class="choice" onclick="choose('+i+')"><span>'+w+'</span><small>'+duration(i)+' с · +'+(i+2)*multiplier()+'</small></button>').join(''):'<section><h2>✎</h2>Кто первым угадает, получит +'+guessPoints()+'. Раунд закончится сразу после верного ответа.</section>'
  }else if(done){
  $('action').innerHTML='<strong>'+(!s.winners.length?'Никто не угадал':s.winners.map((j,k)=>label(j)+' +'+(k?1:guessPoints())).concat(label(a)+' +'+artPoints()).join(' · '))+'</strong>'+'<p>'+(ink.length?'<button class="alt" onclick="replay()">▶ Повтор</button> ':'')+(admin()?'<button onclick="next()" '+(can?'':'disabled')+'>Дальше →</button>':'Ждём Максима')+'</p>'
@@ -1375,9 +1321,9 @@ function roundView(team,can){
  $('hint').textContent=!host?'Ждём возвращения Максима':!can?'Ждём ещё одного игрока':pick?(artist?'Чем меньше времени, тем больше награда, если слово угадают. По таймеру выберем первое слово.':'Не произноси догадку вслух.'):done?'':artist?'Без букв и цифр. ◇ ластик · ↶ отмена · × очистить':'Первый верный ответ +'+guessPoints()+' · художнику +'+artPoints()
 }
 if(owner&&s.stage==='done'&&!s.payout)s.payout={guess:2,art:s.bonus}
-if(owner&&s.shop&&!s.fun&&s.r>=0){s.fun={wheel:-1,claims:{},votes:{},offers:{},hints:{},robbed:{},lastBuy:{},duelled:false}}
-if(owner)setInterval(tickFun,150)
-Object.assign(window,{trigger,pickShape,nextSize,orderDrawing,hideScare,toggleScares,panelMode,rateAgain,toggleStore,aim,spend,askExit,cancelExit,finishRoom,dismiss,next,choose,replay,tool,rename,skip});if(owner)setInterval(advertise,2400);setInterval(render,350);setInterval(beat,1200);setInterval(()=>{if(online&&dirty&&id===s.artist)pushInk()},130)
+if(owner&&s.shop&&!s.fun&&s.r>=0){s.fun={wheel:-1,votes:{},lastBuy:{}}}
+
+Object.assign(window,{trigger,pickShape,nextSize,hideScare,toggleScares,rateAgain,toggleStore,aim,spend,askExit,cancelExit,finishRoom,dismiss,next,choose,replay,tool,rename,skip});if(owner)setInterval(advertise,2400);setInterval(render,350);setInterval(beat,1200);setInterval(()=>{if(online&&dirty&&id===s.artist)pushInk()},130)
 render()
 
 }
