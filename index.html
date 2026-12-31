@@ -1006,13 +1006,54 @@ function showSoundState(){
  speaker.setAttribute?.('aria-pressed',String(soundEnabled))
  speaker.title=soundEnabled?'Выключить звук':'Включить звук'
 }
+let radio=null,retryRadio=0,blocked=false,backoff=2000
+function retryStream(){
+ if(!soundEnabled||!radio||retryRadio||blocked)return
+ retryRadio=setTimeout(()=>{retryRadio=0;playStream(true)},backoff)
+ backoff=Math.min(30000,backoff*2)
+}
+function playStream(reload=false){
+ if(!soundEnabled||!radio)return
+ clearTimeout(retryRadio);retryRadio=0
+ if(reload)radio.load()
+ radio.play().catch(err=>{
+  if(!soundEnabled||err.name==='AbortError')return
+  if(err.name==='NotAllowedError')blocked=true
+  else retryStream()
+ })
+}
+function unlockStream(e){
+ if(blocked&&!speaker.contains(e.target)){blocked=false;playStream()}
+}
+async function loadRadio(){
+ try{
+  const res=await fetch('./radio.txt',{cache:'no-store'})
+  if(!res.ok)return
+  const url=new URL((await res.text()).trim())
+  if(url.protocol!=='https:'||url.username||url.password)return
+  radio=new Audio()
+  radio.preload='none';radio.volume=.33
+  radio.onplaying=()=>{blocked=false;backoff=2000;clearTimeout(retryRadio);retryRadio=0}
+  radio.onerror=radio.onended=retryStream
+  radio.src=url.href
+  for(const evt of ['click','touchend','keydown'])document.addEventListener(evt,unlockStream,true)
+  playStream()
+ }catch{}
+}
 speaker.onclick=()=>{
+ if(blocked&&soundEnabled){blocked=false;playStream();return}
  soundEnabled=!soundEnabled
- if(!soundEnabled)roar?.pause()
+ if(!soundEnabled){
+  roar?.pause();radio?.pause();clearTimeout(retryRadio);retryRadio=0
+ }else playStream(true)
  showSoundState()
 }
-document.addEventListener?.('visibilitychange',()=>{if(document.hidden)hideScare()})
+document.addEventListener?.('visibilitychange',()=>{
+ if(document.hidden)hideScare()
+ else if(radio?.paused&&soundEnabled&&!blocked)playStream(true)
+})
 showSoundState()
+if(room&&typeof Audio==='function')loadRadio()
 function maybeScare(hit){
  if(!hit||!scareOn||pendingScare||scaredTurn===s.t||Math.random()>=.10)return
  const turn=s.t
