@@ -183,7 +183,8 @@ nav button.active{outline-color:#b63038}
 #streamBox summary{font-weight:850;cursor:pointer;padding:2px}
 #streamBox small{display:block;font-size:13px;line-height:1.35;margin:6px 0}
 #mixer #streamURL{width:100%;display:block;font-size:16px;box-sizing:border-box;font-weight:500;padding:9px;touch-action:auto}
-#streamToggle{width:100%;margin-top:8px;font-size:15px}
+#streamForm button{width:100%;margin-top:8px;font-size:15px}
+#streamForm #streamMemory{font-size:14px;padding:8px}
 #streamStatus{font-size:13px;overflow-wrap:anywhere;font-weight:700}
 #streamStatus:not(:empty){margin-top:8px}
 #streamBox[data-live] summary::after{content:' • В эфире';color:#006449}
@@ -238,10 +239,11 @@ nav button.active{outline-color:#b63038}
 <main id="main" hidden><header><svg class="festoon" viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 0 Q90 30 180 0 Q270 30 363 0" fill="none" stroke="#082f35" stroke-width="2.6"/><g transform="translate(13.0 4.0) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(38.6 10.1) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(64.3 13.8) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(89.9 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(115.6 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(141.3 10.1) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(166.9 4.0) rotate(21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(192.5 3.9) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(218.2 10.0) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(243.8 13.7) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(269.5 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(295.1 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(320.8 10.2) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(346.4 4.2) rotate(20)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g></svg>Что за каракули? <span id="net">Соединяемся…</span></header><div id="roomActions"><button id="speaker" aria-label="Настройки" aria-expanded="false" aria-controls="mixer">⚙ Настройки</button><button id="exitTop" class="exit" onclick="askExit()"></button></div>
 <div id="mixer" hidden><button id="scareSwitch" hidden onclick="toggleScares()"></button><a id="holidayRadio" href="https://101.ru/radio/channel/159" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎄</span><span><b>Новогодние хиты ↗</b><small>Эфир 101.ru · в новой вкладке</small></span></a><details id="streamBox">
 <summary>📻 Свой радиопоток</summary>
-<small>Вставь прямую HTTPS-ссылку на свой аудиоэфир. Звук будет только на этом устройстве.</small>
+<small>Вставь прямую HTTPS-ссылку на свой аудиоэфир. После запуска ссылка сохранится только в этом браузере.</small>
 <form id="streamForm" style="display:block" novalidate>
 <input id="streamURL" type="url" inputmode="url" placeholder="https://…" aria-label="Адрес своего радиопотока" spellcheck="false" autocapitalize="none" autocomplete="off">
 <button id="streamToggle" type="submit">▶ Включить поток</button>
+<button id="streamMemory" type="button" class="alt" hidden>Сохранить ссылку</button>
 </form>
 <div id="streamStatus" role="status"></div>
 </details><div id="radio">
@@ -1051,7 +1053,47 @@ function radioUI(){
  $('radioPlay').textContent=paused||blocked||!Number(musicLevel.value)?'▶ Играть':'Ⅱ Пауза'
  $('radioBack').hidden=program===station
 }
-// The personal stream belongs to this tab only. Its URL is never part of room state.
+// Keep the station address local to the browser, never in shared room state.
+const streamKey='karakuli.personalStream',streamField=$('streamURL'),memoryButton=$('streamMemory')
+let savedStream=''
+try{savedStream=localStorage.getItem(streamKey)||''}catch{}
+streamField.value=savedStream
+function memoryUI(){
+ const value=streamField.value.trim()
+ memoryButton.hidden=!value&&!savedStream
+ memoryButton.textContent=savedStream&&(!value||value===savedStream)?'Забыть ссылку':'Сохранить ссылку'
+}
+function readAddress(){
+ try{
+  const url=new URL(streamField.value.trim())
+  if(url.protocol==='https:'&&!url.username&&!url.password)return url
+ }catch{}
+ $('streamStatus').textContent='Нужна прямая ссылка на аудио, начинающаяся с https://'
+ return null
+}
+function rememberStream(link){
+ try{
+  if(link)localStorage.setItem(streamKey,link)
+  else localStorage.removeItem(streamKey)
+  savedStream=streamField.value=link
+  memoryUI()
+  return true
+ }catch{
+  $('streamStatus').textContent='Браузер не разрешил изменить сохранённую ссылку'
+  return false
+ }
+}
+memoryUI()
+streamField.oninput=()=>{memoryUI();$('streamStatus').textContent=''}
+memoryButton.onclick=()=>{
+ const value=streamField.value.trim()
+ if(savedStream&&(!value||value===savedStream)){
+  if(liveAudio)stopStream()
+  if(rememberStream(''))$('streamStatus').textContent='Ссылка удалена'
+ }else if(readAddress()&&rememberStream(value)){
+  $('streamStatus').textContent='Ссылка сохранена в этом браузере'
+ }
+}
 let liveAudio=null,streamTimeout=0
 function updateStreamVolume(){
  if(!liveAudio)return
@@ -1075,14 +1117,8 @@ function stopStream(message=''){
 }
 function startStream(){
  if(liveAudio){stopStream('Поток остановлен');return}
- let address
- try{
-  address=new URL($('streamURL').value.trim())
-  if(address.protocol!=='https:'||address.username||address.password)throw Error()
- }catch{
-  $('streamStatus').textContent='Нужна прямая ссылка на аудио, начинающаяся с https://'
-  return
- }
+ const address=readAddress()
+ if(!address)return
  paused=true
  player.pause()
  blocked=false
@@ -1105,6 +1141,7 @@ function startStream(){
   if(liveAudio!==audio)return
   clearTimeout(streamTimeout)
   $('streamBox').setAttribute('data-live','')
+  if(savedStream!==streamField.value.trim()&&!rememberStream(streamField.value.trim()))return
   $('streamStatus').textContent='Играет · '+address.hostname
  }
  audio.onerror=fail
