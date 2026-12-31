@@ -169,7 +169,20 @@ nav button.active{outline-color:#b63038}
 #roomActions{justify-content:space-between}
 #postgame .votes button{font-size:18px}
 #postgame .votes .picked{background:#97ead0}
-</style><div id="wheelScreen" class="veil" hidden></div><div id="notice" hidden aria-live="polite"></div><div id="alerts" hidden></div><div class="veil" id="store" hidden role="dialog" aria-modal="true" aria-label="Магазин приколов">
+
+#inviteGroup{display:flex;align-items:center;justify-content:center;gap:8px}
+#inviteGroup svg{width:21px;height:21px}
+#inviteMenu{width:min(92vw,375px);color:#133936;background:#fffaf0;border:3px solid #123738;border-radius:22px;text-align:center;padding:18px}
+#inviteMenu::backdrop{background:#081e2bbd}
+#inviteMenu button,#inviteMenu a{display:block;margin-top:10px;width:100%;font-size:16px}
+#sendTelegram{background:#056b9e;color:white;text-decoration:none;border:2px solid #123738;box-shadow:1px 2px #123738;border-radius:13px;font-weight:800;padding:12px}
+</style>
+<dialog id="inviteMenu" aria-labelledby="inviteTitle">
+<h2 id="inviteTitle">Поделиться</h2>
+<a id="sendTelegram" target="_blank" rel="noopener noreferrer">Отправить в Telegram</a>
+<button id="copyInvite" onclick="copyInvite()">Скопировать ссылку</button>
+<button class="alt" onclick="document.getElementById('inviteMenu').close()">Закрыть</button>
+</dialog><div id="wheelScreen" class="veil" hidden></div><div id="notice" hidden aria-live="polite"></div><div id="alerts" hidden></div><div class="veil" id="store" hidden role="dialog" aria-modal="true" aria-label="Магазин приколов">
 <div class="panel"><header><b>Приколы</b><span id="balance"></span><button aria-label="Закрыть" onclick="toggleStore()">×</button></header>
 <p>Кого разыграть?</p><div id="targets"></div><div id="catalog"></div>
 <small>Кидай сколько хочешь с паузой 1,2 с. На старте 5 монет. За раунд +1, за отгадку ещё +4, художнику за угаданный рисунок ещё +3.</small></div></div>
@@ -209,7 +222,7 @@ nav button.active{outline-color:#b63038}
 </g>
 <path fill="#fffaf0" d="M0 110Q52 99 98 118T203 124Q235 118 282 110T360 115V140H0Z"/>
 <g fill="#ffbe55" stroke="#142f38" stroke-width="3"><path d="M118 124q-1-16 15-15t14 17q-16 12-29-2ZM214 125q-1-16 15-16t14 15q-16 12-29 1Z"/></g>
-</svg></div><h1>Что за <em>каракули?</em></h1><b id="who"></b><p id="profile" hidden><input id="profileName" maxlength="15" aria-label="Твоё имя" placeholder="Твоё имя" autocomplete="nickname" style="width:100%"></p><div id="create" hidden><p><input id="title" value="Наша компания" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" onchange="document.getElementById('desc').textContent=['Простые предметы. Первая буква в середине хода.','Слова посложнее. Подсказка в последней трети хода.','Понятия и фразы. На выбор 120, 90 или 60 секунд. Без подсказок.'][this.value]"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><p id="desc">Слова посложнее. Подсказка в последней трети хода.</p><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Магазин приколов</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share(this)">Ссылка для друзей</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
+</svg></div><h1>Что за <em>каракули?</em></h1><b id="who"></b><p id="profile" hidden><input id="profileName" maxlength="15" aria-label="Твоё имя" placeholder="Твоё имя" autocomplete="nickname" style="width:100%"></p><div id="create" hidden><p><input id="title" value="Наша компания" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" onchange="document.getElementById('desc').textContent=['Простые предметы. Первая буква в середине хода.','Слова посложнее. Подсказка в последней трети хода.','Понятия и фразы. На выбор 120, 90 или 60 секунд. Без подсказок.'][this.value]"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><p id="desc">Слова посложнее. Подсказка в последней трети хода.</p><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Магазин приколов</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share()">Ссылка для друзей</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
 <button id="nightmare" hidden aria-label="Закрыть скример" onclick="hideScare()"><img id="monster" src="nightmare.webp" alt="" draggable="false"></button>
 <main id="main" hidden><header><svg class="festoon" viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 0 Q90 30 180 0 Q270 30 363 0" fill="none" stroke="#082f35" stroke-width="2.6"/><g transform="translate(13.0 4.0) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(38.6 10.1) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(64.3 13.8) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(89.9 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(115.6 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(141.3 10.1) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(166.9 4.0) rotate(21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(192.5 3.9) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(218.2 10.0) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(243.8 13.7) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(269.5 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(295.1 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(320.8 10.2) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(346.4 4.2) rotate(20)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g></svg>Что за каракули? <span id="net">Соединяемся…</span></header><div id="roomActions"><button id="speaker" aria-label="Настройки" aria-expanded="false" aria-controls="mixer">⚙ Настройки</button><button id="exitTop" class="exit" onclick="askExit()"></button></div>
 <div id="mixer" hidden><button id="scareSwitch" hidden onclick="toggleScares()"></button><div id="radio">
@@ -235,7 +248,7 @@ nav button.active{outline-color:#b63038}
 </g>
 <path fill="#fffaf0" d="M0 110Q52 99 98 118T203 124Q235 118 282 110T360 115V140H0Z"/>
 <g fill="#ffbe55" stroke="#142f38" stroke-width="3"><path d="M118 124q-1-16 15-15t14 17q-16 12-29-2ZM214 125q-1-16 15-16t14 15q-16 12-29 1Z"/></g>
-</svg></div><h1>Что за <em>каракули?</em></h1><p><b id="roomTitle"></b><br>От двух игроков · без лимита раундов<br><small>Выбирай слово и время. Рискуй ради очков!</small></p><label>Твоё имя<br><input id="nick" maxlength="15" style="width:90%" onfocus="this.select()" oninput="rename()"></label><div id="seats"></div><button class="alt" onclick="share(this)">Скопировать ссылку</button><p id="note">Отправь ссылку друзьям. Играть можно вдвоём или компанией.</p></section>
+</svg></div><h1>Что за <em>каракули?</em></h1><p><b id="roomTitle"></b><br>От двух игроков · без лимита раундов<br><small>Выбирай слово и время. Рискуй ради очков!</small></p><label>Твоё имя<br><input id="nick" maxlength="15" style="width:90%" onfocus="this.select()" oninput="rename()"></label><div id="seats"></div><button id="inviteGroup" class="alt" onclick="share()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></svg>Поделиться</button><p id="note">Отправь ссылку друзьям. Играть можно вдвоём или компанией.</p></section>
 <div id="game" hidden><div id="scores"></div><header><span id="turn"></span><span id="clock"></span></header><h2 id="word"></h2>
 <div id="luck" hidden></div><div id="shopBar"><button id="shopButton" hidden onclick="toggleStore()"></button><span id="prankNote"></span></div><div id="paper"><canvas width="720" height="540" id="board"></canvas><div id="mess" aria-hidden="true"></div><div id="birds" aria-hidden="true"></div></div><div id="film"></div><nav id="pens"></nav>
 <div id="drawingTools" hidden>
@@ -243,7 +256,7 @@ nav button.active{outline-color:#b63038}
  <button id="thickness" onclick="nextSize()" aria-label="Толщина кисти"></button>
 </div>
 <form id="form"><input id="guess" maxlength="42" placeholder="Твоя догадка" autocomplete="off" enterkeyhint="send"><button>Угадать</button></form><output id="warmFeedback" aria-live="polite"></output>
-<div id="again" hidden></div><div id="action"></div><div id="log"></div><small id="hint"></small><p><button class="alt" onclick="share(this)">Пригласить по ссылке</button></p></div>
+<div id="again" hidden></div><div id="action"></div><div id="log"></div><small id="hint"></small><p><button class="alt" onclick="share()">Пригласить по ссылке</button></p></div>
 <svg id="glass" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
  <g fill="none" stroke="currentColor" stroke-linejoin="bevel">
   <g transform="translate(292 296)">
@@ -353,7 +366,30 @@ function enter(r){
 }
 function createRoom(){if(!owner)return;let r=rand();localStorage.setItem(r+'id',previewId);localStorage.setItem(r+'shop',$('shopOn').checked?'on':'off');localStorage.setItem(r+'title',clean($('title').value.trim()||'Наша компания'));localStorage.setItem(r+'mode',$('mode').value);enter(r)}
 function leave(){history.replaceState(null,'',owner?managerURL:homeURL);location.reload()}
-async function share(b){try{await navigator.clipboard.writeText(homeURL);b.textContent='Скопировано ✓'}catch{prompt('Для друзей',homeURL)}}
+let inviteName='Каракули'
+function invitationURL(){
+ return room?homeURL+'#'+room:homeURL
+}
+async function share(){
+ const url=invitationURL()
+ const text=room?'Заходи в группу «'+inviteName+'»! Играем в «Что за каракули?»':'Давай сыграем в «Что за каракули?»'
+ const data={title:'Что за каракули?',text,url}
+ try{
+  if(navigator.share&&(!navigator.canShare||navigator.canShare(data))){
+   await navigator.share(data)
+   return
+  }
+ }catch(error){if(error.name==='AbortError')return}
+ $('sendTelegram').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(text)
+ $('copyInvite').textContent='Скопировать ссылку'
+ if($('inviteMenu').showModal)$('inviteMenu').showModal()
+ else prompt('Ссылка для друзей',url)
+}
+async function copyInvite(){
+ const url=invitationURL()
+ try{await navigator.clipboard.writeText(url);$('copyInvite').textContent='Скопировано ✓'}
+ catch{prompt('Ссылка для друзей',url)}
+}
 const clean=x=>String(x).replace(/[<>&]/g,'').slice(0,24)||'Игрок'
 function startGame(){
 const id=localStorage.getItem(room+'id')||rand();localStorage.setItem(room+'id',id)
@@ -1267,6 +1303,7 @@ elect()
 let team=active(),waiting=s.r<0,can=team.length>=2&&online
 $('net').textContent=!online?'Соединяемся…':!host?'Ждём админа':avatar(id)+' '+(admin()?'Ты админ':label(id))
 $('lobby').hidden=!waiting;$('game').hidden=waiting
+inviteName=s.title
 $('roomTitle').textContent=s.title+' · '+modes[s.mode]+' · '+seconds[s.mode]+' с'+(s.shop?' · 🛍 Приколы':'')
 if(waiting){
 updateScareSwitch()
