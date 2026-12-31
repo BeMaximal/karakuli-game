@@ -84,17 +84,6 @@ body{overflow-x:clip}
 @keyframes tremor{0%,55%,100%{transform:none}9%{transform:translate(9px,-6px) rotate(1deg)}21%{transform:translate(-8px,5px) rotate(-1deg)}32%{transform:translate(5px,1px)}44%{transform:translate(-3px,-2px)}}
 @keyframes fracture{from{clip-path:circle(0% at 73% 37%)}to{clip-path:circle(120% at 73% 37%)}}
 
-#mixer{background:white;border:2px solid;border-radius:14px;padding:9px;margin-bottom:8px}
-#radio{padding:9px 11px;border-radius:12px;background:#291d45;color:white;margin-bottom:6px;text-align:left}
-#radio small{color:#dcff68;letter-spacing:1px;font-size:11px;font-weight:900}
-#nowPlaying{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 9px}
-#radio button{font-size:13px;padding:6px 9px;border-radius:9px;color:#231c37;box-shadow:none}
-#air{display:flex;flex-wrap:wrap;gap:4px}
-#mixer label{display:flex;align-items:center;gap:12px;font-size:14px}
-#mixer input{width:100px;accent-color:#7851da;touch-action:pan-y}
-#speaker{font-size:15px;padding:6px 8px}
-#roomActions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-#scareSwitch{padding:8px;font-size:13px;background:#fff;white-space:nowrap}
 #nightmare{position:fixed;inset:0;width:100%;height:100%;border:0;box-shadow:none;border-radius:0;padding:0;overflow:hidden;background:#000;z-index:145;touch-action:none}
 #nightmare:active{transform:none}
 #nightmare img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;transform:scale(1.13)}
@@ -121,13 +110,12 @@ body{overflow-x:clip}
 
 .updateGame{background:#dfff63;color:#231c37;border:2px solid;border-radius:14px;padding:8px 10px;display:flex;gap:10px;align-items:center;justify-content:space-between;font-weight:800;font-size:14px;margin:6px auto;width:min(96%,480px)}
 .updateGame button{background:white;font-size:14px;padding:7px 10px;width:auto;margin:0}
-#air button[aria-pressed=true]{background:#dfff63}
 
 /* Winter edition */
 body{color:#133936;min-height:100dvh;background-color:#0a3c40;background-image:radial-gradient(circle at 14px 22px,#e6fcf5aa 1.5px,transparent 2px),radial-gradient(circle at 50px 10px,#b2eeeb7d 1px,transparent 2px),linear-gradient(#082d36,#126159);background-size:97px 119px,65px 79px,100% 100%;background-attachment:fixed}
 main{padding:10px 3px 20px}
 #front>p,#front a,#main>header{color:#f0fff9}
-section,#game,#mixer,.panel,#store .panel{background:#fffaf0;border-color:#103033;box-shadow:0 5px 0 #072e30}
+section,#game,.panel,#store .panel{background:#fffaf0;border-color:#103033;box-shadow:0 5px 0 #072e30}
 #front section,#lobby{padding:0 16px 13px;overflow:hidden;margin-top:6px}
 .winterHero{position:relative;margin:0 -17px -2px;background:linear-gradient(155deg,#123945,#116758)}
 .mascot{position:relative;z-index:1;pointer-events:none;display:block;width:100%;height:auto}
@@ -139,22 +127,20 @@ section,#game,#mixer,.panel,#store .panel{background:#fffaf0;border-color:#10303
 #front .enable input{accent-color:#08715a}
 button,input{border-color:#123738}
 button{background:#ffda7e;box-shadow:1px 2px #123738}
-button.alt,#scareSwitch{background:#d9f2e9}
+button.alt{background:#d9f2e9}
 #create>button,#seats>button,#forward,#form button{background:#bd2d39;color:#fff;border-color:#5c1824;box-shadow:0 3px #731e26}
 #rooms button{background:#ffe3a1}
 #main>header{position:relative;padding:26px 5px 5px}
 #main:has(#lobby:not([hidden]))>header .festoon{display:none}
 #main:has(#lobby:not([hidden]))>header{padding-top:4px}
-#roomActions{margin:4px 1px 10px;justify-content:space-between}
 #exitTop{margin:0 0 0 auto}
 #game{padding:9px 8px 4px;border-radius:19px;border:2px solid #112f33}
 #scores{margin:0 0 6px}
 #scores .on{background:#ffded7;color:#8e2329}
 #main:has(#game:not([hidden])){width:min(100%,490px)}
-#main:has(#game:not([hidden])) #roomActions{margin-inline:6px}
 #main:has(#game:not([hidden]))>header{padding-inline:10px}
-@media(max-width:354px){#roomActions{gap:3px}#roomActions button{padding:7px 5px}#scareSwitch{letter-spacing:-.3px}#drawingTools #thickness{flex-basis:27%}}
-@media(max-height:700px){#main:has(#game:not([hidden])){padding-top:3px}#game #word{margin:6px auto}#roomActions{margin-block:2px 5px}}
+@media(max-width:354px){#drawingTools #thickness{flex-basis:27%}}
+@media(max-height:700px){#main:has(#game:not([hidden])){padding-top:3px}#game #word{margin:6px auto}}
 #word{color:#0f503f}
 #shopButton{background:#ffda7e}
 #drawingTools button[aria-pressed=true]{background:#97ead0}
@@ -162,11 +148,7 @@ nav button.active{outline-color:#b63038}
 #log{box-shadow:0 3px #d5e5e0;border-color:#b4d2c9}
 #reveal .panel{position:relative;padding-top:42px;overflow:hidden}
 #reveal .festoon{background:#104540;height:31px}
-@media(max-width:380px){#roomActions button{font-size:12px}#game{padding-inline:5px}#pens{gap:4px}#drawingTools #thickness{font-size:11px;gap:3px}}
-#speaker{font-size:14px;background:#d9f2e9;padding:8px 12px}
-#scareSwitch{width:100%;margin-bottom:9px}
-#scareSwitch[aria-pressed=true]{background:#ffda7e}
-#roomActions{justify-content:space-between}
+@media(max-width:380px){#game{padding-inline:5px}#pens{gap:4px}#drawingTools #thickness{font-size:11px;gap:3px}}
 #postgame .votes button{font-size:18px}
 #postgame .votes .picked{background:#97ead0}
 
@@ -176,18 +158,19 @@ nav button.active{outline-color:#b63038}
 #inviteMenu::backdrop{background:#081e2bbd}
 #inviteMenu button,#inviteMenu a{display:block;margin-top:10px;width:100%;font-size:16px}
 #sendTelegram{background:#056b9e;color:white;text-decoration:none;border:2px solid #123738;box-shadow:1px 2px #123738;border-radius:13px;font-weight:800;padding:12px}
-#holidayRadio{display:flex;align-items:center;text-align:left;gap:10px;padding:10px 12px;border-radius:12px;background:#104e45;color:white;text-decoration:none;margin-bottom:8px}
-#holidayRadio>span:first-child{font-size:25px}
-#holidayRadio small{display:block;color:#d9f2e9;font-size:13px}
-#streamBox{margin:8px 0;background:#eaf7f1;border:1px solid #a2d0be;border-radius:12px;text-align:left;padding:10px 12px;font-size:14px}
-#streamBox summary{font-weight:850;cursor:pointer;padding:2px}
-#streamBox small{display:block;font-size:13px;line-height:1.35;margin:6px 0}
-#mixer #streamURL{width:100%;display:block;font-size:16px;box-sizing:border-box;font-weight:500;padding:9px;touch-action:auto}
-#streamForm button{width:100%;margin-top:8px;font-size:15px}
-#streamForm #streamMemory{font-size:14px;padding:8px}
-#streamStatus{font-size:13px;overflow-wrap:anywhere;font-weight:700}
-#streamStatus:not(:empty){margin-top:8px}
-#streamBox[data-live] summary::after{content:' • В эфире';color:#006449}
+#main>header{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;margin:0 0 5px;padding-bottom:0}
+#net{text-align:center;overflow-wrap:anywhere;font-size:14px}
+#lobby #roomTitle{font-size:24px;line-height:1.15;letter-spacing:-.7px;margin:9px 0 3px;overflow-wrap:anywhere}
+#roomMode{font-size:14px;color:#345956;margin:0 0 14px}
+#note{font-size:14px;margin:8px 0 1px}
+#note:empty,#hint:empty,#who:empty,#shopBar:has(#shopButton[hidden]){display:none}
+#seats p{line-height:1.6;margin:12px auto}
+#lobby{margin-top:4px}
+#store .panel{padding-bottom:8px}
+#speaker,#exitTop{display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;background:#ffffff12;border:1px solid #ffffff4a;color:#fff;box-shadow:none;border-radius:50%}
+#speaker svg,#exitTop svg{width:20px;height:20px}
+#speaker[aria-pressed=true] .quiet,#speaker[aria-pressed=false] .loud{display:none}
+#speaker[aria-pressed=false]{color:#ffdcc4}
 </style>
 <dialog id="inviteMenu" aria-labelledby="inviteTitle">
 <h2 id="inviteTitle">Поделиться</h2>
@@ -197,7 +180,7 @@ nav button.active{outline-color:#b63038}
 </dialog><div id="wheelScreen" class="veil" hidden></div><div id="notice" hidden aria-live="polite"></div><div id="alerts" hidden></div><div class="veil" id="store" hidden role="dialog" aria-modal="true" aria-label="Магазин приколов">
 <div class="panel"><header><b>Приколы</b><span id="balance"></span><button aria-label="Закрыть" onclick="toggleStore()">×</button></header>
 <p>Кого разыграть?</p><div id="targets"></div><div id="catalog"></div>
-<small>Кидай сколько хочешь с паузой 1,2 с. На старте 5 монет. За раунд +1, за отгадку ещё +4, художнику за угаданный рисунок ещё +3.</small></div></div>
+</div></div>
 
 <div id="reveal" class="veil" hidden role="dialog" aria-modal="true" aria-labelledby="answer">
  <div class="panel">
@@ -234,22 +217,14 @@ nav button.active{outline-color:#b63038}
 </g>
 <path fill="#fffaf0" d="M0 110Q52 99 98 118T203 124Q235 118 282 110T360 115V140H0Z"/>
 <g fill="#ffbe55" stroke="#142f38" stroke-width="3"><path d="M118 124q-1-16 15-15t14 17q-16 12-29-2ZM214 125q-1-16 15-16t14 15q-16 12-29 1Z"/></g>
-</svg></div><h1>Что за <em>каракули?</em></h1><b id="who"></b><p id="profile" hidden><input id="profileName" maxlength="15" aria-label="Твоё имя" placeholder="Твоё имя" autocomplete="nickname" style="width:100%"></p><div id="create" hidden><p><input id="title" value="Наша компания" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" onchange="document.getElementById('desc').textContent=['Простые предметы. Первая буква в середине хода.','Слова посложнее. Подсказка в последней трети хода.','Понятия и фразы. На выбор 120, 90 или 60 секунд. Без подсказок.'][this.value]"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><p id="desc">Слова посложнее. Подсказка в последней трети хода.</p><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Магазин приколов</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share()">Ссылка для друзей</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
+</svg></div><h1>Что за <em>каракули?</em></h1><b id="who"></b><p id="profile" hidden><input id="profileName" maxlength="15" aria-label="Твоё имя" placeholder="Твоё имя" autocomplete="nickname" style="width:100%"></p><div id="create" hidden><p><input id="title" value="Наша компания" style="width:100%" maxlength="24" aria-label="Название группы"></p><select id="mode" style="width:100%;border:2px solid;border-radius:12px;background:white;font:inherit;padding:10px" aria-label="Сложность"><option value="0">🟢 Лёгкий · до 90 с</option><option value="1" selected>🟡 Средний · до 75 с</option><option value="2">🔴 Сложный · до 120 с</option></select><label class="enable"><input type="checkbox" id="shopOn" checked> 🛍 Магазин приколов</label><button onclick="createRoom()">Создать группу →</button></div><h2>Открытые группы</h2><div id="rooms">Ищем группы…</div><p><button class="alt" onclick="share()">Поделиться</button></p></section><p><small>Подсказки по смыслу · <a href="https://github.com/natasha/navec" target="_blank" rel="noreferrer">Navec</a></small></p></main>
 <button id="nightmare" hidden aria-label="Закрыть скример" onclick="hideScare()"><img id="monster" src="nightmare.webp" alt="" draggable="false"></button>
-<main id="main" hidden><header><svg class="festoon" viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 0 Q90 30 180 0 Q270 30 363 0" fill="none" stroke="#082f35" stroke-width="2.6"/><g transform="translate(13.0 4.0) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(38.6 10.1) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(64.3 13.8) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(89.9 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(115.6 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(141.3 10.1) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(166.9 4.0) rotate(21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(192.5 3.9) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(218.2 10.0) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(243.8 13.7) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(269.5 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(295.1 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(320.8 10.2) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(346.4 4.2) rotate(20)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g></svg>Что за каракули? <span id="net">Соединяемся…</span></header><div id="roomActions"><button id="speaker" aria-label="Настройки" aria-expanded="false" aria-controls="mixer">⚙ Настройки</button><button id="exitTop" class="exit" onclick="askExit()"></button></div>
-<div id="mixer" hidden><button id="scareSwitch" hidden onclick="toggleScares()"></button><a id="holidayRadio" href="https://101.ru/radio/channel/159" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎄</span><span><b>Новогодние хиты ↗</b><small>Эфир 101.ru · в новой вкладке</small></span></a><details id="streamBox">
-<summary>📻 Свой радиопоток</summary>
-<small>Вставь прямую HTTPS-ссылку на свой аудиоэфир. После запуска ссылка сохранится только в этом браузере.</small>
-<form id="streamForm" style="display:block" novalidate>
-<input id="streamURL" type="url" inputmode="url" placeholder="https://…" aria-label="Адрес своего радиопотока" spellcheck="false" autocapitalize="none" autocomplete="off">
-<button id="streamToggle" type="submit">▶ Включить поток</button>
-<button id="streamMemory" type="button" class="alt" hidden>Сохранить ссылку</button>
-</form>
-<div id="streamStatus" role="status"></div>
-</details><div id="radio">
-<small id="station">КАРАКУЛИ FM</small><b id="nowPlaying" aria-live="polite"></b>
-<div id="air"><button id="radioPlay"></button><button id="radioSkip" class="alt">Дальше ⏭</button><button id="radioSelect" class="alt">Свои песни</button><button id="clips" class="alt" aria-pressed="false">Нарезки · 25 с</button><button id="radioBack" class="alt" hidden>К радио</button></div>
-<input type="file" id="radioFiles" multiple accept="audio/*" hidden><audio id="player" playsinline preload="none"></audio></div><label>🎵 Музыка<input type="range" min="0" max="100" id="musicLevel"></label><label>👻 Рычание<input type="range" min="0" max="100" id="roarLevel"></label></div>
+<main id="main" hidden><header><svg class="festoon" viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 0 Q90 30 180 0 Q270 30 363 0" fill="none" stroke="#082f35" stroke-width="2.6"/><g transform="translate(13.0 4.0) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(38.6 10.1) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(64.3 13.8) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(89.9 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(115.6 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(141.3 10.1) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(166.9 4.0) rotate(21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(192.5 3.9) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(218.2 10.0) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(243.8 13.7) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(269.5 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(295.1 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(320.8 10.2) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(346.4 4.2) rotate(20)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g></svg>
+<button id="speaker" type="button" aria-label="Звук" aria-pressed="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="loud" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="quiet" d="m16 9 6 6m0-6-6 6"/></svg>
+</button>
+<span id="net">Соединяемся…</span>
+<button id="exitTop" class="exit" onclick="askExit()" aria-label="Выйти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header>
 <section id="lobby"><div class="winterHero"><svg class="festoon" viewBox="0 0 360 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-3 0 Q90 30 180 0 Q270 30 363 0" fill="none" stroke="#082f35" stroke-width="2.6"/><g transform="translate(13.0 4.0) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(38.6 10.1) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(64.3 13.8) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(89.9 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(115.6 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(141.3 10.1) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(166.9 4.0) rotate(21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(192.5 3.9) rotate(-21)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(218.2 10.0) rotate(-14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(243.8 13.7) rotate(-7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(269.5 15.0) rotate(0)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#78f3cc"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(295.1 13.8) rotate(7)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffbd59"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(320.8 10.2) rotate(14)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ff7769"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g><g transform="translate(346.4 4.2) rotate(20)"><path d="M0 0v5" stroke="#092c32" stroke-width="4"/><ellipse cy="8" rx="3.4" ry="5" fill="#ffe387"/><path d="M-1 6v2" stroke="white" stroke-linecap="round"/></g></svg><svg class="mascot" viewBox="0 0 360 139" aria-hidden="true">
 <g fill="#e1f8f1"><circle cx="0" cy="31" r="2"/><circle cx="47" cy="70" r="1"/><circle cx="94" cy="109" r="1"/><circle cx="141" cy="55" r="2"/><circle cx="188" cy="94" r="1"/><circle cx="235" cy="40" r="1"/><circle cx="282" cy="79" r="2"/><circle cx="329" cy="118" r="1"/><circle cx="17" cy="64" r="1"/><circle cx="64" cy="103" r="2"/><circle cx="111" cy="49" r="1"/><circle cx="158" cy="88" r="1"/><circle cx="205" cy="34" r="2"/><circle cx="252" cy="73" r="1"/><circle cx="299" cy="112" r="1"/><circle cx="346" cy="58" r="2"/><circle cx="34" cy="97" r="1"/><circle cx="81" cy="43" r="1"/><circle cx="128" cy="82" r="2"/><circle cx="175" cy="121" r="1"/><circle cx="222" cy="67" r="1"/><circle cx="269" cy="106" r="2"/><circle cx="316" cy="52" r="1"/><circle cx="4" cy="91" r="1"/><circle cx="51" cy="37" r="2"/><circle cx="98" cy="76" r="1"/><circle cx="145" cy="115" r="1"/><circle cx="192" cy="61" r="2"/><circle cx="239" cy="100" r="1"/><circle cx="286" cy="46" r="1"/><circle cx="333" cy="85" r="2"/><circle cx="21" cy="31" r="1"/><circle cx="68" cy="70" r="1"/><circle cx="115" cy="109" r="2"/><circle cx="162" cy="55" r="1"/><circle cx="209" cy="94" r="1"/><circle cx="256" cy="40" r="2"/><circle cx="303" cy="79" r="1"/></g>
 <g transform="translate(25 57) scale(0.93)"><path d="M0 0L-14 25H-9L-22 45H-15L-30 67H30L15 45H22L9 25H14Z" fill="#137365" stroke="#0a3636" stroke-width="2.8"/><path d="M-7 12L0 0L7 12L1 10L-3 14ZM-12 31L-17 39Q-4 45 15 35L12 30Q0 38 -12 31" fill="#e7fffc"/><circle cx="-9" cy="50" r="3.3" fill="#ff7c69"/><circle cx="5" cy="22" r="3.3" fill="#ffcc5b"/><circle cx="14" cy="57" r="3" fill="#ffcc5b"/></g><g transform="translate(66 74) scale(0.73)"><path d="M0 0L-14 25H-9L-22 45H-15L-30 67H30L15 45H22L9 25H14Z" fill="#137365" stroke="#0a3636" stroke-width="2.8"/><path d="M-7 12L0 0L7 12L1 10L-3 14ZM-12 31L-17 39Q-4 45 15 35L12 30Q0 38 -12 31" fill="#e7fffc"/><circle cx="-9" cy="50" r="3.3" fill="#ff7c69"/><circle cx="5" cy="22" r="3.3" fill="#ffcc5b"/><circle cx="14" cy="57" r="3" fill="#ffcc5b"/></g><g transform="translate(291 76) scale(0.65)"><path d="M0 0L-14 25H-9L-22 45H-15L-30 67H30L15 45H22L9 25H14Z" fill="#137365" stroke="#0a3636" stroke-width="2.8"/><path d="M-7 12L0 0L7 12L1 10L-3 14ZM-12 31L-17 39Q-4 45 15 35L12 30Q0 38 -12 31" fill="#e7fffc"/><circle cx="-9" cy="50" r="3.3" fill="#ff7c69"/><circle cx="5" cy="22" r="3.3" fill="#ffcc5b"/><circle cx="14" cy="57" r="3" fill="#ffcc5b"/></g><g transform="translate(332 46) scale(1.17)"><path d="M0 0L-14 25H-9L-22 45H-15L-30 67H30L15 45H22L9 25H14Z" fill="#137365" stroke="#0a3636" stroke-width="2.8"/><path d="M-7 12L0 0L7 12L1 10L-3 14ZM-12 31L-17 39Q-4 45 15 35L12 30Q0 38 -12 31" fill="#e7fffc"/><circle cx="-9" cy="50" r="3.3" fill="#ff7c69"/><circle cx="5" cy="22" r="3.3" fill="#ffcc5b"/><circle cx="14" cy="57" r="3" fill="#ffcc5b"/></g>
@@ -269,7 +244,7 @@ nav button.active{outline-color:#b63038}
 </g>
 <path fill="#fffaf0" d="M0 110Q52 99 98 118T203 124Q235 118 282 110T360 115V140H0Z"/>
 <g fill="#ffbe55" stroke="#142f38" stroke-width="3"><path d="M118 124q-1-16 15-15t14 17q-16 12-29-2ZM214 125q-1-16 15-16t14 15q-16 12-29 1Z"/></g>
-</svg></div><h1>Что за <em>каракули?</em></h1><p><b id="roomTitle"></b><br>От двух игроков · без лимита раундов<br><small>Выбирай слово и время. Рискуй ради очков!</small></p><label>Твоё имя<br><input id="nick" maxlength="15" style="width:90%" onfocus="this.select()" oninput="rename()"></label><div id="seats"></div><button id="inviteGroup" class="alt" onclick="share()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></svg>Поделиться</button><p id="note">Отправь ссылку друзьям. Играть можно вдвоём или компанией.</p></section>
+</svg></div><h1 id="roomTitle"></h1><p id="roomMode"></p><label><input id="nick" aria-label="Твоё имя" placeholder="Твоё имя" maxlength="15" style="width:90%" onfocus="this.select()" oninput="rename()"></label><div id="seats"></div><button id="inviteGroup" class="alt" onclick="share()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M6 11H4v10h16V11h-2"/></svg>Поделиться</button><p id="note"></p></section>
 <div id="game" hidden><div id="scores"></div><header><span id="turn"></span><span id="clock"></span></header><h2 id="word"></h2>
 <div id="luck" hidden></div><div id="shopBar"><button id="shopButton" hidden onclick="toggleStore()"></button><span id="prankNote"></span></div><div id="paper"><canvas width="720" height="540" id="board"></canvas><div id="mess" aria-hidden="true"></div><div id="birds" aria-hidden="true"></div></div><div id="film"></div><nav id="pens"></nav>
 <div id="drawingTools" hidden>
@@ -277,7 +252,7 @@ nav button.active{outline-color:#b63038}
  <button id="thickness" onclick="nextSize()" aria-label="Толщина кисти"></button>
 </div>
 <form id="form"><input id="guess" maxlength="42" placeholder="Твоя догадка" autocomplete="off" enterkeyhint="send"><button>Угадать</button></form><output id="warmFeedback" aria-live="polite"></output>
-<div id="again" hidden></div><div id="action"></div><div id="log"></div><small id="hint"></small><p><button class="alt" onclick="share()">Пригласить по ссылке</button></p></div>
+<div id="again" hidden></div><div id="action"></div><div id="log"></div><small id="hint"></small><p><button class="alt" onclick="share()">Поделиться</button></p></div>
 <svg id="glass" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
  <g fill="none" stroke="currentColor" stroke-linejoin="bevel">
   <g transform="translate(292 296)">
@@ -366,7 +341,7 @@ async function boot(){
  $('profile').hidden=false
  $('profileName').value=localStorage.getItem(profileKey())||''
  $('profileName').placeholder=owner?'Твоё имя · админ':'Твоё имя'
- $('who').textContent=owner?avatarPool[faceIndex(previewId)]+' Ты админ':(invitation?'Ссылка админа недействительна':'Выбери группу')
+ $('who').textContent=owner?avatarPool[faceIndex(previewId)]+' Ты админ':(invitation?'Ссылка админа недействительна':'')
  directory=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{reconnectPeriod:1500})
  directory.on('connect',()=>directory.subscribe(listing,()=>{directory.publish(listing,'?');list()}))
  directory.on('error',()=>{})
@@ -375,7 +350,7 @@ async function boot(){
 }
 function list(){
 const items=Object.values(groups).filter(g=>Date.now()-g.at<8500)
-$('rooms').innerHTML=items.map(g=>'<button onclick="enter(\''+g.room+'\')">'+clean(g.title)+' · '+g.size+' чел.<br><small>'+modes[g.mode]+' · '+(g.play?'Игра идёт':'Войти →')+'</small></button>').join('')||(directory.connected?'Пока нет открытых групп. Список обновится автоматически.':'Соединяемся…')
+$('rooms').innerHTML=items.map(g=>'<button onclick="enter(\''+g.room+'\')">'+clean(g.title)+' · '+g.size+' чел.<br><small>'+modes[g.mode]+' · '+(g.play?'Игра идёт':'Войти →')+'</small></button>').join('')||(directory.connected?'Пока нет открытых групп':'Соединяемся…')
 }
 function enter(r){
  const name=$('profileName').value?.trim().slice(0,15)
@@ -440,7 +415,7 @@ const active=()=>[id,...Object.keys(seen).filter(j=>Date.now()-seen[j].at<10500)
 
 let dismissed='',closing=false
 const exitText=owner?'Завершить игру':'Выйти на главную'
-$('exitTop').textContent=$('endcard').textContent=exitText
+$('exitTop').setAttribute?.('aria-label',exitText);$('exitTop').title=$('endcard').textContent=exitText
 function showResult(){
  const show=s.stage==='done'&&dismissed!==s.t
  $('reveal').hidden=!show
@@ -1010,269 +985,34 @@ function purchase(j,i,target){
  s.pranks.push({i,target,from:j,end:now+dur*1000,token:rand(),shield:i===4?0:now+1400})
  sync()
 }
-let sound,track,roar,musicGain,roarGain,growlBuffer
-const musicLevel=$('musicLevel'),roarLevel=$('roarLevel')
-musicLevel.value=localStorage.getItem('musicLevel')??(owner?32:0)
-roarLevel.value=localStorage.getItem('roarLevel')??45
-const station=[
- {title:'Ночной проспект · танцевальный поп',url:'night.mp3'},
- {title:'Во дворах · мелодичный рэп',url:'street.mp3'},
- {title:'Лето рядом · инди-поп',url:'summer.mp3'},
- {title:'Каракули · фанк',url:'groove.mp3'}
-]
-const player=$('player')
-let clips=localStorage.getItem('clips')==='on',cutStart=0,cutEnd=Infinity
-let program=station,queue=[],lastSong=null,blobUrl='',blocked=false,paused=localStorage.getItem('radioPause')==='1',badSongs=0
-function chooseCut(){
- cutEnd=Infinity;cutStart=0
- if(!clips||!Number.isFinite(player.duration)||player.duration<=25)return
- const slack=player.duration-25
- cutStart=slack*(.12+Math.random()*.76)
- cutEnd=cutStart+25
- player.currentTime=cutStart
-}
-function volume(){
- const fade=Number.isFinite(cutEnd)?Math.max(0,Math.min(1,(player.currentTime-cutStart)/.65,(cutEnd-player.currentTime)/1.15)):1
- return musicLevel.value*($('nightmare').hidden ? .008 : .002)*fade
-}
-player.onloadedmetadata=()=>{chooseCut();mix()}
-player.ontimeupdate=()=>{
- if(!sound||player.paused||!Number.isFinite(cutEnd))return
- if(player.currentTime>=cutEnd){cutEnd=Infinity;tune();return}
- musicGain.gain.setTargetAtTime(volume(),sound.currentTime,.06)
-}
-$('clips').onclick=()=>{
- clips=!clips
- localStorage.setItem('clips',clips?'on':'off')
- chooseCut();mix();radioUI()
-}
-function radioUI(){
- $('clips').setAttribute?.('aria-pressed',String(clips))
- $('station').textContent=program===station?'КАРАКУЛИ FM  ·  ИНСТРУМЕНТАЛЫ':'МОИ ПЕСНИ  ·  ТОЛЬКО НА ЭТОМ УСТРОЙСТВЕ'
- $('nowPlaying').textContent=liveAudio?'Музыка игры на паузе':blocked?'Нажми «Играть» для запуска':lastSong?.title||'Эфир готов'
- $('radioPlay').textContent=paused||blocked||!Number(musicLevel.value)?'▶ Играть':'Ⅱ Пауза'
- $('radioBack').hidden=program===station
-}
-// Keep the station address local to the browser, never in shared room state.
-const streamKey='karakuli.personalStream',streamField=$('streamURL'),memoryButton=$('streamMemory')
-let savedStream=''
-try{savedStream=localStorage.getItem(streamKey)||''}catch{}
-streamField.value=savedStream
-function memoryUI(){
- const value=streamField.value.trim()
- memoryButton.hidden=!value&&!savedStream
- memoryButton.textContent=savedStream&&(!value||value===savedStream)?'Забыть ссылку':'Сохранить ссылку'
-}
-function readAddress(){
- try{
-  const url=new URL(streamField.value.trim())
-  if(url.protocol==='https:'&&!url.username&&!url.password)return url
- }catch{}
- $('streamStatus').textContent='Нужна прямая ссылка на аудио, начинающаяся с https://'
- return null
-}
-function rememberStream(link){
- try{
-  if(link)localStorage.setItem(streamKey,link)
-  else localStorage.removeItem(streamKey)
-  savedStream=streamField.value=link
-  memoryUI()
-  return true
- }catch{
-  $('streamStatus').textContent='Браузер не разрешил изменить сохранённую ссылку'
-  return false
- }
-}
-memoryUI()
-streamField.oninput=()=>{memoryUI();$('streamStatus').textContent=''}
-memoryButton.onclick=()=>{
- const value=streamField.value.trim()
- if(savedStream&&(!value||value===savedStream)){
-  if(liveAudio)stopStream()
-  if(rememberStream(''))$('streamStatus').textContent='Ссылка удалена'
- }else if(readAddress()&&rememberStream(value)){
-  $('streamStatus').textContent='Ссылка сохранена в этом браузере'
- }
-}
-let liveAudio=null,streamTimeout=0
-function updateStreamVolume(){
- if(!liveAudio)return
- liveAudio.muted=Number(musicLevel.value)===0
- liveAudio.volume=Number(musicLevel.value)*($('nightmare').hidden ? .008 : .002)
-}
-function stopStream(message=''){
- const prev=liveAudio
- liveAudio=null
- clearTimeout(streamTimeout)
- if(prev){
-  prev.pause()
-  prev.removeAttribute('src')
-  prev.load()
- }
- $('streamBox').removeAttribute('data-live')
- $('streamURL').readOnly=false
- $('streamToggle').textContent='▶ Включить поток'
- $('streamStatus').textContent=message
- radioUI()
-}
-function startStream(){
- if(liveAudio){stopStream('Поток остановлен');return}
- const address=readAddress()
- if(!address)return
- paused=true
- player.pause()
- blocked=false
- const audio=liveAudio=new Audio()
- audio.playsInline=true
- if(!Number(musicLevel.value))musicLevel.value=32
- updateStreamVolume()
- radioUI()
- $('streamURL').readOnly=true
- $('streamToggle').textContent='■ Остановить поток'
- $('streamStatus').textContent='Подключаемся…'
- const fail=()=>{if(liveAudio===audio)stopStream('Не удалось включить эфир. Проверь адрес и формат потока.')}
- const waitForStream=()=>{
-  if(liveAudio!==audio)return
-  clearTimeout(streamTimeout)
-  streamTimeout=setTimeout(fail,18000)
- }
- audio.onwaiting=()=>{if(liveAudio===audio){$('streamStatus').textContent='Буферизация…';waitForStream()}}
- audio.onplaying=()=>{
-  if(liveAudio!==audio)return
-  clearTimeout(streamTimeout)
-  $('streamBox').setAttribute('data-live','')
-  if(savedStream!==streamField.value.trim()&&!rememberStream(streamField.value.trim()))return
-  $('streamStatus').textContent='Играет · '+address.hostname
- }
- audio.onerror=fail
- audio.onended=()=>{if(liveAudio===audio)stopStream('Эфир завершён')}
- audio.src=address.href
- waitForStream()
- audio.play().catch(fail)
-}
-$('streamForm').onsubmit=e=>{e.preventDefault();startStream()}
-function playRadio(){
- if(liveAudio)return
- if(!sound||document.hidden||paused||!Number(musicLevel.value))return
- if(!lastSong)return tune()
- const source=player.src
- player.play().catch(err=>{
-  if(source!==player.src||err.name==='AbortError')return
-  if(err.name==='NotAllowedError'){blocked=true;radioUI()}
- })
-}
-function tune(){
- if(!queue.length){
-  queue=program.slice()
-  for(let i=queue.length-1;i>0;i--){
-   const j=Math.floor(Math.random()*(i+1))
-   ;[queue[i],queue[j]]=[queue[j],queue[i]]
-  }
-  if(queue.length>1&&queue[0]===lastSong)queue.push(queue.shift())
- }
- lastSong=queue.shift()
- if(blobUrl)URL.revokeObjectURL(blobUrl)
- blobUrl=lastSong.file?URL.createObjectURL(lastSong.file):''
- cutEnd=Infinity
- if(sound&&clips)musicGain.gain.setTargetAtTime(0,sound.currentTime,.02)
- player.src=blobUrl||lastSong.url
- radioUI();playRadio()
-}
-function radioOn(){
- if(liveAudio)stopStream()
- paused=blocked=false;badSongs=0
- localStorage.setItem('radioPause','0')
- if(!Number(musicLevel.value)){musicLevel.value=32;localStorage.setItem('musicLevel','32')}
- unlockSound();mix()
-}
-player.onended=()=>tune()
-player.onplaying=()=>{badSongs=0;blocked=false;radioUI()}
-player.onerror=()=>{
- if(++badSongs<program.length)return tune()
- paused=true;lastSong=null;radioUI()
- $('nowPlaying').textContent='Не удалось воспроизвести треки'
-}
-$('holidayRadio').onclick=()=>{
- if(liveAudio)stopStream()
- paused=true;localStorage.setItem('radioPause','1')
- player.pause();radioUI()
-}
-$('radioPlay').onclick=()=>{
- if(paused||blocked||!Number(musicLevel.value)){radioOn();playRadio()}
- else{paused=true;localStorage.setItem('radioPause','1');player.pause()}
- radioUI()
-}
-$('radioSkip').onclick=()=>{radioOn();tune()}
-$('radioSelect').onclick=()=>$('radioFiles').click()
-$('radioFiles').onchange=e=>{
- const files=Array.from(e.target.files)
- if(!files.length)return
- program=files.map(file=>({title:file.name.replace(/\.[^.]+$/,''),file}))
- e.target.value='';queue=[];radioOn();tune()
-}
-$('radioBack').onclick=()=>{program=station;queue=[];radioOn();tune()}
-radioUI()
-function mix(){
- updateStreamVolume()
-
- if(!sound)return
- musicGain.gain.setTargetAtTime(volume(),sound.currentTime,.045)
- roarGain.gain.setTargetAtTime(roarLevel.value*.007,sound.currentTime,.012)
-}
-function unlockSound(){
- if(!window.AudioContext)return
- if(!sound){
-  sound=new AudioContext()
-  musicGain=sound.createGain();roarGain=sound.createGain()
-  for(const gain of [musicGain,roarGain]){gain.gain.value=0;gain.connect(sound.destination)}
-  mix()
-  const loadClip=async path=>sound.decodeAudioData(await (await fetch(path)).arrayBuffer())
-  loadClip('growl.mp3').then(buf=>growlBuffer=buf).catch(()=>{})
-  track=sound.createMediaElementSource(player);track.connect(musicGain)
-  playRadio()
- }
- if(sound.state!=='running')sound.resume().catch(()=>{})
-}
+// One local sound switch for the entire room session.
+const speaker=$('speaker')
+let soundEnabled=true,scaredTurn='',pendingScare=0,hideTimer=0
+const scareOn=localStorage.getItem('scares')!=='off'
+const roar=typeof Audio==='function'?new Audio('growl.mp3'):null
+if(roar){roar.volume=.28;roar.preload='auto'}
 function growl(){
- if(!growlBuffer||sound.state!=='running')return
- roar=sound.createBufferSource();roar.buffer=growlBuffer;roar.connect(roarGain);roar.start()
- mix()
+ if(!soundEnabled||!roar||document.hidden)return
+ roar.currentTime=0
+ roar.play().catch(()=>{})
 }
-for(const slider of [musicLevel,roarLevel])slider.oninput=()=>{
- localStorage.setItem(slider.id,slider.value);unlockSound();mix()
- if(slider===musicLevel&&!liveAudio){
-  if(Number(musicLevel.value)){if(player.paused){radioOn();playRadio()}}
-  else player.pause()
-  radioUI()
- }
-}
-$('speaker').onclick=()=>{
- $('mixer').hidden=!$('mixer').hidden
- $('speaker').setAttribute('aria-expanded',String(!$('mixer').hidden))
-}
-for(const type of ['click','touchend','keydown'])document.addEventListener?.(type,unlockSound,true)
-document.addEventListener?.('visibilitychange',()=>{
- if(document.hidden){if(liveAudio)stopStream('Вкладка была скрыта. Нажми «Включить поток», чтобы продолжить.');hideScare();player.pause();sound?.suspend().catch(()=>{})}
- else if(sound){sound.resume().catch(()=>{});playRadio()}
-})
-mix()
-let scareOn=localStorage.getItem('scares')!=='off',scaredTurn='',pendingScare=0,hideTimer=0
 function hideScare(){
  clearTimeout(pendingScare);clearTimeout(hideTimer)
  pendingScare=0
- $('nightmare').hidden=true;roar?.stop();roar=null;mix()
+ $('nightmare').hidden=true
+ roar?.pause()
 }
-function updateScareSwitch(){
- $('scareSwitch').hidden=!s.shop; $('roarLevel').parentElement?.toggleAttribute('hidden',!s.shop||!scareOn)
- $('scareSwitch').textContent=scareOn?'👻 Скримеры включены':'👻 Скримеры выключены'
- $('scareSwitch').setAttribute?.('aria-pressed',String(scareOn))
+function showSoundState(){
+ speaker.setAttribute?.('aria-pressed',String(soundEnabled))
+ speaker.title=soundEnabled?'Выключить звук':'Включить звук'
 }
-function toggleScares(){
- scareOn=!scareOn
- localStorage.setItem('scares',scareOn?'on':'off')
- if(!scareOn)hideScare()
- shopView()
+speaker.onclick=()=>{
+ soundEnabled=!soundEnabled
+ if(!soundEnabled)roar?.pause()
+ showSoundState()
 }
+document.addEventListener?.('visibilitychange',()=>{if(document.hidden)hideScare()})
+showSoundState()
 function maybeScare(hit){
  if(!hit||!scareOn||pendingScare||scaredTurn===s.t||Math.random()>=.10)return
  const turn=s.t
@@ -1289,7 +1029,6 @@ function maybeScare(hit){
  },1650+Math.random()*1300)
 }
 function shopView(){
- updateScareSwitch()
 
  if(s.stage!=='play'&&(pendingScare||!$('nightmare').hidden))hideScare()
  const open=!!s.shop&&s.stage==='play',cash=money(id),spent=cooling(id)
@@ -1431,12 +1170,12 @@ let team=active(),waiting=s.r<0,can=team.length>=2&&online
 $('net').textContent=!online?'Соединяемся…':!host?'Ждём админа':avatar(id)+' '+(admin()?'Ты админ':label(id))
 $('lobby').hidden=!waiting;$('game').hidden=waiting
 inviteName=s.title
-$('roomTitle').textContent=s.title+' · '+modes[s.mode]+' · '+seconds[s.mode]+' с'+(s.shop?' · 🛍 Приколы':'')
+$('roomTitle').textContent=s.title
+$('roomMode').textContent=modes[s.mode]+' · до '+seconds[s.mode]+' с'
 if(waiting){
-updateScareSwitch()
 let html='<p>'+team.map(j=>avatar(j)+' '+label(j)+(j===host&&label(j)!=='Админ'?' · админ':'')+(j===id?' (ты)':'')).join('<br>')+'</p>'+(admin()?'<button onclick="next()" '+(can?'':'disabled')+'>Начать игру · '+team.length+'</button>':'')
 if(ui!==html){ui=html;$('seats').innerHTML=html}
-$('note').textContent=!host?'Ждём подключения админа…':!can?'Пригласи ещё хотя бы одного игрока.':admin()?'Начинай сейчас или подожди остальных.':'Игру запускает '+label(host)
+$('note').textContent=host&&!can?'Ждём игроков…':''
 return}
 roundView(team,can);shopView();renderFun();celebrate()
 }
@@ -1493,17 +1232,17 @@ function roundView(team,can){
  if(pick&&artist&&!s.choices?.length){
  $('action').textContent='Получаем варианты слов…'
  }else if(pick){
- $('action').innerHTML=artist?s.choices.map((w,i)=>'<button class="choice" onclick="choose('+i+')"><span>'+w+'</span><small>'+duration(i)+' с · +'+(i+2)*multiplier()+'</small></button>').join(''):'<section><h2>✎</h2>Кто первым угадает, получит +'+guessPoints()+'. Раунд закончится сразу после верного ответа.</section>'
+ $('action').innerHTML=artist?s.choices.map((w,i)=>'<button class="choice" onclick="choose('+i+')"><span>'+w+'</span><small>'+duration(i)+' с · +'+(i+2)*multiplier()+'</small></button>').join(''):''
  }else if(done){
  $('action').innerHTML='<strong>'+(!s.winners.length?'Никто не угадал':s.winners.map((j,k)=>label(j)+' +'+(k?1:guessPoints())).concat(label(a)+' +'+artPoints()).join(' · '))+'</strong>'+'<p>'+(ink.length?'<button class="alt" onclick="replay()">▶ Повтор</button> ':'')+(admin()?'<button onclick="next()" '+(can?'':'disabled')+'>Дальше →</button>':'Ждём админа')+'</p>'
  }else $('action').innerHTML=artist?'<button class="alt" onclick="skip()">Пропустить слово</button>':''
  }
- $('hint').textContent=!host?'Ждём возвращения админа':!can?'Ждём ещё одного игрока':pick?(artist?'Чем меньше времени, тем больше награда, если слово угадают. По таймеру выберем первое слово.':'Не произноси догадку вслух.'):done?'':artist?'Без букв и цифр. ◇ ластик · ↶ отмена · × очистить':'Первый верный ответ +'+guessPoints()+' · художнику +'+artPoints()
+ $('hint').textContent=host&&!can?'Ждём игроков…':''
 }
 if(owner&&s.stage==='done'&&!s.payout)s.payout={guess:2,art:s.bonus}
 if(owner&&s.shop&&!s.fun&&s.r>=0){s.fun={wheel:-1,votes:{},lastBuy:{}}}
 
-Object.assign(window,{trigger,pickShape,nextSize,hideScare,toggleScares,rateAgain,toggleStore,aim,spend,askExit,cancelExit,finishRoom,dismiss,next,choose,replay,tool,rename,skip});if(owner)setInterval(advertise,2400);setInterval(render,350);setInterval(beat,1200);setInterval(()=>{if(online&&dirty&&id===s.artist)pushInk()},130)
+Object.assign(window,{trigger,pickShape,nextSize,hideScare,rateAgain,toggleStore,aim,spend,askExit,cancelExit,finishRoom,dismiss,next,choose,replay,tool,rename,skip});if(owner)setInterval(advertise,2400);setInterval(render,350);setInterval(beat,1200);setInterval(()=>{if(online&&dirty&&id===s.artist)pushInk()},130)
 render()
 
 }
