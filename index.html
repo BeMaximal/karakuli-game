@@ -154,10 +154,10 @@ nav button.active{outline-color:#b63038}
 
 #inviteGroup{display:flex;align-items:center;justify-content:center;gap:8px}
 #inviteGroup svg{width:21px;height:21px}
-#inviteMenu{width:min(92vw,375px);color:#133936;background:#fffaf0;border:3px solid #123738;border-radius:22px;text-align:center;padding:18px}
-#inviteMenu::backdrop{background:#081e2bbd}
-#inviteMenu button,#inviteMenu a{display:block;margin-top:10px;width:100%;font-size:16px}
-#sendTelegram{background:#056b9e;color:white;text-decoration:none;border:2px solid #123738;box-shadow:1px 2px #123738;border-radius:13px;font-weight:800;padding:12px}
+#tgGuide,#inviteMenu{width:min(92vw,375px);color:#133936;background:#fffaf0;border:3px solid #123738;border-radius:22px;text-align:center;padding:18px}
+#tgGuide::backdrop,#inviteMenu::backdrop{background:#081e2bbd}
+#tgGuide button,#inviteMenu button,#inviteMenu a{display:block;margin-top:10px;width:100%;font-size:16px}
+#tgChrome,#sendTelegram{background:#056b9e;color:white;text-decoration:none;border:2px solid #123738;box-shadow:1px 2px #123738;border-radius:13px;font-weight:800;padding:12px}
 #main>header{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;margin:0 0 5px;padding-bottom:0}
 #net{text-align:center;overflow-wrap:anywhere;font-size:14px}
 #lobby #roomTitle{font-size:24px;line-height:1.15;letter-spacing:-.7px;margin:9px 0 3px;overflow-wrap:anywhere}
@@ -171,7 +171,18 @@ nav button.active{outline-color:#b63038}
 #speaker svg,#exitTop svg{width:20px;height:20px}
 #speaker[aria-pressed=true] .quiet,#speaker[aria-pressed=false] .loud{display:none}
 #speaker[aria-pressed=false]{color:#ffdcc4}
+#tgGuide{margin:auto;padding:22px;color:#123738}
+#tgGuide h2{margin:2px 0 10px;font-size:23px;letter-spacing:-.6px}
+#tgGuide p{font-size:16px;line-height:1.45;margin:0 0 16px}
+#tgChrome:not([hidden]){display:block;background:#ffda7e;color:#123738}
+#tgGuide .alt{background:transparent;border:0;box-shadow:none;color:#35605a}
 </style>
+<dialog id="tgGuide" aria-labelledby="tgTitle" aria-describedby="tgTip">
+<h2 id="tgTitle">В браузере рисовать удобнее</h2>
+<p id="tgTip">В меню Telegram выбери<br><strong>⋯ → Открыть в браузере</strong></p>
+<a id="tgChrome" hidden rel="noreferrer">Открыть в Chrome</a>
+<button class="alt" id="tgStay">Продолжить здесь</button>
+</dialog>
 <dialog id="inviteMenu" aria-labelledby="inviteTitle">
 <h2 id="inviteTitle">Поделиться</h2>
 <a id="sendTelegram" target="_blank" rel="noopener noreferrer">Отправить в Telegram</a>
@@ -276,6 +287,8 @@ const expanded=[["дом","кот","солнце","мяч","дерево","ры�
 const enc=new TextEncoder(),alg={name:'ECDSA',namedCurve:'P-256'},sigAlg={name:'ECDSA',hash:'SHA-256'}
 const bytes=x=>Uint8Array.from(atob(x.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
 const pub64='MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE/GxodsAMuxYB6eKel9r6eSYtMlNpZi5tffwYxudjLdj9qhQJ4vNtk3pPUczpxO88rsXqlRqwL7VPyzP1ZS+w1w==',homeURL=location.origin+location.pathname
+const joinCode=new URLSearchParams(location.search).get('join')
+if(!location.hash&&/^[a-f0-9]{32}$/.test(joinCode))history.replaceState(null,'',homeURL+'#'+joinCode)
 const slot=pub64.slice(-20),raw=location.hash.slice(1)
 let room=/^[a-f0-9]{32}$/.test(raw)?raw:'',owner=false,signer,verifier,groups={},directory,listing='reveal5/'+pub64.slice(-21,-3).replace(/[^a-z0-9]/gi,'')
 const key=room?crypto.subtle.importKey('raw',enc.encode(room),'AES-GCM',false,['encrypt','decrypt']):null
@@ -1287,5 +1300,27 @@ Object.assign(window,{trigger,pickShape,nextSize,hideScare,rateAgain,toggleStore
 render()
 
 }
-boot()
+function showTelegramGuide(){
+ const ua=window.navigator?.userAgent||''
+ const android=/Android/i.test(ua)
+ const ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)
+ if(!(android||ios)||!(window.TelegramWebview||window.TelegramWebviewProxy||/\bTelegram(?:Browser|Webview|App)?\b/i.test(ua)))return false
+ const guide=$('tgGuide')
+ if(!guide.showModal)return false
+ try{if(sessionStorage.getItem('tgStay'))return false}catch{}
+ if(ios)$('tgTip').innerHTML='В меню Telegram выбери<br><strong>⋯ → Открыть в Safari</strong>'
+ if(android&&(room||!raw)&&!location.search){
+  const link=$('tgChrome')
+  link.href='intent://'+location.host+location.pathname+(room?'?join='+room:'')+'#Intent;scheme=https;package=com.android.chrome;end'
+  link.hidden=false
+ }
+ $('tgStay').onclick=()=>guide.close()
+ guide.addEventListener('close',()=>{
+  try{sessionStorage.setItem('tgStay','1')}catch{}
+  boot()
+ },{once:true})
+ guide.showModal()
+ return true
+}
+if(!showTelegramGuide())boot()
 </script></html>
